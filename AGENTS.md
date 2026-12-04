@@ -23,7 +23,7 @@ These rules apply to everyone who works in this repo: Builder, Architect, Produc
 ## UI
 
 - **Every UI PR applies the web-interface-guidelines and make-interfaces-feel-better skills** and says so in the PR body.
-- House rules win over the skills: 44px minimum hit areas, inputs 16px or larger, sentence case, light theme only, no emojis, no paid fonts, no new motion libraries (use CSS).
+- House rules win over the skills: 44px minimum hit areas, inputs 16px or larger, sentence case, light theme only, no emojis, no paid fonts, no new motion libraries (use CSS). Exception (Mike, Dec 4, 2026: "Keep the small labels in all caps as an exception"): small UI labels (tags, eyebrows, table headers) may be styled in all caps with CSS `text-transform`; the source text stays sentence case.
 
 ## Content rules
 
@@ -47,6 +47,7 @@ pnpm test:e2e        # Playwright against out/ (run pnpm build first)
 ## Design and content rules added in PR 2
 
 - Styles are hand-written CSS in `src/app/globals.css`. No CSS framework, no motion library. Fonts are self-hosted from `public/fonts/` (free, OFL only; see `public/fonts/README.md`).
+- Small labels stay in all caps as a house-rule exception (ROADMAP D-12). Use CSS `text-transform` on sentence-case source text for tags, eyebrows and table headers. Do not change this without Mike's OK.
 - Every change page has an executive summary: `topChanges` (at most 3 blocks, each with a kind, title, text and an anchor to its detail section) and an optional one-line `summary`. `pnpm content:check` fails on a fourth block.
 - While a page is `placeholder`, all new text starts with "[Example", quotes and pages are null, and the approver is "[Example reviewer]". Do not open report PDFs or add real findings until Mike starts the doc review (ROADMAP D-10).
 - An awaiting-approval reading shows its state only. Never render or bundle its text.
