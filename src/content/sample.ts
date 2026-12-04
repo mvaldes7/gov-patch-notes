@@ -1,9 +1,7 @@
-import type { ChangeItem, ChangePage, Edition, Quote, Series, SourceLink, StatedItem, TopChange } from "./types";
+import type { ChangeItem, ChangePage, Edition, Quote, Series, SourceLink, TopChange } from "./types";
 
-// PLACEHOLDER CONTENT. Nothing in this file is a finding from any report.
-// It exists so the site structure can be built and tested. Series, edition, URL and page-count metadata
-// were checked on 2026-12-04; change summaries, impacts and readings are empty placeholders until a person
-// reads the source and enters quoted findings (see ROADMAP.md, V1-7).
+// The ODNI 2025-2026 change page is a draft based on checked source quotes.
+// Other change pages remain placeholders until their reports are reviewed.
 
 const CHECKED = "2026-12-04";
 
@@ -29,7 +27,7 @@ export const series: Series[] = [
     purpose: "The Intelligence Community's yearly public assessment of threats to the United States.",
     classificationNote: "Unclassified public version",
     topics: ["china", "russia", "iran", "north-korea", "ransomware", "artificial-intelligence", "quantum-computing"],
-    topicsArePlaceholder: true,
+    topicsArePlaceholder: false,
   },
   {
     id: "fbi-ic3",
@@ -198,6 +196,7 @@ export const editions: Edition[] = [
 // Placeholder items keep their quote and page null. The validator requires the "[Example" label on every placeholder.
 
 const quote = (side: Quote["side"]): Quote => ({ side, text: null, page: null });
+const evidence = (side: Quote["side"], text: string, page: number): Quote => ({ side, text, page });
 
 const item = (
   block: ChangeItem["block"],
@@ -216,23 +215,6 @@ const item = (
   question: null,
   placeholder: true,
   ...extra,
-});
-
-const statement = (n: number, kind: StatedItem["kind"], title: string, reading: StatedItem["reading"]): StatedItem => ({
-  id: `impacts-${n}`,
-  kind,
-  title: `[Example title] ${title}`,
-  quote: quote("current"),
-  reading,
-  placeholder: true,
-});
-
-// Approved-state example. The approver is a labeled example, never a real name, so no page implies Mike approved anything.
-const exampleApproved = (text: string) => ({
-  text: `[Example reading] ${text}`,
-  approved: true,
-  approvedBy: "[Example reviewer]",
-  approvedOn: "[Example date]",
 });
 
 const topChanges = (): TopChange[] => [
@@ -261,45 +243,94 @@ const topChanges = (): TopChange[] => [
 
 const SUMMARY = "[Example summary] One plain line on what is different about this edition. Not a finding.";
 
-/** The fuller example, with every block and every reading state, used for the ODNI pair. */
-const richPage = (editionId: string, themes: ChangePage["themes"], summary: string | null): ChangePage => ({
-  editionId,
-  themes,
-  summary,
-  topChanges: topChanges(),
+const ataDraftPage: ChangePage = {
+  editionId: "odni-ata-2026",
+  themes: ["china", "russia", "iran", "north-korea", "ransomware", "artificial-intelligence", "quantum-computing"],
+  summary: "The 2026 assessment reorganizes the report, consolidates cyber assessments, and gives AI and quantum computing a dedicated section.",
+  topChanges: [
+    {
+      kind: "changed",
+      title: "Report structure differs by edition",
+      text: "The 2025 table of contents includes a Major state actors section; the 2026 table of contents begins its main sections with Homeland.",
+      anchor: "changed-1",
+      placeholder: false,
+    },
+    {
+      kind: "changed",
+      title: "Cyber coverage has a shared section in 2026",
+      text: "The 2025 China profile describes the PRC as the most active and persistent cyber threat; the 2026 Cyber section opens by naming four countries and ransomware groups.",
+      anchor: "changed-2",
+      placeholder: false,
+    },
+    {
+      kind: "changed",
+      title: "AI and quantum get separate subsections in 2026",
+      text: "The 2025 discussion mentions AI and quantum information science in China's technology priorities; the 2026 table of contents lists separate AI and Quantum Computing subsections under Technological challenges.",
+      anchor: "changed-3",
+      placeholder: false,
+    },
+  ],
   changes: [
-    item("changed", 1, "How the topic is organized", "A short, neutral description of how the two editions organize the same topic.", {
+    {
+      id: "changed-1",
+      block: "changed",
+      title: "The report's organization changes",
+      summary: "The 2025 table of contents includes a Major state actors section. The 2026 table of contents begins its main sections with Homeland.",
       category: "structure",
-      quotes: [quote("previous"), quote("current")],
-      question: "[Example question] Is this a change in emphasis, or only in layout?",
-    }),
-    item("changed", 2, "A term used differently", "Both editions cover the topic, with different terms.", {
-      category: "vocabulary",
-      quotes: [quote("previous"), quote("current")],
-    }),
-    item("added", 1, "A new section on an emerging technology", "What the new section covers, in one or two plain sentences.", {
-      quotes: [quote("current")],
-    }),
-    item("added", 2, "Another new topic or actor", "Shown the same way, with its own quote and page.", { quotes: [quote("current")] }),
-    item("dropped", 1, "Two named items found only in the older edition", "Terms in the older edition with no text match in the newer one.", {
-      terms: ["[Example term A]", "[Example term B]"],
-      quotes: [quote("previous")],
-      question: "[Example question] Were these de-emphasized, renamed, or left out for another reason? The report does not say.",
-    }),
-    item("dropped", 2, "A topic present in the older edition only", "Shown the same way as above, ending with a neutral question.", {
-      quotes: [quote("previous")],
-    }),
+      quotes: [
+        evidence("previous", "MAJOR STATE ACTORS", 3),
+        evidence("current", "HOMELAND", 3),
+      ],
+      terms: [],
+      question: "How does the organization affect which subjects readers compare directly?",
+      placeholder: false,
+    },
+    {
+      id: "changed-2",
+      block: "changed",
+      title: "Cyber coverage is grouped differently",
+      summary: "The 2025 China profile describes the PRC as the most active and persistent cyber threat. The 2026 Cyber section opens with an overview naming China, Russia, Iran, North Korea, and ransomware groups.",
+      category: "structure",
+      quotes: [
+        evidence("previous", "The PRC remains the most active and persistent cyber threat to U.S. government, private-sector, and critical infrastructure networks.", 11),
+        evidence("current", "Cyber actors from China, Russia, Iran, North Korea, and ransomware groups will continue to pose critical threats to U.S. networks and critical infrastructure.", 16),
+      ],
+      terms: [],
+      question: "How should readers compare the 2025 country-specific cyber subsections with the 2026 cross-actor overview?",
+      placeholder: false,
+    },
+    {
+      id: "changed-3",
+      block: "changed",
+      title: "AI and quantum have a different place in the assessment",
+      summary: "The 2025 report mentions AI and quantum information science in China's Technology discussion. The 2026 contents lists a Technological challenges section, with separate AI and Quantum Computing subsections.",
+      category: "structure",
+      quotes: [
+        evidence("previous", "Beijing has prioritized technology sectors such as advanced power and energy, AI, biotechnology, quantum information science, and semiconductors", 13),
+        evidence("current", "TECHNOLOGICAL CHALLENGES", 3),
+        evidence("current", "For technology powers such as the U.S. and China, AI and quantum information science-- especially quantum computing--are at the center of this leadership competition.", 12),
+      ],
+      terms: [],
+      question: "How does the separate treatment of AI and quantum computing change what the two reports emphasize?",
+      placeholder: false,
+    },
   ],
   stated: [
-    statement(1, "impact", "Who is affected by the change", exampleApproved("One or two plain sentences on what this could mean for readers, written by the tracker.")),
-    statement(2, "risk", "A risk the report raises", exampleApproved("A second approved reading, shown the same way.")),
-    statement(3, "risk", "An item still waiting for review", {
-      text: "UNAPPROVED-READING-SENTINEL: placeholder reading that must not appear in the built site until Mike approves it.",
-      approved: false,
-    }),
+    {
+      id: "impacts-1",
+      kind: "risk",
+      title: "Quantum computing and encryption",
+      quote: evidence(
+        "current",
+        "The emergence of a cryptographically relevant quantum computer (CRQC), which no country has yet to build, threatens the encryption underpinning secure online transactions and communication.",
+        13,
+      ),
+      reading: null,
+      placeholder: false,
+    },
   ],
-  reviewStatus: "placeholder",
-});
+  reviewStatus: "draft",
+};
 
 /** The lighter example: one item per block and nothing in impacts yet. */
 const lightPage = (editionId: string, themes: ChangePage["themes"], summary: string | null): ChangePage => ({
@@ -323,7 +354,7 @@ const lightPage = (editionId: string, themes: ChangePage["themes"], summary: str
 });
 
 export const changePages: ChangePage[] = [
-  richPage("odni-ata-2026", ["china", "russia", "iran", "north-korea", "ransomware", "artificial-intelligence", "quantum-computing"], SUMMARY),
+  ataDraftPage,
   lightPage("fbi-ic3-2025", ["fraud-and-scams", "ransomware", "artificial-intelligence"], SUMMARY),
   lightPage("cisa-yir-2025", ["critical-infrastructure"], SUMMARY),
   lightPage("national-cyber-strategy-2026", ["federal-cyber-policy", "critical-infrastructure"], null),
