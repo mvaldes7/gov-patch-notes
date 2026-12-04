@@ -50,7 +50,7 @@ Link status key: **Verified** means the URL was fetched on Dec 4, 2026 and loade
 | V1-2 | **FBI IC3 Internet Crime Report, 2024 to 2025** | Cleanest quantitative year-over-year series. Victim-submitted, self-reported data. | `ic3.gov/AnnualReport/Reports/2024_IC3Report.pdf` (47 pages), `.../2025_IC3Report.pdf` (66 pages) | Verified | Planned (same) |
 | V1-3 | **CISA Year in Review, 2024 to 2025** | How the agency describes itself. Web pages only, so no page numbers: cite by heading and a text fragment. | `cisa.gov/about/2024YIR`, `cisa.gov/about/2025YIR` | Verified (HTML). Publication dates: **unconfirmed, TODO** | Planned (same) |
 | V1-4 | **2023 National Cybersecurity Strategy to the Mar 2026 Cyber Strategy** | Not annual, but the highest-interest edition-to-edition comparison. 39 pages in 2023, 7 pages in 2026. | 2023: White House archive PDF. 2026: `whitehouse.gov` PDF "President Trump's Cyber Strategy for America" | Verified | Planned (same) |
-| V1-5 | Hero pair: lead the launch with ATA 2025 to 2026 (the scoping doc's worked example found a real structure change and a dropped-term text match) | Most shareable first change page | Same as V1-1 | n/a | Planned. Needs Mike's review capacity (open question OQ-5) |
+| V1-5 | Hero pair: lead the launch with ATA 2025 to 2026 (the scoping doc's worked example found a real structure change and a dropped-term text match) | Most shareable first change page | Same as V1-1 | n/a | Planned. Review capacity is 2 to 3 hours a week (OQ-5, decided Dec 4, 2026, relayed by Product Lead) |
 | V1-6 | Neutral comparability note on each pair: ATA = threat assessment, IC3 = complaint counts, CISA = agency scorecard, strategy = policy statement. They overlap on topics, not scope | Honest framing | Methodology page | n/a | Planned (stub on `/methodology/` in PR 1) |
 
 ### Unverified or open links (also marked `TODO` in `src/content/sample.ts`)
@@ -66,13 +66,13 @@ Link status key: **Verified** means the URL was fetched on Dec 4, 2026 and loade
 
 | ID | Task | Output | Status |
 |---|---|---|---|
-| V2-1 | Home: list of series with publisher, cadence, edition links, topics (scoping doc `/` and `/series`, merged for v1) | `/` | In review (PR 1). "What's new" feed, last-checked time and watchlist planned (V2-7) |
+| V2-1 | Home: list of series with publisher, cadence, edition links, topics (scoping doc `/` and `/series`, merged for v1) | `/` | In review (PR 1). "What's new" feed and last-checked time planned (V2-7). No "expected soon" dates |
 | V2-2 | Series page: edition timeline with date, page count, baseline flag, source links; gaps shown explicitly (for example ATA has no 2020 edition) | `/series/[series]/` | In review (PR 1). Gaps and the "what stayed constant" panel planned |
 | V2-3 | Change page: edition compared with the previous edition. Blocks: Changed, Added, Dropped (question-framed), Impacts and risks (two parts), topics, review status | `/series/[series]/[edition]/` | In review (PR 1) with placeholder items only |
 | V2-4 | Baseline edition page (first edition in a series) | Same route | In review (PR 1) |
 | V2-5 | Numbers table on change pages (for example IC3 complaints and losses year over year), with provenance label ("victim-reported") | Table | Planned. Numbers come from deterministic extraction, never an LLM |
 | V2-6 | Source viewer metadata: final URL, fetch date, SHA-256, Wayback link, license note, link to the original PDF (`#page=N` for PDFs, text fragment for HTML) | `/series/[series]/[edition]/source/` | Planned |
-| V2-7 | Home "What's new" feed, last-checked time, "expected soon" watchlist (open question OQ-7) | Home sections | Planned |
+| V2-7 | Home "What's new" feed and last-checked time. No "expected soon" dates or predicted release list (OQ-7 decided) | Home sections | Planned for the feed and last-checked time. The "expected soon" watchlist is Dropped (Dec 4, 2026, relayed by Product Lead) |
 | V2-8 | Superseded and rescinded banners: edition `status` (active, superseded, rescinded, draft) and `superseded_by` | Schema and UI | Planned |
 | V2-9 | Atom feed `/feed.xml` of new edition summaries | Feed | Planned |
 | V2-10 | Public corrections log `/changelog/` | Page | Planned |
@@ -136,8 +136,9 @@ Plain topic names, not NIST CSF functions. Starting list: Ransomware, China, Rus
 
 | ID | Task | Status |
 |---|---|---|
-| X-1 | Next in line once v1 is live: GAO High-Risk List, NITRD Supplement (FY2025 to FY2026), NQI Supplement, USCC Annual Report, FCC Section 706 | Planned |
+| X-1 | Next in line once v1 is live: GAO High-Risk List, NITRD Supplement (FY2025 to FY2026), NQI Supplement, USCC Annual Report | Planned |
 | X-2 | Wave 2, AI governance: ATA 2026 AI and quantum section, IC3 2025 AI section, NITRD, NIST AI RMF and AI 100-2, the AI Action Plan with the EO supersession timeline, GAO and CRS items, Federal AI Use Case Inventory | Planned |
+| X-3 | Telecom, spectrum and semiconductors: FCC Section 706, FCC Communications Marketplace Report, NTIA Internet Use Survey, BIS semiconductor and export-control rules. Held back from v1 | Planned (Dec 4, 2026, relayed by Product Lead: later, not v1) |
 
 ## Risks to design around (from `docs/scope.md` section 3.6)
 
@@ -161,11 +162,11 @@ Plain topic names, not NIST CSF functions. Starting list: Ransomware, China, Rus
 | OQ-1 | Launch subtopic: cyber threat landscape (recommended and approved as the v1 scope) | Decided: cyber threat picture |
 | OQ-3 | Impacts and risks: two-part design with a human approval gate | Decided: two parts, readings need Mike's approval |
 | OQ-4 | Host PDF copies or link out only | Decided: link out only |
-| OQ-5 | Hours a week Mike can spend on the review gate (sets how many series we can track) | Open |
-| OQ-7 | Publish predicted release dates ("expected soon") or react only to real releases | Open |
+| OQ-5 | Hours a week Mike can spend on the review gate (sets how many series we can track) | Decided (Dec 4, 2026, relayed by Product Lead): 2 to 3 hours a week |
+| OQ-7 | Publish predicted release dates ("expected soon") or react only to real releases | Decided (Dec 4, 2026, relayed by Product Lead): no "expected soon" dates. React only to real releases |
 | OQ-9 | Taxonomy seed | Decided: plain topics, not NIST CSF |
-| OQ-10 | Keep telecom, spectrum and semiconductors in the long-term list or hold back until the cyber and AI v1 is live | Open |
-| OQ-11 | License for the code (ER Atlas uses MIT) | Open |
+| OQ-10 | Keep telecom, spectrum and semiconductors in the long-term list or hold back until the cyber and AI v1 is live | Decided (Dec 4, 2026, relayed by Product Lead): later, not v1. Moved to X-3 |
+| OQ-11 | License for the code (ER Atlas uses MIT) | Decided (Dec 4, 2026, relayed by Product Lead): leave the repo unlicensed while it is private. Decide before going public |
 
 ## PR 1: scaffold
 
@@ -173,3 +174,4 @@ Mike approved creating the project ("Yes, have Builder create a private repo and
 
 - M0-1 to M0-5, M1-1 to M1-8, V1 to V4 scaffolding and the V3-3 approval gate are in this PR (In review).
 - No deploy, no deployment of any kind, no custom domain, no KV, D1, R2 or Workers.
+- Follow-up: OQ-5, OQ-7, OQ-10 and OQ-11 marked decided (Dec 4, 2026, relayed by Product Lead). The "expected soon" watchlist is dropped. Telecom, spectrum and semiconductors moved to X-3. No LICENSE file; the repo stays unlicensed while it is private.
