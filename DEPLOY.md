@@ -6,13 +6,18 @@ Everything here fits the Cloudflare free plan. Do not enable a paid plan, add a 
 
 ## State
 
-**The Pages project exists. Nothing has been deployed.** The project has zero deployments, production or preview.
+The free Pages project `gov-patch-notes` is live. There is no custom domain, no Git connection, and no other Cloudflare resources (no Workers, KV, D1, R2, previews, or secrets).
 
 | Resource | Type | URL | State |
 | --- | --- | --- | --- |
-| `gov-patch-notes` | Pages project (direct upload, no Git) | https://gov-patch-notes.pages.dev | Created Dec 4, 2026, 7:40 AM PT; production branch `main`; no custom domain; **zero deployments** |
+| `gov-patch-notes` | Pages project (direct upload, no Git) | https://gov-patch-notes.pages.dev | Created Dec 4, 2026, 7:40 AM PT; production branch `main`; no custom domain |
+| Production deployment `7c739cfb-fa3d-4417-b301-d2939cd686dd` | First production deploy | https://gov-patch-notes.pages.dev (unique URL: https://7c739cfb.gov-patch-notes.pages.dev) | Deployed Dec 4, 2026, 8:34 AM PT (America/Los_Angeles). Commit `723303efa8d4dd532cb15078e910ce722d3b32a1` (main, PR #2). Mike's OK: "first deploy". **Rollback: none** (this is the first deploy). |
 
-Until the first deploy, https://gov-patch-notes.pages.dev does not serve the site.
+### Deployment log
+
+| When (PT) | Deployment ID | Unique URL | SHA | Rollback | OK |
+| --- | --- | --- | --- | --- | --- |
+| Dec 4, 2026, 8:34 AM PT | `7c739cfb-fa3d-4417-b301-d2939cd686dd` | https://7c739cfb.gov-patch-notes.pages.dev | `723303efa8d4dd532cb15078e910ce722d3b32a1` | None (first deploy) | Mike: "first deploy" (one OK, one deploy) |
 
 ## Every deploy needs Mike's OK
 
@@ -52,3 +57,7 @@ Check the live site, not only the unique deployment URL:
 Cloudflare may return `error code: 1010` to requests with no browser User-Agent. Use a normal browser, Playwright, or curl with a browser User-Agent.
 
 Log the new deployment id, commit and rollback target in this file and in `ROADMAP.md` (M3-3).
+
+## Log the result
+
+After every future deploy, add a row to the deployment log above (id, unique URL, SHA, PT date and time, rollback target) and update `ROADMAP.md` (M3-3). The previous production deployment is the rollback target once there is one.

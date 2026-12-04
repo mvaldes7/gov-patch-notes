@@ -44,18 +44,18 @@ Source: the approved mockup (Mike: "I like this. And I agree, there should be an
 
 | ID | Task | Output | Status |
 |---|---|---|---|
-| D-1 | Port the approved mockup's CSS, tokens and layout: header, breadcrumbs, legend, edition timeline, Changed/Added/Dropped blocks, themes page, independence strip | `src/app/globals.css`, `src/components/*` | In review (PR 2) |
-| D-2 | Two-part impacts and risks card in two states: approved (both parts) and awaiting approval (state only, reading text never rendered) | `ChangeBlocks.tsx`; the unchanged `publishableReading` gate and the `out/` grep test | In review (PR 2) |
-| D-3 | Sticky "On this page" nav on wide screens, dropdown on narrow screens, with scrollspy | `OnThisPage.tsx` | In review (PR 2) |
-| D-4 | Executive summary at the top of each change page: up to 3 "Top changes" blocks (kind, title, text, anchor to the detail) plus an optional one-line `summary` | `ChangePage.topChanges`, `ChangePage.summary`, `ExecutiveSummary.tsx` | In review (PR 2) |
-| D-5 | `pnpm content:check` fails on more than 3 Top changes blocks, on a missing or broken anchor, and on non-example text on a placeholder page | `validateCorpus`, `runContentCheck`, unit tests | In review (PR 2) |
-| D-6 | Fonts decision: self-host Public Sans (variable) and Source Serif, both SIL OFL 1.1 (free, redistribution allowed). Licenses ship in `public/fonts/`; the CSS keeps a system-font fallback. If a font is ever swapped for a paid or unclear one, fall back to the system stack | `public/fonts/`, `public/fonts/README.md` | In review (PR 2) |
-| D-7 | Side-by-side screenshots, mockup and app, at 1280 and 390 widths, committed in the repo | `docs/design-shots/` | In review (PR 2) |
-| D-8 | Unit and Playwright tests for the Top changes cap, anchors, sticky nav, approved and awaiting states, fonts and reduced motion | `tests/` | In review (PR 2) |
-| D-9 | Theme list: Telecommunications dropped from the v1 topic list (matches X-3); "Later" strip on `/themes/` lists it with Spectrum, Semiconductors and AI governance | `themes.ts` | In review (PR 2) |
+| D-1 | Port the approved mockup's CSS, tokens and layout: header, breadcrumbs, legend, edition timeline, Changed/Added/Dropped blocks, themes page, independence strip | `src/app/globals.css`, `src/components/*` | Done (live Dec 4, 2026, production deploy `7c739cfb-fa3d-4417-b301-d2939cd686dd`) |
+| D-2 | Two-part impacts and risks card in two states: approved (both parts) and awaiting approval (state only, reading text never rendered) | `ChangeBlocks.tsx`; the unchanged `publishableReading` gate and the `out/` grep test | Done (live Dec 4, 2026, production deploy `7c739cfb-fa3d-4417-b301-d2939cd686dd`) |
+| D-3 | Sticky "On this page" nav on wide screens, dropdown on narrow screens, with scrollspy | `OnThisPage.tsx` | Done (live Dec 4, 2026, production deploy `7c739cfb-fa3d-4417-b301-d2939cd686dd`) |
+| D-4 | Executive summary at the top of each change page: up to 3 "Top changes" blocks (kind, title, text, anchor to the detail) plus an optional one-line `summary` | `ChangePage.topChanges`, `ChangePage.summary`, `ExecutiveSummary.tsx` | Done (live Dec 4, 2026, production deploy `7c739cfb-fa3d-4417-b301-d2939cd686dd`) |
+| D-5 | `pnpm content:check` fails on more than 3 Top changes blocks, on a missing or broken anchor, and on non-example text on a placeholder page | `validateCorpus`, `runContentCheck`, unit tests | Done (live Dec 4, 2026, production deploy `7c739cfb-fa3d-4417-b301-d2939cd686dd`) |
+| D-6 | Fonts decision: self-host Public Sans (variable) and Source Serif, both SIL OFL 1.1 (free, redistribution allowed). Licenses ship in `public/fonts/`; the CSS keeps a system-font fallback. If a font is ever swapped for a paid or unclear one, fall back to the system stack | `public/fonts/`, `public/fonts/README.md` | Done (live Dec 4, 2026, production deploy `7c739cfb-fa3d-4417-b301-d2939cd686dd`) |
+| D-7 | Side-by-side screenshots, mockup and app, at 1280 and 390 widths, committed in the repo | `docs/design-shots/` | Done (live Dec 4, 2026, production deploy `7c739cfb-fa3d-4417-b301-d2939cd686dd`) |
+| D-8 | Unit and Playwright tests for the Top changes cap, anchors, sticky nav, approved and awaiting states, fonts and reduced motion | `tests/` | Done (live Dec 4, 2026, production deploy `7c739cfb-fa3d-4417-b301-d2939cd686dd`) |
+| D-9 | Theme list: Telecommunications dropped from the v1 topic list (matches X-3); "Later" strip on `/themes/` lists it with Spectrum, Semiconductors and AI governance | `themes.ts` | Done (live Dec 4, 2026, production deploy `7c739cfb-fa3d-4417-b301-d2939cd686dd`) |
 | D-10 | **Doc review of the real reports** (read the PDFs, replace example text with checked quotes, pages and numbers, then Mike approves each reading). Not part of PR 2 | M2 content | Not started. Waits for Mike's go-ahead |
 | D-11 | Mockup items left out because they point nowhere yet: Corrections, Atom feed, Report a correction, All editions (links were dead `#`) | Follow-up | Planned. Add when those pages exist |
-| D-12 | Small labels use CSS uppercase on sentence-case source text (kept from the mockup; source text stays sentence case) | Open design call | Open: keep or switch to plain sentence case |
+| D-12 | Small labels use CSS uppercase on sentence-case source text (kept from the mockup; source text stays sentence case) | House-rule exception | Done (decided Dec 4, 2026). Mike: "Keep the small labels in all caps as an exception". Source text stays sentence case; CSS may uppercase small labels (tags, eyebrows, table headers). Live on production deploy `7c739cfb-fa3d-4417-b301-d2939cd686dd`. |
 
 ## V1 plan: the cyber threat picture, as 4 pairs
 
@@ -148,7 +148,7 @@ Plain topic names, not NIST CSF functions. Starting list: Ransomware, China, Rus
 |---|---|---|---|
 | M3-1 | Mike approves creating the Cloudflare Pages project | Approval | Done (Dec 4, 2026) |
 | M3-2 | Create the free Pages project `gov-patch-notes` (direct upload) | `gov-patch-notes.pages.dev` | Done (Dec 4, 2026): zero deployments |
-| M3-3 | First production deploy of the static export | Live site | Planned. **Needs Mike's own OK; each deploy OK covers exactly one deploy.** See `DEPLOY.md` |
+| M3-3 | First production deploy of the static export | Live site | Done (Dec 4, 2026, 8:34 AM PT). Mike's OK: "first deploy". Deployment `7c739cfb-fa3d-4417-b301-d2939cd686dd` at https://gov-patch-notes.pages.dev (unique: https://7c739cfb.gov-patch-notes.pages.dev), SHA `723303efa8d4dd532cb15078e910ce722d3b32a1`. Rollback: none (first deploy). Further deploys still need Mike's own OK, one deploy per OK. See `DEPLOY.md` |
 | M3-4 | Write-up and post drafts (Mike posts) | Drafts | Planned |
 
 ## Later: more series and wave 2
@@ -199,5 +199,12 @@ Mike approved creating the project ("Yes, have Builder create a private repo and
 
 Mike approved the mockup and the Top changes idea ("I like this. And I agree, there should be an executive summary or 3 block top changes from an individual report. Have @Builder layout the css for this and the framework but NO doc review yet"), relayed by Product Lead on Dec 4, 2026.
 
-- D-1 to D-9 and D-12 are in this PR (In review). D-10 (doc review) is Not started.
-- No deploy, no preview deployment, no other resources. No report PDF was opened.
+Merged to main as `723303efa8d4dd532cb15078e910ce722d3b32a1`. D-1 to D-9 are Done (live). D-12 is decided (see below). D-10 (doc review) is still Not started. D-11 is still Planned.
+
+## PR 3: first-deploy log and the all-caps label exception
+
+Mike approved one production deploy ("first deploy") and the all-caps label exception ("Keep the small labels in all caps as an exception"), relayed by Product Lead on Dec 4, 2026.
+
+- First production deploy: `7c739cfb-fa3d-4417-b301-d2939cd686dd` at 8:34 AM PT on Dec 4, 2026, SHA `723303ef`. Recorded in `DEPLOY.md`. Rollback: none.
+- D-12 decided and written into `AGENTS.md` as a house-rule exception.
+- No further deploy in this PR. No doc review. No report PDF was opened.
