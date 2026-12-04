@@ -38,7 +38,11 @@ test("series to edition to change page", async ({ page }) => {
 test("baseline edition has no comparison", async ({ page }) => {
   await page.goto("/series/odni-ata/2025/");
   await expect(page.getByText("Baseline edition", { exact: false }).first()).toBeVisible();
-  await expect(page.getByText("TODO: confirm the official ODNI")).toBeVisible();
+  await expect(page.getByRole("link", { name: /Open the PDF/ })).toHaveAttribute(
+    "href",
+    "https://archive.dni.gov/files/ODNI/documents/assessments/ATA-2025-Unclassified-Report.pdf",
+  );
+  await expect(page.getByText("TODO: confirm the official ODNI")).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Top changes" })).toHaveCount(0);
 });
 
