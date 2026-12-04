@@ -1,0 +1,177 @@
+# Roadmap
+
+Every feature, bug fix and audit finding goes here with its status, in the same PR or before work starts, and is marked done when it ships. Source plan: `docs/scope.md` (the Researcher's scoping doc of Dec 3, 2026; section 3 is the v1 recommendation, section 4 the page and data model).
+
+Statuses: **Planned**, **In progress**, **In review**, **Drafted**, **Done**, **Blocked**, **Dropped**.
+
+"Done" means shipped. Nothing in this repo is deployed yet, so anything built in PR 1 is **In review** until it merges and Mike approves a deploy.
+
+## Principles (from the scoping doc)
+
+- The primary object is the **series**. Each series lists its **editions**, and each edition after the first gets a **change page** that compares it with the previous edition. Cross-agency comparison is the second layer.
+- **Link out to the official PDFs. Do not host them.** Store the URL, fetch date and verification method. A hash and a Wayback link come with the extraction pipeline (V5).
+- **Themes are plain topic names** (Ransomware, China, Critical infrastructure), not NIST CSF categories.
+- **Impacts and risks have two parts**: what the report says (quoted, with a page), and the tracker's reading (labeled, Mike-approved before it publishes).
+- **Differences are questions, not conclusions.** No adjectives like "weakened". Neutral labels: structure, scope, vocabulary, numbers.
+- **Never invent findings, numbers or quotes.** Nothing publishes until a person has checked every quote against the PDF page.
+
+## M0 Setup
+
+| ID | Task | Output | Status |
+|---|---|---|---|
+| M0-1 | Mike approves the project, a private repo and a free Cloudflare Pages project | Approval | Done (Dec 4, 2026): "Yes, have Builder create a private repo and a free Cloudflare Pages project for the tracker" |
+| M0-2 | Mike names the project | Name | Done (Dec 4, 2026): "Lets go with Gov Patch Notes" |
+| M0-3 | Create private repo `mvaldes7/gov-patch-notes`; README and `.gitignore` on `main` | Repo | Done (Dec 4, 2026) |
+| M0-4 | Create free Cloudflare Pages project `gov-patch-notes` (direct upload, no Git, production branch `main`), with no deployment | Project at `gov-patch-notes.pages.dev` | Done (Dec 4, 2026, 7:40 AM PT). Zero deployments. See `DEPLOY.md` |
+| M0-5 | AGENTS.md working rules, CLAUDE.md and `.cursor/rules` pointers; ROADMAP.md; DEPLOY.md; scoping doc copied to `docs/scope.md` | Docs | In review (PR 1) |
+
+## M1 Scaffold (PR 1)
+
+| ID | Task | Output | Status |
+|---|---|---|---|
+| M1-1 | Next.js, TypeScript, static export, pnpm, same stack as `bay-area-er-atlas` | App skeleton | In review (PR 1) |
+| M1-2 | Typed content schema: series, edition, change page, themes, source links with verification date, `todos` | `src/content/types.ts` | In review (PR 1) |
+| M1-3 | Route structure: `/` home list of series, `/series/[series]/`, `/series/[series]/[edition]/`, plus `/themes/`, `/themes/[theme]/`, `/methodology/`, 404 | Pages | In review (PR 1) |
+| M1-4 | Placeholder sample content for the four v1 series and eight editions, clearly marked, no invented findings | `src/content/sample.ts` | In review (PR 1) |
+| M1-5 | `reading.approved` gate: unapproved readings do not render and their text is not in `out/` | `publishableReading`, unit and Playwright tests | In review (PR 1) |
+| M1-6 | Content validation: official hosts only, https, a quote and page for any non-placeholder item, no NIST CSF theme names, every edition with a previous edition has a change page | `pnpm content:check` | In review (PR 1) |
+| M1-7 | GitHub Actions CI: lint, typecheck, unit tests, content check, build, Playwright with axe | `.github/workflows/ci.yml` | In review (PR 1) |
+| M1-8 | UI pass with web-interface-guidelines and make-interfaces-feel-better; 44px hit areas, light only, no emojis, no motion libraries, no paid fonts | UI | In review (PR 1) |
+
+## V1 plan: the cyber threat picture, as 4 pairs
+
+Subtopic: **Cyber threat landscape and national posture**, with the AI and quantum thread running through it. Four series, each tracked as a pair of editions (8 documents). Source: `docs/scope.md` section 3.
+
+Link status key: **Verified** means the URL was fetched on Dec 4, 2026 and loaded with the expected title or page count. Only verified links are in the site.
+
+| ID | Pair | Why it is in | Editions and links | Link status | Status |
+|---|---|---|---|---|---|
+| V1-1 | **ODNI Annual Threat Assessment, 2025 to 2026** | Flagship. Annual, March, statutory. Strong "added and dropped" signal. Unclassified public version of a classified assessment. | 2025: Senate Intelligence Committee copy. 2026: official ODNI PDF (`dni.gov`) and Senate copy | 2026 official: Verified (blocks curl, loaded through the fetch tool). 2025 official ODNI URL: **unconfirmed, TODO**; Senate copy Verified | Planned: pair is set up in PR 1 with placeholder change page; real change summary not started |
+| V1-2 | **FBI IC3 Internet Crime Report, 2024 to 2025** | Cleanest quantitative year-over-year series. Victim-submitted, self-reported data. | `ic3.gov/AnnualReport/Reports/2024_IC3Report.pdf` (47 pages), `.../2025_IC3Report.pdf` (66 pages) | Verified | Planned (same) |
+| V1-3 | **CISA Year in Review, 2024 to 2025** | How the agency describes itself. Web pages only, so no page numbers: cite by heading and a text fragment. | `cisa.gov/about/2024YIR`, `cisa.gov/about/2025YIR` | Verified (HTML). Publication dates: **unconfirmed, TODO** | Planned (same) |
+| V1-4 | **2023 National Cybersecurity Strategy to the Mar 2026 Cyber Strategy** | Not annual, but the highest-interest edition-to-edition comparison. 39 pages in 2023, 7 pages in 2026. | 2023: White House archive PDF. 2026: `whitehouse.gov` PDF "President Trump's Cyber Strategy for America" | Verified | Planned (same) |
+| V1-5 | Hero pair: lead the launch with ATA 2025 to 2026 (the scoping doc's worked example found a real structure change and a dropped-term text match) | Most shareable first change page | Same as V1-1 | n/a | Planned. Review capacity is 2 to 3 hours a week (OQ-5, decided Dec 4, 2026, relayed by Product Lead) |
+| V1-6 | Neutral comparability note on each pair: ATA = threat assessment, IC3 = complaint counts, CISA = agency scorecard, strategy = policy statement. They overlap on topics, not scope | Honest framing | Methodology page | n/a | Planned (stub on `/methodology/` in PR 1) |
+
+### Unverified or open links (also marked `TODO` in `src/content/sample.ts`)
+
+| ID | Item | Status |
+|---|---|---|
+| L-1 | Official ODNI (`dni.gov`) URL for the 2025 ATA. Only the Senate Intelligence Committee copy is verified | Open (TODO) |
+| L-2 | Publication dates for IC3 2024 and 2025 and CISA Year in Review 2024 and 2025 (scoping doc gives dates from search snippets only) | Open (TODO) |
+| L-3 | Series index pages (ODNI `intelligence.gov/annual-threat-assessment` blocks curl and was not loaded; IC3 and CISA indexes not recorded). No index URLs are on the site | Open |
+| L-4 | Wayback Machine links for every edition | Planned (V5) |
+
+## V2 Series, edition and change-page structure
+
+| ID | Task | Output | Status |
+|---|---|---|---|
+| V2-1 | Home: list of series with publisher, cadence, edition links, topics (scoping doc `/` and `/series`, merged for v1) | `/` | In review (PR 1). "What's new" feed and last-checked time planned (V2-7). No "expected soon" dates |
+| V2-2 | Series page: edition timeline with date, page count, baseline flag, source links; gaps shown explicitly (for example ATA has no 2020 edition) | `/series/[series]/` | In review (PR 1). Gaps and the "what stayed constant" panel planned |
+| V2-3 | Change page: edition compared with the previous edition. Blocks: Changed, Added, Dropped (question-framed), Impacts and risks (two parts), topics, review status | `/series/[series]/[edition]/` | In review (PR 1) with placeholder items only |
+| V2-4 | Baseline edition page (first edition in a series) | Same route | In review (PR 1) |
+| V2-5 | Numbers table on change pages (for example IC3 complaints and losses year over year), with provenance label ("victim-reported") | Table | Planned. Numbers come from deterministic extraction, never an LLM |
+| V2-6 | Source viewer metadata: final URL, fetch date, SHA-256, Wayback link, license note, link to the original PDF (`#page=N` for PDFs, text fragment for HTML) | `/series/[series]/[edition]/source/` | Planned |
+| V2-7 | Home "What's new" feed and last-checked time. No "expected soon" dates or predicted release list (OQ-7 decided) | Home sections | Planned for the feed and last-checked time. The "expected soon" watchlist is Dropped (Dec 4, 2026, relayed by Product Lead) |
+| V2-8 | Superseded and rescinded banners: edition `status` (active, superseded, rescinded, draft) and `superseded_by` | Schema and UI | Planned |
+| V2-9 | Atom feed `/feed.xml` of new edition summaries | Feed | Planned |
+| V2-10 | Public corrections log `/changelog/` | Page | Planned |
+| V2-11 | Pair view `/compare` for any two editions | Page | Planned (later) |
+
+## V3 Impacts and risks: two parts, with an approval gate
+
+| ID | Task | Output | Status |
+|---|---|---|---|
+| V3-1 | Part one, **"Stated by the source"**: impacts and risks the document itself states, each with an exact quote and page | `ChangePage.stated` | In review (PR 1: schema and UI; sample list is empty) |
+| V3-2 | Part two, **"Tracker's reading"**: the tracker's own inference, visually distinct, labeled as not the agency's view | `ChangePage.reading` | In review (PR 1) |
+| V3-3 | **Mike approves every reading before it publishes.** A reading renders only when `reading.approved` is true with `approvedBy` and `approvedOn`; otherwise the page shows only that a reading is waiting, never its text | `publishableReading`, unit tests, Playwright test that greps `out/` | In review (PR 1) |
+| V3-4 | Human review gate for the whole page: every quote checked against the PDF page, every number checked, every "dropped" item re-searched for synonyms. `reviewStatus`: placeholder, draft, reviewed | Process and schema field | In review (PR 1: field and validation); process Planned |
+| V3-5 | Review log: who approved what and when (`approvedBy`, `approvedOn`; reviewer date per page) | Schema | Planned |
+
+## V4 Topics (themes)
+
+Plain topic names, not NIST CSF functions. Starting list: Ransomware, China, Russia, Iran, North Korea, Critical infrastructure, Telecommunications, Artificial intelligence, Quantum computing, Fraud and scams, Federal cyber policy.
+
+| ID | Task | Output | Status |
+|---|---|---|---|
+| V4-1 | Seed the topic list and tag series and change pages | `src/content/themes.ts` | In review (PR 1). Series tags are the tracker's own and shown as placeholders until confirmed against the reports |
+| V4-2 | `/themes/` index and `/themes/[theme]/` listing series tagged with a topic | Pages | In review (PR 1) |
+| V4-3 | Guard: a validation fails if a theme is named after a NIST CSF function | `validateCorpus` | In review (PR 1) |
+| V4-4 | Synonym and alias map ("Department of Defense" and "Department of War", "AI" and "artificial intelligence"); version the topic list | Data | Planned |
+| V4-5 | Layer 2, cross-agency view per topic: who says what, grouped by year, labeled agree, diverge or different scope | `/themes/[theme]/` | Planned (after the YoY layer is live) |
+
+## V5 Extraction and verification pipeline (after the scaffold)
+
+| ID | Task | Output | Status |
+|---|---|---|---|
+| V5-1 | Fetch and snapshot: store SHA-256 and fetch date; keep a Wayback link; prefer a mirror for hosts that block automated fetches (`dni.gov`, `intelligence.gov` and others return 403 to curl) | Script | Planned |
+| V5-2 | Per-page text extraction (`pdftotext`) storing both the PDF page index and the printed page marker | Script | Planned |
+| V5-3 | Claim and theme extraction with an exact quote required for every claim | Script | Planned |
+| V5-4 | Deterministic quote check: each quote must be an exact substring of the normalized page text, or it is rejected. Pure code | Script and tests | Planned |
+| V5-5 | Deterministic edition-to-edition diff first (headings, sentences, extracted numbers); a model labels and summarizes but does not invent the diff | Script | Planned |
+| V5-6 | Export reviewed content to `data/*.json`; the site reads JSON at build time. Optional local authoring in SQL Server (SSMS) | Export | Planned (open question OQ-9) |
+| V5-7 | Daily GitHub Actions poll for new editions that opens a PR for human review. Needs Mike's OK (new automation) | Workflow | Planned |
+
+## M2 Content
+
+| ID | Task | Output | Status |
+|---|---|---|---|
+| M2-1 | First real change page: ATA 2025 to 2026 | Change page | Planned |
+| M2-2 | IC3 2024 to 2025 | Change page | Planned |
+| M2-3 | CISA Year in Review 2024 to 2025 | Change page | Planned |
+| M2-4 | 2023 National Cybersecurity Strategy to Mar 2026 Cyber Strategy | Change page | Planned |
+| M2-5 | Methodology page, full version (verification, human gate, limits, corrections policy, license and attribution) | `/methodology/` | Planned (stub in PR 1) |
+| M2-6 | Per-source terms pass before quoting at length (agency seals excluded; third-party material in reports; USCC terms page not found) | Notes | Planned |
+
+## M3 Launch
+
+| ID | Task | Output | Status |
+|---|---|---|---|
+| M3-1 | Mike approves creating the Cloudflare Pages project | Approval | Done (Dec 4, 2026) |
+| M3-2 | Create the free Pages project `gov-patch-notes` (direct upload) | `gov-patch-notes.pages.dev` | Done (Dec 4, 2026): zero deployments |
+| M3-3 | First production deploy of the static export | Live site | Planned. **Needs Mike's own OK; each deploy OK covers exactly one deploy.** See `DEPLOY.md` |
+| M3-4 | Write-up and post drafts (Mike posts) | Drafts | Planned |
+
+## Later: more series and wave 2
+
+| ID | Task | Status |
+|---|---|---|
+| X-1 | Next in line once v1 is live: GAO High-Risk List, NITRD Supplement (FY2025 to FY2026), NQI Supplement, USCC Annual Report | Planned |
+| X-2 | Wave 2, AI governance: ATA 2026 AI and quantum section, IC3 2025 AI section, NITRD, NIST AI RMF and AI 100-2, the AI Action Plan with the EO supersession timeline, GAO and CRS items, Federal AI Use Case Inventory | Planned |
+| X-3 | Telecom, spectrum and semiconductors: FCC Section 706, FCC Communications Marketplace Report, NTIA Internet Use Survey, BIS semiconductor and export-control rules. Held back from v1 | Planned (Dec 4, 2026, relayed by Product Lead: later, not v1) |
+
+## Risks to design around (from `docs/scope.md` section 3.6)
+
+| ID | Risk | Rule | Status |
+|---|---|---|---|
+| R-1 | Political framing across administrations | Show both editions' words side by side; neutral change labels; no adjectives | Planned (content rule in AGENTS.md) |
+| R-2 | Superseded or rescinded documents | `status` and `superseded_by` per edition, with a banner | Planned (V2-8) |
+| R-3 | Renamed agencies, domains and terms | Alias tables; store original URL, final URL and Wayback link; do not key on domain | Planned (V4-4) |
+| R-4 | LLM hallucination | Exact-substring quote check; numbers from deterministic extraction; human gate | Planned (V5-3, V5-4, V3-4) |
+| R-5 | Absence is not evidence | Label "not found by text match" and ask a question; re-search synonyms | In review (AGENTS.md content rule 5) |
+| R-6 | Classified versus unclassified scope | Visible "Unclassified public version" tag on the ATA | In review (PR 1) |
+| R-7 | Self-reported data | Provenance label on each metric (IC3 is victim-reported) | In review (PR 1: series purpose text); per-metric labels planned (V2-5) |
+| R-8 | Source access and link rot | Official link plus mirror; own hashed record; manual drop path for blocked PDFs | Planned (V5-1) |
+| R-9 | Copyright of embedded material | Text and short quotes with attribution only; no figure republishing; no agency seals | In review (footer and AGENTS.md) |
+| R-10 | Impacts and risks read as advocacy | Two-part design with Mike's approval gate | In review (V3) |
+
+## Open questions for Mike (from `docs/scope.md` section 6)
+
+| ID | Question | Status |
+|---|---|---|
+| OQ-1 | Launch subtopic: cyber threat landscape (recommended and approved as the v1 scope) | Decided: cyber threat picture |
+| OQ-3 | Impacts and risks: two-part design with a human approval gate | Decided: two parts, readings need Mike's approval |
+| OQ-4 | Host PDF copies or link out only | Decided: link out only |
+| OQ-5 | Hours a week Mike can spend on the review gate (sets how many series we can track) | Decided (Dec 4, 2026, relayed by Product Lead): 2 to 3 hours a week |
+| OQ-7 | Publish predicted release dates ("expected soon") or react only to real releases | Decided (Dec 4, 2026, relayed by Product Lead): no "expected soon" dates. React only to real releases |
+| OQ-9 | Taxonomy seed | Decided: plain topics, not NIST CSF |
+| OQ-10 | Keep telecom, spectrum and semiconductors in the long-term list or hold back until the cyber and AI v1 is live | Decided (Dec 4, 2026, relayed by Product Lead): later, not v1. Moved to X-3 |
+| OQ-11 | License for the code (ER Atlas uses MIT) | Decided (Dec 4, 2026, relayed by Product Lead): leave the repo unlicensed while it is private. Decide before going public |
+
+## PR 1: scaffold
+
+Mike approved creating the project ("Yes, have Builder create a private repo and a free Cloudflare Pages project for the tracker") and named it ("Lets go with Gov Patch Notes"), relayed by Product Lead on Dec 4, 2026.
+
+- M0-1 to M0-5, M1-1 to M1-8, V1 to V4 scaffolding and the V3-3 approval gate are in this PR (In review).
+- No deploy, no deployment of any kind, no custom domain, no KV, D1, R2 or Workers.
+- Follow-up: OQ-5, OQ-7, OQ-10 and OQ-11 marked decided (Dec 4, 2026, relayed by Product Lead). The "expected soon" watchlist is dropped. Telecom, spectrum and semiconductors moved to X-3. No LICENSE file; the repo stays unlicensed while it is private.
