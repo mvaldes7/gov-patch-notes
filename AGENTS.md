@@ -43,3 +43,10 @@ pnpm content:check   # validates the content corpus
 pnpm build           # static export to out/
 pnpm test:e2e        # Playwright against out/ (run pnpm build first)
 ```
+
+## Design and content rules added in PR 2
+
+- Styles are hand-written CSS in `src/app/globals.css`. No CSS framework, no motion library. Fonts are self-hosted from `public/fonts/` (free, OFL only; see `public/fonts/README.md`).
+- Every change page has an executive summary: `topChanges` (at most 3 blocks, each with a kind, title, text and an anchor to its detail section) and an optional one-line `summary`. `pnpm content:check` fails on a fourth block.
+- While a page is `placeholder`, all new text starts with "[Example", quotes and pages are null, and the approver is "[Example reviewer]". Do not open report PDFs or add real findings until Mike starts the doc review (ROADMAP D-10).
+- An awaiting-approval reading shows its state only. Never render or bundle its text.
