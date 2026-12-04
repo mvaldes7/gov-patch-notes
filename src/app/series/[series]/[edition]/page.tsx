@@ -2,22 +2,28 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { SourceLinks } from "@/components/SourceLinks";
-import { TopicChips } from "@/components/TopicChips";
-import type { ChangeBlock, ChangeItem, StatedItem } from "@/content/types";
+import { ChangeSection, ImpactsSection } from "@/components/ChangeBlocks";
+import { ExecutiveSummary } from "@/components/ExecutiveSummary";
+import { OnThisPage, type TocEntry } from "@/components/OnThisPage";
+import { ExampleTag, ExternalArrow, Tag, BlockTag } from "@/components/Tags";
+import type { Edition } from "@/content/types";
 import {
+  assertValidCorpus,
+  corpus,
   editionPaths,
   getChangePage,
   getEdition,
   getEditionById,
   getSeries,
-  hasPendingReading,
-  publishableReading,
+  itemsOf,
 } from "@/lib/content";
+import { primarySource } from "@/components/QuoteBlock";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
+  // A build cannot ship content that breaks a rule (for example more than three Top changes blocks).
+  assertValidCorpus();
   return editionPaths();
 }
 
@@ -27,31 +33,33 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { series, edition } = await params;
   const s = getSeries(series);
   const e = getEdition(series, edition);
-  return { title: s && e ? `${s.title}, ${e.label}` : "Edition" };
+  if (!s || !e) return { title: "Edition" };
+  const prev = e.previousEditionId ? getEditionById(e.previousEditionId) : undefined;
+  return { title: prev ? `${s.shortTitle}, ${prev.label} to ${e.label}: what changed` : `${s.shortTitle}, ${e.label}` };
 }
 
-const BLOCK_LABELS: Record<ChangeBlock, string> = {
-  changed: "Changed",
-  added: "Added",
-  dropped: "Dropped",
-};
-
-function ItemList({ items, empty }: { items: (ChangeItem | StatedItem)[]; empty: string }) {
-  if (items.length === 0) return <p className="meta">{empty}</p>;
+function EditionCard({ edition, kind, isNew }: { edition: Edition; kind: string; isNew?: boolean }) {
+  const src = primarySource(edition);
   return (
-    <ul className="plain-list">
-      {items.map((item, i) => (
-        <li key={i}>
-          {item.placeholder ? <span className="tag tag-placeholder">Placeholder</span> : null}
-          {item.summary}
-          {item.quote && item.page !== null ? (
-            <blockquote>
-              &ldquo;{item.quote}&rdquo; (page {item.page})
-            </blockquote>
-          ) : null}
-        </li>
-      ))}
-    </ul>
+    <div className={`card ed-card${isNew ? " new" : ""}`}>
+      <span className="k">{kind}</span>
+      <div className="y num">{edition.label}</div>
+      <p>
+        {edition.publishedLabel ?? "Publication date not confirmed"}
+        {edition.pageCount !== null ? (
+          <>
+            {" "}
+            &middot; <span className="num">{edition.pageCount}</span> pages
+          </>
+        ) : null}
+      </p>
+      {src ? (
+        <a href={src.url} target="_blank" rel="noopener noreferrer">
+          {src.format === "pdf" ? "Open the PDF" : "Open the page"} <ExternalArrow />
+          <span className="sr-only"> (opens the {src.kind === "official" ? "official" : "mirror"} source in a new tab)</span>
+        </a>
+      ) : null}
+    </div>
   );
 }
 
@@ -62,95 +70,193 @@ export default async function EditionPage({ params }: Props) {
   if (!s || !e) notFound();
   const prev = e.previousEditionId ? getEditionById(e.previousEditionId) : undefined;
   const page = getChangePage(e.id);
-  const reading = publishableReading(page?.reading);
-  const pending = hasPendingReading(page?.reading);
+  const seriesIndex = corpus.series.findIndex((x) => x.id === s.id);
+  const neighbor = corpus.series[(seriesIndex + 1) % corpus.series.length];
+  const neighborEditions = corpus.editions.filter((x) => x.seriesId === neighbor.id);
+  const neighborLatest = neighborEditions[neighborEditions.length - 1];
 
-  return (
-    <main id="main" className="page">
-      <Breadcrumbs
-        items={[
-          { label: "Series", href: "/" },
-          { label: s.title, href: `/series/${s.id}/` },
-          { label: e.label },
-        ]}
-      />
-      <h1>
-        {s.title}, {e.label}
-      </h1>
-      <p className="meta">
-        {s.publisher} · {e.publishedLabel ?? "Publication date not confirmed"}
-        {e.pageCount !== null ? ` · ${e.pageCount} pages` : ""}
-      </p>
-      {s.classificationNote ? (
-        <p className="meta">
-          <span className="tag">{s.classificationNote}</span>
-        </p>
-      ) : null}
-      <SourceLinks edition={e} />
-
-      {!prev || !page ? (
-        <>
-          <h2>Baseline edition</h2>
-          <p className="lede">
-            This is the first edition tracked in this series, so there is no earlier edition to compare it with. The next edition
-            will be compared with this one.
-          </p>
-        </>
-      ) : (
-        <>
-          <h2>
-            Changes from {prev.label} to {e.label}
-          </h2>
-          <p className="meta">
-            Compared with the{" "}
-            <Link href={`/series/${s.id}/${prev.label}/`}>{prev.label} edition</Link>.
-            {page.reviewStatus === "placeholder" ? " Review status: placeholder, not reviewed." : ` Review status: ${page.reviewStatus}.`}
-          </p>
-          {page.reviewStatus === "placeholder" ? (
-            <div className="note">
-              <p>
-                Placeholder content. No change has been written for this pair yet, and nothing here is a finding from either report.
-              </p>
+  // Baseline edition: nothing to compare with.
+  if (!prev || !page) {
+    return (
+      <main id="main">
+        <div className="wrap">
+          <Breadcrumbs
+            items={[
+              { label: "Home", href: "/" },
+              { label: s.shortTitle, href: `/series/${s.id}/` },
+              { label: `${e.label} edition` },
+            ]}
+          />
+          <div className="page-head">
+            <p className="eyebrow">Baseline edition &middot; {corpus.launchTheme.title}</p>
+            <h1>
+              {s.shortTitle}: {e.label}
+            </h1>
+            <p className="lede">
+              This is the first edition tracked in this series, so there is no earlier edition to compare it with. The next edition
+              will be compared with this one.
+            </p>
+            <div className="cp-meta" style={{ gridTemplateColumns: "minmax(0, 28rem)" }}>
+              <EditionCard edition={e} kind="Baseline edition" isNew />
             </div>
-          ) : null}
-          <div className="blocks two">
-            {(["changed", "added", "dropped"] as const).map((block) => (
-              <section key={block} className="card" aria-labelledby={`block-${block}`}>
-                <h3 id={`block-${block}`}>{BLOCK_LABELS[block]}</h3>
-                <ItemList items={page.changes.filter((c) => c.block === block)} empty="Nothing entered yet." />
-              </section>
+            {e.todos.map((t) => (
+              <p className="example-note" key={t}>
+                <ExampleTag>To be confirmed</ExampleTag>&ensp;<span className="todo">{t}</span>
+              </p>
             ))}
           </div>
+          <section className="section" aria-labelledby="next-h">
+            <div className="section-head">
+              <h2 id="next-h">Compare with the next edition</h2>
+            </div>
+            <p>
+              <Link className="btn ghost" href={`/series/${s.id}/`}>
+                Back to {s.shortTitle}
+              </Link>
+            </p>
+          </section>
+        </div>
+      </main>
+    );
+  }
 
-          <h2>Impacts and risks</h2>
-          <div className="blocks two">
-            <section className="card" aria-labelledby="stated">
-              <h3 id="stated">Stated by the source</h3>
-              <p className="meta">What the report itself says, quoted with a page number.</p>
-              <ItemList items={page.stated} empty="Nothing entered yet." />
-            </section>
-            <section className="card" aria-labelledby="reading">
-              <h3 id="reading">Tracker&rsquo;s reading</h3>
-              <p className="meta">The tracker&rsquo;s own interpretation. It is not the agency&rsquo;s view.</p>
-              {reading ? (
-                <div className="reading">
-                  <p>{reading.text}</p>
-                  <p className="meta">
-                    Approved by {reading.approvedBy} on {reading.approvedOn}.
-                  </p>
+  const changed = itemsOf(page, "changed");
+  const added = itemsOf(page, "added");
+  const dropped = itemsOf(page, "dropped");
+  const toc: TocEntry[] = [
+    { id: "top-changes", label: "Top changes" },
+    { id: "changed", label: "Changed" },
+    { id: "added", label: "Added" },
+    { id: "dropped", label: "Dropped" },
+    { id: "impacts", label: "Impacts and risks" },
+    { id: "sources", label: "Sources" },
+  ];
+  const example = page.reviewStatus === "placeholder";
+  const sourcesEditions = [e, prev];
+
+  return (
+    <main id="main">
+      <div className="wrap">
+        <Breadcrumbs
+          items={[
+            { label: "Home", href: "/" },
+            { label: s.shortTitle, href: `/series/${s.id}/` },
+            { label: `${prev.label} to ${e.label}` },
+          ]}
+        />
+        <div className="page-head" style={{ borderBottom: 0, paddingBottom: 0 }}>
+          <p className="eyebrow">Change page &middot; {corpus.launchTheme.title}</p>
+          <h1>
+            {s.shortTitle}: {prev.label} &rarr; {e.label}
+          </h1>
+          <p className="lede">
+            What changed, what was added and what was dropped between the {prev.label} and {e.label} editions of the{" "}
+            {s.shortTitle} ({s.publisherShort}).
+          </p>
+
+          <ExecutiveSummary page={page} />
+
+          <div className="cp-meta">
+            <EditionCard edition={prev} kind="Older edition" />
+            <div className="cp-arrow" aria-hidden="true">
+              &rarr;
+            </div>
+            <EditionCard edition={e} kind="Newer edition" isNew />
+          </div>
+          <nav className="glance" aria-label="Summary of this change page">
+            <a href="#changed">
+              <strong>{changed.length}</strong>
+              <span>
+                <BlockTag block="changed" />
+              </span>
+            </a>
+            <a href="#added">
+              <strong>{added.length}</strong>
+              <span>
+                <BlockTag block="added" />
+              </span>
+            </a>
+            <a href="#dropped">
+              <strong>{dropped.length}</strong>
+              <span>
+                <BlockTag block="dropped" />
+              </span>
+            </a>
+            <a href="#impacts">
+              <strong>{page.stated.length}</strong>
+              <span>
+                <Tag tone="teal">Impacts &amp; risks</Tag>
+              </span>
+            </a>
+          </nav>
+          {example ? (
+            <p className="example-note">
+              <ExampleTag />
+              &ensp;Item counts, summaries and quotes on this page are example text. No report has been reviewed yet. Last reviewed:
+              [Example date].
+            </p>
+          ) : null}
+        </div>
+
+        <div className="cp-layout">
+          <OnThisPage entries={toc} />
+          <div>
+            <ChangeSection block="changed" items={changed} previous={prev} current={e} />
+            <ChangeSection block="added" items={added} previous={prev} current={e} />
+            <ChangeSection block="dropped" items={dropped} previous={prev} current={e} />
+            <ImpactsSection items={page.stated} current={e} />
+
+            <section className="block" id="sources" aria-labelledby="sources-h">
+              <div className="block-head">
+                <h2 id="sources-h">Sources and checks</h2>
+              </div>
+              <div className="card source-box" style={{ marginTop: 20 }}>
+                <div>
+                  <h3>Official documents</h3>
+                  <ul>
+                    {sourcesEditions.flatMap((ed) =>
+                      ed.sources.map((src) => (
+                        <li key={src.url}>
+                          <a href={src.url} target="_blank" rel="noopener noreferrer">
+                            {ed.label}: {src.label} <ExternalArrow />
+                            <span className="sr-only"> (opens in a new tab)</span>
+                          </a>
+                        </li>
+                      )),
+                    )}
+                  </ul>
                 </div>
-              ) : pending ? (
-                <p className="meta">A reading is drafted and waiting for approval. It is not shown until it is approved.</p>
-              ) : (
-                <p className="meta">No reading yet.</p>
-              )}
+                <div>
+                  <h3>How this page was checked</h3>
+                  <ul>
+                    <li style={{ display: "flex", alignItems: "center", minHeight: 44 }}>
+                      <span>
+                        Links checked <span className="num">{e.sources[0]?.verifiedOn ?? "not yet"}</span>
+                      </span>
+                    </li>
+                    <li style={{ display: "flex", alignItems: "center", gap: 8, minHeight: 44, flexWrap: "wrap" }}>
+                      <span>Every quote checked against its PDF page:</span>
+                      {example ? <ExampleTag>Example, not yet done</ExampleTag> : <Tag tone="teal">Done</Tag>}
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div className="pn">
+                <Link href={`/series/${s.id}/`}>
+                  <small>Back to series</small>
+                  <span>&larr; {s.shortTitle}</span>
+                </Link>
+                <Link href={`/series/${neighbor.id}/${neighborLatest.label}/`}>
+                  <small>Same theme</small>
+                  <span>
+                    {neighbor.shortTitle}, {neighborLatest.label} &rarr;
+                  </span>
+                </Link>
+              </div>
             </section>
           </div>
-
-          <h2>Topics</h2>
-          <TopicChips topics={page.themes} />
-        </>
-      )}
+        </div>
+      </div>
     </main>
   );
 }

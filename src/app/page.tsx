@@ -1,55 +1,167 @@
 import Link from "next/link";
-import { TopicChips } from "@/components/TopicChips";
-import { corpus, editionsOf } from "@/lib/content";
+import { BlockTag, ExampleTag, Tag } from "@/components/Tags";
+import { corpus, editionsOf, getTheme } from "@/lib/content";
 
 export default function HomePage() {
-  return (
-    <main id="main" className="page">
-      <h1>What changed in recurring federal tech reports</h1>
-      <p className="lede">
-        Each report series links to its year-over-year editions. Each new edition gets a plain summary of what changed, what was
-        added, and the impacts and risks.
-      </p>
-      <div className="note">
-        <p>
-          Placeholder content. The series, links and page counts below are real. The change summaries are empty until someone
-          has read the reports and entered quoted findings.
-        </p>
-      </div>
+  const latest = corpus.series.map((s) => {
+    const eds = editionsOf(s.id);
+    return { series: s, edition: eds[eds.length - 1], count: eds.length };
+  });
+  const firstChange = corpus.changePages[0];
+  const firstEdition = corpus.editions.find((e) => e.id === firstChange?.editionId);
+  const featuredHref = firstEdition ? `/series/${firstEdition.seriesId}/${firstEdition.label}/` : "/themes/";
+  const launchTopics = corpus.series.flatMap((s) => s.topics).filter((t, i, a) => a.indexOf(t) === i);
 
-      <h2>Cyber threat picture</h2>
-      <p className="meta">Four series, each tracked as a pair of editions.</p>
-      <ul className="stack">
-        {corpus.series.map((s) => {
-          const eds = editionsOf(s.id);
-          return (
-            <li key={s.id} className="card">
-              <h3>
-                <Link href={`/series/${s.id}/`}>{s.title}</Link>
-              </h3>
-              <p className="meta">
-                {s.publisher} · {s.cadence === "annual" ? "Annual" : "Irregular"}
-              </p>
-              {s.classificationNote ? (
-                <p className="meta">
-                  <span className="tag">{s.classificationNote}</span>
-                </p>
-              ) : null}
-              <p>{s.purpose}</p>
-              <ul className="edition-links" aria-label={`Editions of ${s.title}`}>
-                {eds.map((e) => (
-                  <li key={e.id}>
-                    <Link className="btn-link secondary" href={`/series/${s.id}/${e.label}/`}>
-                      {e.label}
-                    </Link>
-                  </li>
+  return (
+    <main id="main">
+      <section className="hero">
+        <div className="wrap hero-grid">
+          <div>
+            <p className="eyebrow">Year-over-year, report by report</p>
+            <h1>What changed in federal tech reports, edition by edition.</h1>
+            <p className="lede">
+              Federal agencies publish the same reports every year. We put each edition next to the last one and show what changed,
+              what was added and what was dropped, with quotes and page numbers that link to the official PDF.
+            </p>
+            <div className="btn-row">
+              <Link className="btn" href={featuredHref}>
+                Read the latest change page{" "}
+                <span className="arrow" aria-hidden="true">
+                  &rarr;
+                </span>
+              </Link>
+              <Link className="btn ghost" href="/themes/">
+                Browse by theme
+              </Link>
+            </div>
+          </div>
+          <aside className="card legend" aria-labelledby="legend-h">
+            <div className="legend-head">
+              <strong id="legend-h">How to read a change page</strong>
+              <ExampleTag />
+            </div>
+            <ul>
+              <li>
+                <BlockTag block="changed" />
+                <span>Same topic, different wording, structure or scope.</span>
+              </li>
+              <li>
+                <BlockTag block="added" />
+                <span>In the new edition, not in the old one.</span>
+              </li>
+              <li>
+                <BlockTag block="dropped" />
+                <span>In the old edition, no text match in the new one.</span>
+              </li>
+              <li>
+                <Tag tone="teal">Impacts &amp; risks</Tag>
+                <span>What the report says, then the tracker&rsquo;s reading, approved by a named person.</span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
+          <div className="theme-band">
+            <div>
+              <p className="eyebrow">Launch theme</p>
+              <h2>{corpus.launchTheme.title}</h2>
+              <p>{corpus.launchTheme.description}</p>
+              <ul className="chips" aria-label="Topics in this theme">
+                {launchTopics.map((id) => (
+                  <li key={id}>{getTheme(id)?.label}</li>
                 ))}
               </ul>
-              <TopicChips topics={s.topics} />
+            </div>
+            <Link className="btn" href="/themes/">
+              Open the theme{" "}
+              <span className="arrow" aria-hidden="true">
+                &rarr;
+              </span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
+          <div className="section-head">
+            <h2>Latest editions</h2>
+          </div>
+          <ul className="rows">
+            {latest.map(({ series, edition }) => (
+              <li className="row" key={series.id}>
+                <span className="date">{edition.publishedLabel ?? "Date not confirmed"}</span>
+                <div>
+                  <h3>
+                    <Link href={`/series/${series.id}/${edition.label}/`}>
+                      {series.shortTitle}, {edition.label}
+                    </Link>
+                  </h3>
+                  <p>
+                    {series.publisherShort}.{" "}
+                    {edition.previousEditionId
+                      ? `Compared with ${corpus.editions.find((e) => e.id === edition.previousEditionId)?.label}.`
+                      : "Baseline edition."}
+                    {series.formatNote.startsWith("Web") ? " Web page, cited by heading." : ""}
+                  </p>
+                </div>
+                <Tag tone="teal">Change page (example)</Tag>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section" id="series">
+        <div className="wrap">
+          <div className="section-head">
+            <h2>Tracked series</h2>
+            <p>Four series in the first release. Each lists its editions and links to every change page.</p>
+          </div>
+          <div className="grid-2">
+            {corpus.series.map((s) => (
+              <Link className="card series-card" href={`/series/${s.id}/`} key={s.id}>
+                <h3>{s.title}</h3>
+                <p className="pub">{s.publisher}</p>
+                <p className="desc">{s.purpose}</p>
+                <div className="series-meta">
+                  <Tag>{s.cadence === "annual" ? "Annual" : "Irregular"}</Tag>
+                  <Tag num>{editionsOf(s.id).length} editions</Tag>
+                  <Tag tone="teal">Change page (example)</Tag>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
+          <div className="section-head">
+            <h2>How it works</h2>
+          </div>
+          <ol className="steps">
+            <li>
+              <h3>Read the sources</h3>
+              <p>We link to the official PDF for every edition and check each link. We do not host the reports.</p>
             </li>
-          );
-        })}
-      </ul>
+            <li>
+              <h3>Compare, with quotes</h3>
+              <p>Every claim carries an exact quote and a page number that opens the PDF. No quote, no claim.</p>
+            </li>
+            <li>
+              <h3>A person approves the reading</h3>
+              <p>
+                Impacts and risks have two parts: what the report says, and the tracker&rsquo;s reading. A reading is hidden until a
+                named reviewer approves it.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
     </main>
   );
 }

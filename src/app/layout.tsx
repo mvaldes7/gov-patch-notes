@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import Link from "next/link";
+import { preload } from "react-dom";
+import { IndependenceStrip, NoticeStrip, SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -12,47 +13,26 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f5f6f3",
+  themeColor: "#eae8de",
   colorScheme: "light",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  // Preload the UI font only (self-hosted, SIL OFL). The serif faces load when headings need them.
+  preload("/fonts/PublicSans-var.woff", { as: "font", type: "font/woff", crossOrigin: "anonymous" });
   return (
     <html lang="en">
       <body>
-        <a className="skip-link" href="#main">
-          Skip to content
+        <a className="skip" href="#main">
+          Skip to main content
         </a>
-        <header className="site-header">
-          <div className="site-header-inner">
-            <Link className="brand" href="/">
-              Gov Patch Notes
-            </Link>
-            <nav aria-label="Main">
-              <ul className="nav">
-                <li>
-                  <Link href="/">Series</Link>
-                </li>
-                <li>
-                  <Link href="/themes/">Topics</Link>
-                </li>
-                <li>
-                  <Link href="/methodology/">Methodology</Link>
-                </li>
-              </ul>
-            </nav>
-          </div>
-        </header>
+        <div role="region" aria-label="Site notices">
+          <NoticeStrip />
+          <IndependenceStrip />
+        </div>
+        <SiteHeader />
         {children}
-        <footer className="site-footer">
-          <div className="site-footer-inner">
-            <p>
-              Gov Patch Notes is an independent project. It is not affiliated with or endorsed by any government agency, and it
-              uses no agency seals or logos.
-            </p>
-            <p>Reports are linked from the official source, not hosted here.</p>
-          </div>
-        </footer>
+        <SiteFooter />
       </body>
     </html>
   );

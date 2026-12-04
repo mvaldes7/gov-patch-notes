@@ -1,8 +1,16 @@
-import { themes } from "@/content/themes";
+import { launchTheme, themes } from "@/content/themes";
 import { changePages, editions, series } from "@/content/sample";
-import type { ChangePage, Corpus, Edition, Reading, Series, Theme, ThemeId } from "@/content/types";
+import type { ChangeBlock, ChangePage, Corpus, Edition, Reading, Series, Theme, ThemeId } from "@/content/types";
 
-export const corpus: Corpus = { themes, series, editions, changePages };
+export const corpus: Corpus = { launchTheme, themes, series, editions, changePages };
+
+/** The executive summary shows at most this many "Top changes" blocks. */
+export const MAX_TOP_CHANGES = 3;
+
+/** Longest allowed one-line summary. */
+export const MAX_SUMMARY_LENGTH = 200;
+
+export const EXAMPLE_PREFIX = "[Example";
 
 /** Hosts that count as official sources. A link to any other host fails `validateCorpus`. */
 export const OFFICIAL_HOSTS = [
@@ -62,6 +70,26 @@ export function publishableReading(reading: Reading | null | undefined): Reading
 /** True when a reading exists but is waiting for approval. Lets a page say so without showing its text. */
 export function hasPendingReading(reading: Reading | null | undefined): boolean {
   return !!reading && publishableReading(reading) === null;
+}
+
+/** Ids a "Top changes" anchor may point at on a change page. */
+export function anchorIds(page: ChangePage): string[] {
+  return ["changed", "added", "dropped", "impacts", ...page.changes.map((c) => c.id), ...page.stated.map((s) => s.id)];
+}
+
+/** Top changes to render. Never more than the cap; `validateCorpus` fails the build checks beyond it. */
+export function visibleTopChanges(page: ChangePage) {
+  return page.topChanges.slice(0, MAX_TOP_CHANGES);
+}
+
+export function itemsOf(page: ChangePage, block: ChangeBlock) {
+  return page.changes.filter((c) => c.block === block);
+}
+
+/** Throws when the corpus breaks a rule, so a static build cannot ship invalid content. */
+export function assertValidCorpus(c: Corpus = corpus): void {
+  const problems = validateCorpus(c);
+  if (problems.length > 0) throw new Error(`Content is invalid:\n- ${problems.join("\n- ")}`);
 }
 
 export function editionPaths(c: Corpus = corpus): { series: string; edition: string }[] {
@@ -127,18 +155,79 @@ export function validateCorpus(c: Corpus = corpus): string[] {
       problems.push(`change page for unknown edition ${p.editionId}`);
       continue;
     }
-    if (!e.previousEditionId) problems.push(`change page ${p.editionId}: edition has no previous edition`);
-    for (const t of p.themes) if (!themeIds.has(t)) problems.push(`change page ${p.editionId}: unknown theme ${t}`);
+    const where = `change page ${p.editionId}`;
+    const isPlaceholderPage = p.reviewStatus === "placeholder";
+    if (!e.previousEditionId) problems.push(`${where}: edition has no previous edition`);
+    for (const t of p.themes) if (!themeIds.has(t)) problems.push(`${where}: unknown theme ${t}`);
+
+    // Items: unique ids, a quote and page for anything that is not a placeholder, an example label for placeholders.
+    const ids = new Set<string>();
     for (const item of [...p.changes, ...p.stated]) {
-      if (!item.placeholder && (!item.quote || item.page === null)) {
-        problems.push(`change page ${p.editionId}: a non-placeholder item needs a quote and a page`);
+      if (ids.has(item.id)) problems.push(`${where}: duplicate item id ${item.id}`);
+      ids.add(item.id);
+      const quotes = "quotes" in item ? item.quotes : item.quote ? [item.quote] : [];
+      if (item.placeholder) {
+        if (!item.title.startsWith(EXAMPLE_PREFIX)) problems.push(`${where}: placeholder item ${item.id} title must start with "${EXAMPLE_PREFIX}"`);
+        for (const q of quotes) if (q.text !== null || q.page !== null) problems.push(`${where}: placeholder item ${item.id} must not carry a quote or page`);
+      } else {
+        if (quotes.length === 0) problems.push(`${where}: a non-placeholder item (${item.id}) needs a quote and a page`);
+        for (const q of quotes) {
+          if (!q.text || q.page === null) problems.push(`${where}: a non-placeholder item (${item.id}) needs a quote and a page`);
+        }
+        if ("summary" in item && item.summary.startsWith(EXAMPLE_PREFIX)) problems.push(`${where}: item ${item.id} is not a placeholder but is labeled as an example`);
       }
     }
-    if (p.reviewStatus !== "placeholder" && p.changes.some((i) => i.placeholder)) {
-      problems.push(`change page ${p.editionId}: reviewStatus ${p.reviewStatus} but placeholder items remain`);
+    for (const item of p.changes) {
+      if (!item.id.startsWith(`${item.block}-`)) problems.push(`${where}: item id ${item.id} must start with "${item.block}-"`);
     }
-    if (p.reading?.approved && (!p.reading.approvedBy || !p.reading.approvedOn)) {
-      problems.push(`change page ${p.editionId}: approved reading needs approvedBy and approvedOn`);
+    for (const item of p.stated) {
+      if (!item.id.startsWith("impacts-")) problems.push(`${where}: item id ${item.id} must start with "impacts-"`);
+    }
+    if (!isPlaceholderPage && p.changes.some((i) => i.placeholder)) {
+      problems.push(`${where}: reviewStatus ${p.reviewStatus} but placeholder items remain`);
+    }
+
+    // Readings: an approved reading needs an approver and a date; example pages may only use a labeled example approver.
+    for (const s of p.stated) {
+      const r = s.reading;
+      if (!r?.approved) continue;
+      if (!r.approvedBy || !r.approvedOn) problems.push(`${where}: approved reading needs approvedBy and approvedOn`);
+      if (isPlaceholderPage && r.approvedBy && !r.approvedBy.startsWith(EXAMPLE_PREFIX)) {
+        problems.push(`${where}: a placeholder page may only show an approved reading from a labeled example reviewer`);
+      }
+      if (!isPlaceholderPage && r.approvedOn && !/^\d{4}-\d{2}-\d{2}$/.test(r.approvedOn)) {
+        problems.push(`${where}: approvedOn must be YYYY-MM-DD`);
+      }
+    }
+
+    // Executive summary: at most three Top changes blocks, anchors that resolve, an optional one-line summary.
+    if (p.topChanges.length > MAX_TOP_CHANGES) {
+      problems.push(`${where}: has ${p.topChanges.length} Top changes blocks; the limit is ${MAX_TOP_CHANGES}`);
+    }
+    const anchors = new Set(anchorIds(p));
+    for (const [i, t] of p.topChanges.entries()) {
+      const label = `${where}: top change ${i + 1}`;
+      if (!t.title.trim() || !t.text.trim()) problems.push(`${label} needs a title and text`);
+      if (!anchors.has(t.anchor)) problems.push(`${label} anchor "${t.anchor}" does not match a section or item on the page`);
+      else if (t.anchor !== t.kind && !t.anchor.startsWith(`${t.kind}-`)) {
+        problems.push(`${label} is "${t.kind}" but links to "${t.anchor}"`);
+      }
+      if (isPlaceholderPage || t.placeholder) {
+        if (!t.title.startsWith(EXAMPLE_PREFIX) || !t.text.startsWith(EXAMPLE_PREFIX)) {
+          problems.push(`${label} is a placeholder, so its title and text must start with "${EXAMPLE_PREFIX}"`);
+        }
+      }
+      if (!t.placeholder) {
+        const target = [...p.changes, ...p.stated].find((x) => x.id === t.anchor);
+        if (!target) problems.push(`${label} is not a placeholder, so it must link to an item that has a quote`);
+        else if (target.placeholder) problems.push(`${label} is not a placeholder but links to a placeholder item`);
+      }
+    }
+    if (p.summary !== null) {
+      if (/[\r\n]/.test(p.summary)) problems.push(`${where}: summary must be one line`);
+      if (p.summary.length > MAX_SUMMARY_LENGTH) problems.push(`${where}: summary is longer than ${MAX_SUMMARY_LENGTH} characters`);
+      if (!p.summary.trim()) problems.push(`${where}: summary is empty; use null for none`);
+      if (isPlaceholderPage && !p.summary.startsWith(EXAMPLE_PREFIX)) problems.push(`${where}: placeholder summary must start with "${EXAMPLE_PREFIX}"`);
     }
   }
   for (const e of c.editions) {

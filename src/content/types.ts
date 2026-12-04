@@ -15,7 +15,6 @@ export type ThemeId =
   | "iran"
   | "north-korea"
   | "critical-infrastructure"
-  | "telecommunications"
   | "artificial-intelligence"
   | "quantum-computing"
   | "fraud-and-scams"
@@ -25,7 +24,17 @@ export type ThemeId =
 export interface Theme {
   id: ThemeId;
   label: string;
+  /** Two or three words shown on the topic card. */
+  short: string;
   description: string;
+}
+
+/** The launch theme that groups the four v1 series. */
+export interface LaunchTheme {
+  title: string;
+  description: string;
+  /** Topics held back for later releases (plain names). */
+  later: string[];
 }
 
 export type Cadence = "annual" | "irregular";
@@ -33,8 +42,18 @@ export type Cadence = "annual" | "irregular";
 export interface Series {
   id: string;
   title: string;
+  /** Short title for breadcrumbs and headings. */
+  shortTitle: string;
   publisher: string;
+  /** Short publisher name for tags and lists. */
+  publisherShort: string;
   cadence: Cadence;
+  /** Plain note on timing, for example "Annual, usually March". */
+  cadenceNote: string;
+  /** What kind of document it is, for example "Threat assessment". */
+  kind: string;
+  /** How the editions are published and cited. */
+  formatNote: string;
   /** Short, plain description of what this series is for. */
   purpose: string;
   /** Visible tag for series that are unclassified public versions of classified work. */
@@ -75,24 +94,49 @@ export interface Edition {
 
 export type ChangeBlock = "changed" | "added" | "dropped";
 
-export interface ChangeItem {
-  block: ChangeBlock;
-  summary: string;
+/** Neutral change labels. No adjectives like "weakened". */
+export type ChangeCategory = "structure" | "scope" | "vocabulary" | "numbers";
+
+export type EditionSide = "previous" | "current";
+
+/** An exact quote with its page. Both stay null while the item is a placeholder. */
+export interface Quote {
+  side: EditionSide;
   /** Exact quote from the source. Required for any non-placeholder item. */
-  quote: string | null;
+  text: string | null;
   /** PDF page for the quote. */
   page: number | null;
+}
+
+export interface ChangeItem {
+  /** Anchor id, `<block>-<n>`, for example `changed-1`. */
+  id: string;
+  block: ChangeBlock;
+  title: string;
+  summary: string;
+  category: ChangeCategory | null;
+  /** Changed items usually carry a previous and a current quote; added items a current one; dropped items a previous one. */
+  quotes: Quote[];
+  /** Terms found in only one edition (dropped items). Shown as chips. */
+  terms: string[];
+  /** A neutral question for the reader. Differences are questions, not conclusions. */
+  question: string | null;
   placeholder: boolean;
 }
 
 export type StatementKind = "impact" | "risk";
 
-/** Something the source itself says about impacts or risks. Quoted, never paraphrased into a claim. */
+/**
+ * One impact or risk, in two parts: what the source says (`quote`) and the tracker's reading (`reading`).
+ * The reading renders only after it is approved.
+ */
 export interface StatedItem {
+  /** Anchor id, `impacts-<n>`. */
+  id: string;
   kind: StatementKind;
-  summary: string;
-  quote: string | null;
-  page: number | null;
+  title: string;
+  quote: Quote | null;
+  reading: Reading | null;
   placeholder: boolean;
 }
 
@@ -105,20 +149,34 @@ export interface Reading {
   approvedOn?: string;
 }
 
+/** One of the "Top changes" blocks in a change page's executive summary. At most three per page. */
+export interface TopChange {
+  kind: ChangeBlock;
+  title: string;
+  /** Short text, one or two plain sentences. */
+  text: string;
+  /** Id of the detail section or item this links to: `changed`, `added`, `dropped`, `impacts` or an item id such as `added-1`. */
+  anchor: string;
+  placeholder: boolean;
+}
+
 export interface ChangePage {
   editionId: string;
   /** Themes this comparison touches. Plain topics. */
   themes: ThemeId[];
+  /** Optional one-line summary shown above the Top changes blocks. */
+  summary: string | null;
+  /** Executive summary blocks, capped at three (checked by `pnpm content:check`). */
+  topChanges: TopChange[];
   changes: ChangeItem[];
-  /** Part one of impacts and risks: what the report says. */
+  /** Impacts and risks, each with the source's words and the tracker's reading. */
   stated: StatedItem[];
-  /** Part two: the tracker's reading. Null until one is drafted. */
-  reading: Reading | null;
   /** Human review status for the whole page. */
   reviewStatus: "placeholder" | "draft" | "reviewed";
 }
 
 export interface Corpus {
+  launchTheme: LaunchTheme;
   themes: Theme[];
   series: Series[];
   editions: Edition[];
