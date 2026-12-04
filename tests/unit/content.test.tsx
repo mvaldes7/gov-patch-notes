@@ -4,7 +4,7 @@ import { runContentCheck } from "../../scripts/check-content";
 import { ExecutiveSummary } from "@/components/ExecutiveSummary";
 import { ChangeSection, ImpactsSection } from "@/components/ChangeBlocks";
 import { editions, series } from "@/content/sample";
-import type { ChangePage, Corpus, Reading, TopChange } from "@/content/types";
+import type { ChangePage, Corpus, Reading, StatedItem, TopChange } from "@/content/types";
 import {
   anchorIds,
   corpus,
@@ -21,7 +21,27 @@ import {
   visibleTopChanges,
 } from "@/lib/content";
 
-const clone = (): Corpus => structuredClone(corpus);
+const clone = (): Corpus => {
+  const copy = structuredClone(corpus);
+  const placeholderIndex = copy.changePages.findIndex((page) => page.reviewStatus === "placeholder");
+  if (placeholderIndex > 0) [copy.changePages[0], copy.changePages[placeholderIndex]] = [copy.changePages[placeholderIndex], copy.changePages[0]];
+  return copy;
+};
+
+const cloneWithPlaceholderStatement = (): Corpus => {
+  const copy = clone();
+  copy.changePages[0].stated = [
+    {
+      id: "impacts-test",
+      kind: "risk",
+      title: "[Example title] Test risk",
+      quote: { side: "current", text: null, page: null },
+      reading: null,
+      placeholder: true,
+    },
+  ];
+  return copy;
+};
 
 describe("sample corpus", () => {
   it("is valid", () => {
@@ -57,14 +77,35 @@ describe("sample corpus", () => {
     }
   });
 
-  it("keeps a TODO wherever the official URL is unconfirmed", () => {
+  it("uses the confirmed official URL for the 2025 ATA", () => {
     const ata2025 = editions.find((e) => e.id === "odni-ata-2025");
-    expect(ata2025?.sources.some((s) => s.kind === "official")).toBe(false);
-    expect(ata2025?.todos.some((t) => t.startsWith("TODO"))).toBe(true);
+    expect(ata2025?.sources).toContainEqual(
+      expect.objectContaining({
+        kind: "official",
+        url: "https://archive.dni.gov/files/ODNI/documents/assessments/ATA-2025-Unclassified-Report.pdf",
+      }),
+    );
+    expect(ata2025?.todos.some((todo) => todo.includes("official ODNI URL"))).toBe(false);
   });
 
-  it("marks every sample change page as a placeholder with no invented quotes, numbers or page cites", () => {
-    for (const p of corpus.changePages) {
+  it("keeps unreviewed pages as placeholders and the ATA draft evidence-backed", () => {
+    const ata = getChangePage("odni-ata-2026")!;
+    expect(ata.reviewStatus).toBe("draft");
+    expect(ata.changes.length).toBeGreaterThan(0);
+    for (const item of ata.changes) {
+      expect(item.placeholder).toBe(false);
+      expect(item.quotes.length).toBeGreaterThan(0);
+      for (const q of item.quotes) {
+        expect(q.text).toBeTruthy();
+        expect(q.page).toBeGreaterThan(0);
+      }
+    }
+    expect(ata.stated).toHaveLength(1);
+    expect(ata.stated[0].placeholder).toBe(false);
+    expect(ata.stated[0].quote?.page).toBeGreaterThan(0);
+    expect(ata.stated[0].reading).toBeNull();
+
+    for (const p of corpus.changePages.filter((page) => page !== ata)) {
       expect(p.reviewStatus).toBe("placeholder");
       for (const item of p.changes) {
         expect(item.placeholder).toBe(true);
@@ -87,15 +128,15 @@ describe("sample corpus", () => {
 });
 
 describe("executive summary content", () => {
-  it("gives every change page one to three example Top changes blocks", () => {
+  it("gives every change page one to three Top changes blocks with matching status", () => {
     for (const p of corpus.changePages) {
       expect(p.topChanges.length).toBeGreaterThanOrEqual(1);
       expect(p.topChanges.length).toBeLessThanOrEqual(MAX_TOP_CHANGES);
       for (const t of p.topChanges) {
         expect(["changed", "added", "dropped"]).toContain(t.kind);
-        expect(t.placeholder).toBe(true);
-        expect(t.title.startsWith("[Example")).toBe(true);
-        expect(t.text.startsWith("[Example")).toBe(true);
+        expect(t.placeholder).toBe(p.reviewStatus === "placeholder");
+        expect(t.title.startsWith("[Example")).toBe(t.placeholder);
+        expect(t.text.startsWith("[Example")).toBe(t.placeholder);
         expect(anchorIds(p)).toContain(t.anchor);
       }
     }
@@ -112,7 +153,7 @@ describe("executive summary content", () => {
     const html = renderToStaticMarkup(<ExecutiveSummary page={page} />);
     expect(html.match(/class="card top-change /g)).toHaveLength(3);
     for (const t of page.topChanges) expect(html).toContain(`href="#${t.anchor}"`);
-    expect(html).toContain("Example text");
+    expect(html).toContain("Report structure differs by edition");
   });
 
   it("renders nothing when a page has no summary and no blocks", () => {
@@ -142,13 +183,13 @@ describe("validateCorpus", () => {
   });
 
   it("rejects an approved reading with no approver", () => {
-    const c = clone();
+    const c = cloneWithPlaceholderStatement();
     c.changePages[0].stated[0].reading = { text: "x", approved: true };
     expect(validateCorpus(c).join("\n")).toMatch(/approvedBy and approvedOn/);
   });
 
   it("rejects a real approver name on a placeholder page", () => {
-    const c = clone();
+    const c = cloneWithPlaceholderStatement();
     c.changePages[0].stated[0].reading = { text: "x", approved: true, approvedBy: "Mike Valdes", approvedOn: "2026-12-04" };
     expect(validateCorpus(c).join("\n")).toMatch(/labeled example reviewer/);
   });
@@ -280,14 +321,12 @@ describe("tracker's reading approval gate", () => {
   it("ships approved readings only from a labeled example reviewer, never a real name", () => {
     const readings = corpus.changePages.flatMap((p) => p.stated.map((s) => s.reading)).filter((r): r is Reading => r !== null);
     const approved = readings.filter((r) => r.approved);
-    expect(approved.length).toBeGreaterThan(0);
     for (const r of approved) expect(r.approvedBy).toBe("[Example reviewer]");
   });
 
-  it("ships one unapproved reading with the sentinel text", () => {
-    const unapproved = getChangePage("odni-ata-2026")!.stated.filter((s) => s.reading && !s.reading.approved);
-    expect(unapproved).toHaveLength(1);
-    expect(unapproved[0].reading?.text).toContain("UNAPPROVED-READING-SENTINEL");
+  it("does not draft a tracker reading before approval", () => {
+    const page = getChangePage("odni-ata-2026")!;
+    expect(page.stated.every((item) => item.reading === null)).toBe(true);
   });
 });
 
@@ -298,35 +337,49 @@ describe("impacts and risks card", () => {
   };
 
   it("shows the approved state with the approver and date", () => {
-    const out = html();
+    const item: StatedItem = {
+      id: "impacts-example",
+      kind: "impact",
+      title: "[Example title] Approved example",
+      quote: null,
+      reading: { text: "[Example reading] Approved example text.", approved: true, approvedBy: "[Example reviewer]", approvedOn: "[Example date]" },
+      placeholder: true,
+    };
+    const out = renderToStaticMarkup(<ImpactsSection items={[item]} current={getEditionById("odni-ata-2026")!} />);
     expect(out).toContain("Approved by [Example reviewer]");
     expect(out).toContain("[Example reading]");
   });
 
   it("shows the awaiting-approval state without leaking the reading text", () => {
-    const out = html();
+    const item: StatedItem = {
+      id: "impacts-pending",
+      kind: "risk",
+      title: "[Example title] Pending example",
+      quote: null,
+      reading: { text: "UNAPPROVED-READING-SENTINEL", approved: false },
+      placeholder: true,
+    };
+    const out = renderToStaticMarkup(<ImpactsSection items={[item]} current={getEditionById("odni-ata-2026")!} />);
     expect(out).toContain("Awaiting approval");
     expect(out).toContain("waiting for approval");
     expect(out).not.toContain("UNAPPROVED-READING-SENTINEL");
   });
 
   it("shows a distinct state when no reading exists", () => {
-    const page = structuredClone(getChangePage("odni-ata-2026")!);
-    page.stated[2].reading = null;
-    const out = renderToStaticMarkup(<ImpactsSection items={page.stated} current={getEditionById("odni-ata-2026")!} />);
+    const out = html();
     expect(out).toContain("No reading yet");
+    expect(out).toContain("The emergence of a cryptographically relevant quantum computer");
   });
 
   it("renders the Changed, Added and Dropped sections from data", () => {
     const page = getChangePage("odni-ata-2026")!;
     const prev = getEditionById("odni-ata-2025")!;
     const cur = getEditionById("odni-ata-2026")!;
-    for (const [block, count] of [["changed", 2], ["added", 2], ["dropped", 2]] as const) {
+    for (const [block, count] of [["changed", 3], ["added", 0], ["dropped", 0]] as const) {
       const items = page.changes.filter((c) => c.block === block);
       const out = renderToStaticMarkup(<ChangeSection block={block} items={items} previous={prev} current={cur} />);
       expect(out).toContain(`id="${block}"`);
-      expect(out.match(/<article class="item"/g)).toHaveLength(count);
-      expect(out).toContain("[Example title]");
+      expect(out.match(/<article class="item"/g) ?? []).toHaveLength(count);
     }
   });
 });

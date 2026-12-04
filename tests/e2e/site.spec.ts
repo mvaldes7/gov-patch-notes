@@ -32,19 +32,24 @@ test("series to edition to change page", async ({ page }) => {
   }
   await expect(page.getByRole("heading", { name: "What the report says" }).first()).toBeVisible();
   await expect(page.getByRole("heading", { name: /Tracker.s reading/ }).first()).toBeVisible();
-  await expect(page.getByText("Item counts, summaries and quotes on this page are example text.")).toBeVisible();
+  await expect(page.getByText("No reading yet")).toBeVisible();
 });
 
 test("baseline edition has no comparison", async ({ page }) => {
   await page.goto("/series/odni-ata/2025/");
   await expect(page.getByText("Baseline edition", { exact: false }).first()).toBeVisible();
-  await expect(page.getByText("TODO: confirm the official ODNI")).toBeVisible();
+  await expect(page.getByRole("link", { name: /Open the PDF/ })).toHaveAttribute(
+    "href",
+    "https://archive.dni.gov/files/ODNI/documents/assessments/ATA-2025-Unclassified-Report.pdf",
+  );
+  await expect(page.getByText("TODO: confirm the official ODNI")).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Top changes" })).toHaveCount(0);
 });
 
-test("unapproved reading is not rendered", async ({ page }) => {
+test("draft ATA page shows no tracker reading before approval", async ({ page }) => {
   await page.goto("/series/odni-ata/2026/");
-  await expect(page.getByText("waiting for approval")).toBeVisible();
+  await expect(page.getByText("No reading yet")).toBeVisible();
+  await expect(page.getByText("The emergence of a cryptographically relevant quantum computer")).toBeVisible();
   await expect(page.getByText("UNAPPROVED-READING-SENTINEL")).toHaveCount(0);
 });
 
@@ -113,18 +118,23 @@ test("no horizontal scroll at 360px", async ({ page }) => {
 
 test.describe("executive summary", () => {
   for (const path of CHANGE_PAGES) {
-    test(`shows one to three example Top changes blocks on ${path}`, async ({ page }) => {
+    test(`shows one to three Top changes blocks with the correct review status on ${path}`, async ({ page }) => {
       await page.goto(path);
       const blocks = page.getByRole("list", { name: "Top changes" }).getByRole("listitem");
       const n = await blocks.count();
       expect(n).toBeGreaterThanOrEqual(1);
       expect(n).toBeLessThanOrEqual(3);
       await expect(page.getByRole("heading", { name: "Top changes" })).toBeVisible();
-      await expect(page.locator("#top-changes").getByText("Example text", { exact: true })).toBeVisible();
-      // Each block is labeled as example text and links to a detail section that exists.
+      const isDraft = path === "/series/odni-ata/2026/";
+      if (isDraft) {
+        await expect(page.locator("#top-changes")).not.toContainText("[Example");
+      } else {
+        await expect(page.locator("#top-changes").getByText("Example text", { exact: true })).toBeVisible();
+      }
       for (let i = 0; i < n; i++) {
         const block = blocks.nth(i);
-        await expect(block.getByRole("heading", { level: 3 })).toContainText("[Example");
+        if (isDraft) await expect(block.getByRole("heading", { level: 3 })).not.toContainText("[Example");
+        else await expect(block.getByRole("heading", { level: 3 })).toContainText("[Example");
         const href = await block.getByRole("link", { name: /See the detail/ }).getAttribute("href");
         expect(href).toMatch(/^#(changed|added|dropped)(-\d+)?$/);
         await expect(page.locator(href!)).toHaveCount(1);
@@ -137,13 +147,13 @@ test.describe("executive summary", () => {
     const blocks = page.getByRole("list", { name: "Top changes" }).getByRole("listitem");
     await expect(blocks).toHaveCount(3);
     await blocks.nth(1).getByRole("link", { name: /See the detail/ }).click();
-    await expect(page).toHaveURL(/#added-1$/);
-    await expect(page.locator("#added-1")).toBeInViewport();
+    await expect(page).toHaveURL(/#changed-2$/);
+    await expect(page.locator("#changed-2")).toBeInViewport();
   });
 
   test("the one-line summary is optional", async ({ page }) => {
     await page.goto("/series/odni-ata/2026/");
-    await expect(page.locator(".exec-summary")).toContainText("[Example summary]");
+    await expect(page.locator(".exec-summary")).toContainText("The 2026 assessment reorganizes the report");
     await page.goto("/series/national-cyber-strategy/2026/");
     await expect(page.locator(".exec-summary")).toHaveCount(0);
     await expect(page.getByRole("list", { name: "Top changes" })).toBeVisible();
@@ -183,32 +193,33 @@ test.describe("change page layout", () => {
     }
   });
 
-  test("shows the approved and awaiting-approval states of the two-part card", async ({ page }) => {
+  test("shows the source-stated risk without an unapproved tracker reading", async ({ page }) => {
     await page.goto("/series/odni-ata/2026/");
     const items = page.locator("#impacts .item");
-    await expect(items).toHaveCount(3);
-    await expect(items.nth(0).getByText("Approved by [Example reviewer]")).toBeVisible();
-    await expect(items.nth(0).locator(".ir")).not.toHaveClass(/pending/);
-    await expect(items.nth(2).getByText("Awaiting approval")).toBeVisible();
-    await expect(items.nth(2).locator(".ir")).toHaveClass(/pending/);
-    await expect(items.nth(2).getByText("What the report says")).toBeVisible();
-    await expect(items.nth(2).getByText("UNAPPROVED-READING-SENTINEL")).toHaveCount(0);
+    await expect(items).toHaveCount(1);
+    await expect(items.first().getByText("What the report says")).toBeVisible();
+    await expect(items.first().getByText("The emergence of a cryptographically relevant quantum computer")).toBeVisible();
+    await expect(items.first().getByText("No reading yet")).toBeVisible();
+    await expect(items.first().getByText("UNAPPROVED-READING-SENTINEL")).toHaveCount(0);
   });
 
   test("Changed, Added and Dropped each render their items", async ({ page }) => {
     await page.goto("/series/odni-ata/2026/");
-    for (const id of ["changed", "added", "dropped"]) await expect(page.locator(`#${id} .item`)).toHaveCount(2);
+    await expect(page.locator("#changed .item")).toHaveCount(3);
+    for (const id of ["added", "dropped"]) {
+      await expect(page.locator(`#${id} .item`)).toHaveCount(0);
+      await expect(page.locator(`#${id}`)).toContainText("Nothing entered yet");
+    }
     await expect(page.locator("#changed .pair").first().locator("figure")).toHaveCount(2);
-    await expect(page.locator("#dropped .term-chips li").first()).toContainText("[Example term");
-    await expect(page.locator("#dropped .question").first()).toContainText("Question for the reader");
+    await expect(page.locator("#changed .question").first()).toContainText("Question for the reader");
   });
 
-  test("makes no real quote, page cite or finding appear", async ({ page }) => {
+  test("shows evidence-backed comparison quotes on the draft page", async ({ page }) => {
     await page.goto("/series/odni-ata/2026/");
     const text = await page.locator("main").innerText();
-    expect(text).not.toMatch(/Typhoon/);
-    expect(text).not.toMatch(/Page\s*\d/);
-    expect(text).toContain("[Example quote, page X]");
+    expect(text).toContain("The PRC remains the most active and persistent cyber threat");
+    expect(text).toContain("Cyber actors from China, Russia, Iran, North Korea, and ransomware groups");
+    expect(text).toContain("TECHNOLOGICAL CHALLENGES");
   });
 
   test("the themes page shows topics, the series table and what is held for later", async ({ page }) => {

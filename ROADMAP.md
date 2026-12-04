@@ -53,7 +53,7 @@ Source: the approved mockup (Mike: "I like this. And I agree, there should be an
 | D-7 | Side-by-side screenshots, mockup and app, at 1280 and 390 widths, committed in the repo | `docs/design-shots/` | Done (live Dec 4, 2026, production deploy `7c739cfb-fa3d-4417-b301-d2939cd686dd`) |
 | D-8 | Unit and Playwright tests for the Top changes cap, anchors, sticky nav, approved and awaiting states, fonts and reduced motion | `tests/` | Done (live Dec 4, 2026, production deploy `7c739cfb-fa3d-4417-b301-d2939cd686dd`) |
 | D-9 | Theme list: Telecommunications dropped from the v1 topic list (matches X-3); "Later" strip on `/themes/` lists it with Spectrum, Semiconductors and AI governance | `themes.ts` | Done (live Dec 4, 2026, production deploy `7c739cfb-fa3d-4417-b301-d2939cd686dd`) |
-| D-10 | **Doc review of the real reports** (read the PDFs, replace example text with checked quotes, pages and numbers, then Mike approves each reading). Not part of PR 2 | M2 content | Not started. Waits for Mike's go-ahead |
+| D-10 | **Doc review of the real reports** (read the PDFs, replace example text with checked quotes, pages and numbers, then Mike approves each reading). Not part of PR 2 | M2 content | In progress (Dec 4, 2026): ATA 2025-2026 review begun; first comparison draft; further source review remains |
 | D-11 | Mockup items left out because they point nowhere yet: Corrections, Atom feed, Report a correction, All editions (links were dead `#`) | Follow-up | Planned. Add when those pages exist |
 | D-12 | Small labels use CSS uppercase on sentence-case source text (kept from the mockup; source text stays sentence case) | House-rule exception | Done (decided Dec 4, 2026). Mike: "Keep the small labels in all caps as an exception". Source text stays sentence case; CSS may uppercase small labels (tags, eyebrows, table headers). Live on production deploy `7c739cfb-fa3d-4417-b301-d2939cd686dd`. |
 
@@ -135,7 +135,7 @@ Plain topic names, not NIST CSF functions. Starting list: Ransomware, China, Rus
 
 | ID | Task | Output | Status |
 |---|---|---|---|
-| M2-1 | First real change page: ATA 2025 to 2026 | Change page | Planned |
+| M2-1 | First real change page: ATA 2025 to 2026 | Change page | In progress (Dec 4, 2026): initial draft covers structure, cyber organization and AI/quantum framing; official 2025 ODNI URL remains TODO |
 | M2-2 | IC3 2024 to 2025 | Change page | Planned |
 | M2-3 | CISA Year in Review 2024 to 2025 | Change page | Planned |
 | M2-4 | 2023 National Cybersecurity Strategy to Mar 2026 Cyber Strategy | Change page | Planned |
