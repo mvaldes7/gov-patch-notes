@@ -11,13 +11,15 @@ The free Pages project `gov-patch-notes` is live. There is no custom domain, no 
 | Resource | Type | URL | State |
 | --- | --- | --- | --- |
 | `gov-patch-notes` | Pages project (direct upload, no Git) | https://gov-patch-notes.pages.dev | Created Dec 4, 2026, 7:40 AM PT; production branch `main`; no custom domain |
-| Production deployment `7c739cfb-fa3d-4417-b301-d2939cd686dd` | First production deploy | https://gov-patch-notes.pages.dev (unique URL: https://7c739cfb.gov-patch-notes.pages.dev) | Deployed Dec 4, 2026, 8:34 AM PT (America/Los_Angeles). Commit `723303efa8d4dd532cb15078e910ce722d3b32a1` (main, PR #2). Mike's OK: "first deploy". **Rollback: none** (this is the first deploy). |
+| Production deployment `4a5d5d00-e803-4fb1-bb4a-fdaabcbf744f` | Current production deploy | https://gov-patch-notes.pages.dev (unique URL: https://4a5d5d00.gov-patch-notes.pages.dev) | Deployed Dec 4, 2026, 10:29 AM PT (America/Los_Angeles). Commit `6c77fef799fe7396e79605e9fcd348ad44e6254f` (main, PR #4). Mike's OK: "can you push the latest Gov Patch PR to cloudflare". **Rollback:** `7c739cfb-fa3d-4417-b301-d2939cd686dd`. |
+| Previous production `7c739cfb-fa3d-4417-b301-d2939cd686dd` | First production deploy (rollback target) | Unique URL: https://7c739cfb.gov-patch-notes.pages.dev | Deployed Dec 4, 2026, 8:34 AM PT. Commit `723303efa8d4dd532cb15078e910ce722d3b32a1` (main, PR #2). |
 
 ### Deployment log
 
 | When (PT) | Deployment ID | Unique URL | SHA | Rollback | OK |
 | --- | --- | --- | --- | --- | --- |
 | Dec 4, 2026, 8:34 AM PT | `7c739cfb-fa3d-4417-b301-d2939cd686dd` | https://7c739cfb.gov-patch-notes.pages.dev | `723303efa8d4dd532cb15078e910ce722d3b32a1` | None (first deploy) | Mike: "first deploy" (one OK, one deploy) |
+| Dec 4, 2026, 10:29 AM PT | `4a5d5d00-e803-4fb1-bb4a-fdaabcbf744f` | https://4a5d5d00.gov-patch-notes.pages.dev | `6c77fef799fe7396e79605e9fcd348ad44e6254f` | `7c739cfb-fa3d-4417-b301-d2939cd686dd` | Mike: "can you push the latest Gov Patch PR to cloudflare" (one OK, one deploy) |
 
 ## Every deploy needs Mike's OK
 

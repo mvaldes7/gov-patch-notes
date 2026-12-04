@@ -53,7 +53,7 @@ Source: the approved mockup (Mike: "I like this. And I agree, there should be an
 | D-7 | Side-by-side screenshots, mockup and app, at 1280 and 390 widths, committed in the repo | `docs/design-shots/` | Done (live Dec 4, 2026, production deploy `7c739cfb-fa3d-4417-b301-d2939cd686dd`) |
 | D-8 | Unit and Playwright tests for the Top changes cap, anchors, sticky nav, approved and awaiting states, fonts and reduced motion | `tests/` | Done (live Dec 4, 2026, production deploy `7c739cfb-fa3d-4417-b301-d2939cd686dd`) |
 | D-9 | Theme list: Telecommunications dropped from the v1 topic list (matches X-3); "Later" strip on `/themes/` lists it with Spectrum, Semiconductors and AI governance | `themes.ts` | Done (live Dec 4, 2026, production deploy `7c739cfb-fa3d-4417-b301-d2939cd686dd`) |
-| D-10 | **Doc review of the real reports** (read the PDFs, replace example text with checked quotes, pages and numbers, then Mike approves each reading). Not part of PR 2 | M2 content | In progress (Dec 4, 2026): ATA 2025-2026 review begun; first comparison draft; further source review remains |
+| D-10 | **Doc review of the real reports** (read the PDFs, replace example text with checked quotes, pages and numbers, then Mike approves each reading). Not part of PR 2 | M2 content | In progress (Dec 4, 2026): ATA 2025-2026 draft is live on production deploy `4a5d5d00` (`reviewStatus: draft`). Further source review remains. No tracker reading is published. Other series stay placeholders. |
 | D-11 | Mockup items left out because they point nowhere yet: Corrections, Atom feed, Report a correction, All editions (links were dead `#`) | Follow-up | Planned. Add when those pages exist |
 | D-12 | Small labels use CSS uppercase on sentence-case source text (kept from the mockup; source text stays sentence case) | House-rule exception | Done (decided Dec 4, 2026). Mike: "Keep the small labels in all caps as an exception". Source text stays sentence case; CSS may uppercase small labels (tags, eyebrows, table headers). Live on production deploy `7c739cfb-fa3d-4417-b301-d2939cd686dd`. |
 
@@ -65,7 +65,7 @@ Link status key: **Verified** means the URL was fetched on Dec 4, 2026 and loade
 
 | ID | Pair | Why it is in | Editions and links | Link status | Status |
 |---|---|---|---|---|---|
-| V1-1 | **ODNI Annual Threat Assessment, 2025 to 2026** | Flagship. Annual, March, statutory. Strong "added and dropped" signal. Unclassified public version of a classified assessment. | 2025: Senate Intelligence Committee copy. 2026: official ODNI PDF (`dni.gov`) and Senate copy | 2026 official: Verified (blocks curl, loaded through the fetch tool). 2025 official ODNI URL: **unconfirmed, TODO**; Senate copy Verified | Planned: pair is set up in PR 1 with placeholder change page; real change summary not started |
+| V1-1 | **ODNI Annual Threat Assessment, 2025 to 2026** | Flagship. Annual, March, statutory. Strong "added and dropped" signal. Unclassified public version of a classified assessment. | 2025: official ODNI archive PDF (`archive.dni.gov`) and (if still linked) Senate copy. 2026: official ODNI PDF (`dni.gov`) and Senate copy | 2026 official: Verified (`fetch-tool`, `verifiedOn` 2026-12-04). 2025 official: Verified (`curl`, `archive.dni.gov`, `verifiedOn` 2026-12-04). Senate 2026 copy Verified | In progress (live as `reviewStatus: draft` on production deploy `4a5d5d00-e803-4fb1-bb4a-fdaabcbf744f`, SHA `6c77fef`, PR #4). No added or dropped items yet. Impacts item has `reading: null` (no tracker reading published). |
 | V1-2 | **FBI IC3 Internet Crime Report, 2024 to 2025** | Cleanest quantitative year-over-year series. Victim-submitted, self-reported data. | `ic3.gov/AnnualReport/Reports/2024_IC3Report.pdf` (47 pages), `.../2025_IC3Report.pdf` (66 pages) | Verified | Planned (same) |
 | V1-3 | **CISA Year in Review, 2024 to 2025** | How the agency describes itself. Web pages only, so no page numbers: cite by heading and a text fragment. | `cisa.gov/about/2024YIR`, `cisa.gov/about/2025YIR` | Verified (HTML). Publication dates: **unconfirmed, TODO** | Planned (same) |
 | V1-4 | **2023 National Cybersecurity Strategy to the Mar 2026 Cyber Strategy** | Not annual, but the highest-interest edition-to-edition comparison. 39 pages in 2023, 7 pages in 2026. | 2023: White House archive PDF. 2026: `whitehouse.gov` PDF "President Trump's Cyber Strategy for America" | Verified | Planned (same) |
@@ -76,7 +76,7 @@ Link status key: **Verified** means the URL was fetched on Dec 4, 2026 and loade
 
 | ID | Item | Status |
 |---|---|---|
-| L-1 | Official ODNI (`dni.gov`) URL for the 2025 ATA. Only the Senate Intelligence Committee copy is verified | Open (TODO) |
+| L-1 | Official ODNI URL for the 2025 ATA | Done (PR #4, live on deploy `4a5d5d00`). Content uses `https://archive.dni.gov/files/ODNI/documents/assessments/ATA-2025-Unclassified-Report.pdf` (`kind: official`, `verifiedVia: curl`, `verifiedOn: 2026-12-04`). The 2025 edition `todos` array is empty. |
 | L-2 | Publication dates for IC3 2024 and 2025 and CISA Year in Review 2024 and 2025 (scoping doc gives dates from search snippets only) | Open (TODO) |
 | L-3 | Series index pages (ODNI `intelligence.gov/annual-threat-assessment` blocks curl and was not loaded; IC3 and CISA indexes not recorded). No index URLs are on the site | Open |
 | L-4 | Wayback Machine links for every edition | Planned (V5) |
@@ -135,7 +135,7 @@ Plain topic names, not NIST CSF functions. Starting list: Ransomware, China, Rus
 
 | ID | Task | Output | Status |
 |---|---|---|---|
-| M2-1 | First real change page: ATA 2025 to 2026 | Change page | In progress (Dec 4, 2026): initial draft covers structure, cyber organization and AI/quantum framing; official 2025 ODNI URL remains TODO |
+| M2-1 | First real change page: ATA 2025 to 2026 | Change page | In progress, live as a draft (Dec 4, 2026, 10:29 AM PT, production deploy `4a5d5d00-e803-4fb1-bb4a-fdaabcbf744f`, SHA `6c77fef`, PR #4). `reviewStatus` is `draft`. The official 2025 ODNI URL is no longer a TODO (see L-1). No approved tracker reading yet (`stated[0].reading` is null). Added and dropped blocks are empty. D-10 remains in progress. |
 | M2-2 | IC3 2024 to 2025 | Change page | Planned |
 | M2-3 | CISA Year in Review 2024 to 2025 | Change page | Planned |
 | M2-4 | 2023 National Cybersecurity Strategy to Mar 2026 Cyber Strategy | Change page | Planned |
@@ -150,6 +150,7 @@ Plain topic names, not NIST CSF functions. Starting list: Ransomware, China, Rus
 | M3-2 | Create the free Pages project `gov-patch-notes` (direct upload) | `gov-patch-notes.pages.dev` | Done (Dec 4, 2026): zero deployments |
 | M3-3 | First production deploy of the static export | Live site | Done (Dec 4, 2026, 8:34 AM PT). Mike's OK: "first deploy". Deployment `7c739cfb-fa3d-4417-b301-d2939cd686dd` at https://gov-patch-notes.pages.dev (unique: https://7c739cfb.gov-patch-notes.pages.dev), SHA `723303efa8d4dd532cb15078e910ce722d3b32a1`. Rollback: none (first deploy). Further deploys still need Mike's own OK, one deploy per OK. See `DEPLOY.md` |
 | M3-4 | Write-up and post drafts (Mike posts) | Drafts | Planned |
+| M3-5 | Second production deploy: PR #4 draft ATA 2025-2026 change page | Live site | Done (Dec 4, 2026, 10:29 AM PT). Mike's OK: "can you push the latest Gov Patch PR to cloudflare". Deployment `4a5d5d00-e803-4fb1-bb4a-fdaabcbf744f` at https://gov-patch-notes.pages.dev (unique: https://4a5d5d00.gov-patch-notes.pages.dev), SHA `6c77fef799fe7396e79605e9fcd348ad44e6254f`. Rollback: `7c739cfb-fa3d-4417-b301-d2939cd686dd`. Further deploys still need Mike's own OK, one deploy per OK. See `DEPLOY.md` |
 
 ## Later: more series and wave 2
 
@@ -208,3 +209,11 @@ Mike approved one production deploy ("first deploy") and the all-caps label exce
 - First production deploy: `7c739cfb-fa3d-4417-b301-d2939cd686dd` at 8:34 AM PT on Dec 4, 2026, SHA `723303ef`. Recorded in `DEPLOY.md`. Rollback: none.
 - D-12 decided and written into `AGENTS.md` as a house-rule exception.
 - No further deploy in this PR. No doc review. No report PDF was opened.
+
+## PR 5: second production deploy log (PR #4)
+
+Mike approved one production deploy ("can you push the latest Gov Patch PR to cloudflare"), relayed verbatim by Product Lead on Dec 4, 2026. PR #4 (Draft ODNI ATA 2025–2026 comparison), which Mike authored and merged, is SHA `6c77fef799fe7396e79605e9fcd348ad44e6254f`.
+
+- Production deploy: `4a5d5d00-e803-4fb1-bb4a-fdaabcbf744f` at 10:29 AM PT on Dec 4, 2026. Recorded in `DEPLOY.md`. Rollback: `7c739cfb-fa3d-4417-b301-d2939cd686dd`.
+- M2-1 and V1-1 marked in progress / live as a draft. L-1 closed (2025 official URL is in content). D-10 stays in progress.
+- No further deploy in this PR. No content edits. No report PDF was opened for this work.
