@@ -83,13 +83,13 @@ export const editions: Edition[] = [
     previousEditionId: null,
     sources: [
       link(
-        "PDF, Senate Select Committee on Intelligence copy",
-        "https://www.intelligence.senate.gov/wp-content/uploads/2025/05/ATA-2025-24-Mar-Unclass-Final-Final-Version.pdf",
-        "mirror",
+        "PDF, ODNI",
+        "https://archive.dni.gov/files/ODNI/documents/assessments/ATA-2025-Unclassified-Report.pdf",
+        "official",
         "pdf",
       ),
     ],
-    todos: ["TODO: confirm the official ODNI (dni.gov) URL for the 2025 assessment. Only the Senate copy is verified."],
+    todos: [],
   },
   {
     id: "odni-ata-2026",

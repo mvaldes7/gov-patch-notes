@@ -77,10 +77,15 @@ describe("sample corpus", () => {
     }
   });
 
-  it("keeps a TODO wherever the official URL is unconfirmed", () => {
+  it("uses the confirmed official URL for the 2025 ATA", () => {
     const ata2025 = editions.find((e) => e.id === "odni-ata-2025");
-    expect(ata2025?.sources.some((s) => s.kind === "official")).toBe(false);
-    expect(ata2025?.todos.some((t) => t.startsWith("TODO"))).toBe(true);
+    expect(ata2025?.sources).toContainEqual(
+      expect.objectContaining({
+        kind: "official",
+        url: "https://archive.dni.gov/files/ODNI/documents/assessments/ATA-2025-Unclassified-Report.pdf",
+      }),
+    );
+    expect(ata2025?.todos.some((todo) => todo.includes("official ODNI URL"))).toBe(false);
   });
 
   it("keeps unreviewed pages as placeholders and the ATA draft evidence-backed", () => {
