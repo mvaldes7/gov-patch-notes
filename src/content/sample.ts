@@ -332,6 +332,107 @@ const ataDraftPage: ChangePage = {
   reviewStatus: "draft",
 };
 
+const ic3DraftPage: ChangePage = {
+  editionId: "fbi-ic3-2025",
+  themes: ["fraud-and-scams", "ransomware", "artificial-intelligence"],
+  summary: "The 2025 report records more complaints and reported losses than 2024 and adds a dedicated section on artificial intelligence used in cybercrime.",
+  topChanges: [
+    {
+      kind: "changed",
+      title: "Complaints and reported losses increase",
+      text: "The 2025 report reports 1,008,597 complaints and $20.877 billion in losses, compared with 859,532 complaints and $16.6 billion in losses in 2024.",
+      anchor: "changed-1",
+      placeholder: false,
+    },
+    {
+      kind: "added",
+      title: "AI used in cybercrime gets a dedicated section",
+      text: "The 2025 report includes a standalone Artificial Intelligence (AI) Used in Cybercrime section and reports more than 22,000 AI-related complaints.",
+      anchor: "added-1",
+      placeholder: false,
+    },
+    {
+      kind: "changed",
+      title: "Ransomware complaint and loss figures change",
+      text: "The 2025 report lists 3,611 ransomware complaints and more than $32 million in losses; the 2024 report lists 2,705 complaints and $12.473 million in adjusted losses.",
+      anchor: "changed-2",
+      placeholder: false,
+    },
+  ],
+  changes: [
+    {
+      id: "changed-1",
+      block: "changed",
+      title: "Reported complaint counts and losses change",
+      summary: "The 2025 report shows 1,008,597 complaints and $20.877 billion in reported losses. The 2024 report shows 859,532 complaints and $16.6 billion in losses.",
+      category: "numbers",
+      quotes: [
+        evidence(
+          "previous",
+          "In 2024, complaints totaled 859,532, with losses of $16.6 billion, representing a 33 percent increase from 2023.",
+          4,
+        ),
+        evidence(
+          "current",
+          "4 Accessibility description: 2025 complaint highlights: 1,008,597 complaints; $20.877 billion in losses; 26% increase in losses from 2024; $20,699 Average Loss.",
+          6,
+        ),
+      ],
+      terms: [],
+      question: "How do the changing complaint and loss totals compare when IC3 notes the limits and variability of its reported data?",
+      placeholder: false,
+    },
+    {
+      id: "added-1",
+      block: "added",
+      title: "A standalone AI section appears",
+      summary: "The 2025 report has an Artificial Intelligence (AI) Used in Cybercrime section. It reports more than 22,000 AI-related complaints and adjusted losses exceeding $893 million.",
+      category: "structure",
+      quotes: [
+        evidence(
+          "current",
+          "In 2025, IC3 received more than 22,000 complaints reporting AI-related information. Adjusted losses of these complaints exceed $893 million.",
+          39,
+        ),
+      ],
+      terms: ["Artificial Intelligence (AI) Used in Cybercrime", "AI Related"],
+      question: "How should readers treat AI-related reporting when the report describes AI as a tool or descriptor used across crime types?",
+      placeholder: false,
+    },
+    {
+      id: "changed-2",
+      block: "changed",
+      title: "Ransomware complaint and adjusted-loss counts change",
+      summary: "The 2025 report lists 3,611 ransomware complaints and more than $32 million in losses. The 2024 report lists 2,705 complaints and $12,473,156 in adjusted losses.",
+      category: "numbers",
+      quotes: [
+        evidence("previous", "Ransomware                          2,705     4,144     6,183", 18),
+        evidence("previous", "Ransomware *                                    $12,473,156", 9),
+        evidence("current", "Ransomware               3,611", 7),
+        evidence("current", "Ransomware                       $32,320,105 $12,473,156 $59,641,384", 26),
+      ],
+      terms: [],
+      question: "How do the 2025 and 2024 ransomware counts compare with the reports' notes about adjusted-loss limitations?",
+      placeholder: false,
+    },
+  ],
+  stated: [
+    {
+      id: "impacts-1",
+      kind: "risk",
+      title: "AI-enabled content can support fraud schemes",
+      quote: evidence(
+        "current",
+        "AI-enabled synthetic content is becoming increasingly difficult to detect and easier to make, which allows criminal actors to potentially conduct successful fraud schemes against individuals, businesses, and financial institutions.",
+        39,
+      ),
+      reading: null,
+      placeholder: false,
+    },
+  ],
+  reviewStatus: "draft",
+};
+
 /** The lighter example: one item per block and nothing in impacts yet. */
 const lightPage = (editionId: string, themes: ChangePage["themes"], summary: string | null): ChangePage => ({
   editionId,
@@ -355,7 +456,7 @@ const lightPage = (editionId: string, themes: ChangePage["themes"], summary: str
 
 export const changePages: ChangePage[] = [
   ataDraftPage,
-  lightPage("fbi-ic3-2025", ["fraud-and-scams", "ransomware", "artificial-intelligence"], SUMMARY),
+  ic3DraftPage,
   lightPage("cisa-yir-2025", ["critical-infrastructure"], SUMMARY),
   lightPage("national-cyber-strategy-2026", ["federal-cyber-policy", "critical-infrastructure"], null),
 ];

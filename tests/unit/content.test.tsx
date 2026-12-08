@@ -88,24 +88,33 @@ describe("sample corpus", () => {
     expect(ata2025?.todos.some((todo) => todo.includes("official ODNI URL"))).toBe(false);
   });
 
-  it("keeps unreviewed pages as placeholders and the ATA draft evidence-backed", () => {
+  it("keeps unreviewed pages as placeholders and the reviewed drafts evidence-backed", () => {
     const ata = getChangePage("odni-ata-2026")!;
+    const ic3 = getChangePage("fbi-ic3-2025")!;
     expect(ata.reviewStatus).toBe("draft");
     expect(ata.changes.length).toBeGreaterThan(0);
-    for (const item of ata.changes) {
-      expect(item.placeholder).toBe(false);
-      expect(item.quotes.length).toBeGreaterThan(0);
-      for (const q of item.quotes) {
-        expect(q.text).toBeTruthy();
-        expect(q.page).toBeGreaterThan(0);
+    expect(ic3.reviewStatus).toBe("draft");
+    expect(ic3.changes.length).toBeGreaterThan(0);
+    for (const page of [ata, ic3]) {
+      for (const item of page.changes) {
+        expect(item.placeholder).toBe(false);
+        expect(item.quotes.length).toBeGreaterThan(0);
+        for (const q of item.quotes) {
+          expect(q.text).toBeTruthy();
+          expect(q.page).toBeGreaterThan(0);
+        }
       }
     }
     expect(ata.stated).toHaveLength(1);
     expect(ata.stated[0].placeholder).toBe(false);
     expect(ata.stated[0].quote?.page).toBeGreaterThan(0);
     expect(ata.stated[0].reading).toBeNull();
+    expect(ic3.stated).toHaveLength(1);
+    expect(ic3.stated[0].placeholder).toBe(false);
+    expect(ic3.stated[0].quote?.page).toBeGreaterThan(0);
+    expect(ic3.stated[0].reading).toBeNull();
 
-    for (const p of corpus.changePages.filter((page) => page !== ata)) {
+    for (const p of corpus.changePages.filter((page) => page !== ata && page !== ic3)) {
       expect(p.reviewStatus).toBe("placeholder");
       for (const item of p.changes) {
         expect(item.placeholder).toBe(true);
