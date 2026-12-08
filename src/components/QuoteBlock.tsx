@@ -20,7 +20,7 @@ export function QuoteBlock({
   showSide?: boolean;
   tone?: "dropped" | "added";
 }) {
-  const real = quote.text !== null && quote.page !== null;
+  const real = quote.text !== null && (quote.page !== null || !!quote.section);
   const source = primarySource(edition);
   const href = source && real && source.format === "pdf" ? `${source.url}#page=${quote.page}` : source?.url;
   const cls = ["quote", showSide ? (quote.side === "previous" ? "prev" : "next") : "", tone === "dropped" ? "drop-q" : ""]
@@ -42,7 +42,11 @@ export function QuoteBlock({
       <figcaption>
         {real && href ? (
           <a href={href} target="_blank" rel="noopener noreferrer">
-            Page&nbsp;{quote.page}, {edition.label} {source?.format === "pdf" ? "PDF" : "page"} <ExternalArrow />
+            {quote.page !== null
+              ? `Page ${quote.page}, ${edition.label} PDF`
+              : `${quote.section}, ${edition.label} page`}
+            {" "}
+            <ExternalArrow />
             <span className="sr-only"> (opens the official source in a new tab)</span>
           </a>
         ) : (

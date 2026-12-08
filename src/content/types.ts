@@ -104,8 +104,10 @@ export interface Quote {
   side: EditionSide;
   /** Exact quote from the source. Required for any non-placeholder item. */
   text: string | null;
-  /** PDF page for the quote. */
+  /** PDF page for a PDF quote. */
   page: number | null;
+  /** HTML heading or section for a web-page quote. */
+  section?: string | null;
 }
 
 export interface ChangeItem {
