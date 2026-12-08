@@ -1,6 +1,14 @@
 import Link from "next/link";
 import { BlockTag, ExampleTag, Tag } from "@/components/Tags";
-import { corpus, editionsOf, getTheme } from "@/lib/content";
+import { corpus, editionsOf, getChangePage, getTheme } from "@/lib/content";
+
+function reviewLabel(editionId: string) {
+  const page = getChangePage(editionId);
+  if (!page) return "Baseline";
+  if (page.reviewStatus === "draft") return "Draft";
+  if (page.reviewStatus === "reviewed") return "Reviewed";
+  return "Example";
+}
 
 export default function HomePage() {
   const latest = corpus.series.map((s) => {
@@ -108,7 +116,9 @@ export default function HomePage() {
                     {series.formatNote.startsWith("Web") ? " Web page, cited by heading." : ""}
                   </p>
                 </div>
-                <Tag tone="teal">Change page (example)</Tag>
+                <Tag tone={reviewLabel(edition.id) === "Example" ? "neutral" : "teal"}>
+                  {reviewLabel(edition.id)}
+                </Tag>
               </li>
             ))}
           </ul>
@@ -130,7 +140,9 @@ export default function HomePage() {
                 <div className="series-meta">
                   <Tag>{s.cadence === "annual" ? "Annual" : "Irregular"}</Tag>
                   <Tag num>{editionsOf(s.id).length} editions</Tag>
-                  <Tag tone="teal">Change page (example)</Tag>
+                  <Tag tone={reviewLabel(editionsOf(s.id).at(-1)?.id ?? "") === "Example" ? "neutral" : "teal"}>
+                    {reviewLabel(editionsOf(s.id).at(-1)?.id ?? "")}
+                  </Tag>
                 </div>
               </Link>
             ))}

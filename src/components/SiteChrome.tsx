@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { NavLinks } from "./NavLinks";
 
-/** Site-wide notice. Shown while every summary, quote and page number on the site is example text. */
+/** Site-wide notice. Some pages are drafts or placeholders; each page labels its own review state. */
 export function NoticeStrip() {
   return (
     <div className="notice-strip">
       <div className="wrap">
-        <strong>Example content</strong>
-        <span>Every summary, quote and page number on this site is example text. Nothing here is a finding from a report.</span>
+        <strong>Review in progress</strong>
+        <span>Draft and example pages are labeled. Example items and unapproved readings are not findings or published readings.</span>
       </div>
     </div>
   );
@@ -84,7 +84,7 @@ export function SiteFooter() {
         <p className="fine">
           Reports are works of the U.S. government and are linked, not hosted. Summaries and readings are this site&rsquo;s own and
           are not official statements. Differences between editions are shown as questions, not conclusions. The site uses no agency
-          seals or logos. <strong>Note:</strong> all sample content is example text.
+          seals or logos. Draft and example content is labeled page by page.
         </p>
       </div>
     </footer>

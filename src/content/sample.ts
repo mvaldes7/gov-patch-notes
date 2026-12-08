@@ -1,9 +1,9 @@
 import type { ChangeItem, ChangePage, Edition, Quote, Series, SourceLink, TopChange } from "./types";
 
-// The ODNI 2025-2026 change page is a draft based on checked source quotes.
+// The ODNI 2025-2026 and IC3 2023-2025 change pages are drafts based on checked source quotes.
 // Other change pages remain placeholders until their reports are reviewed.
 
-const CHECKED = "2026-12-04";
+const CHECKED = "2026-12-08";
 
 const link = (
   label: string,
@@ -116,12 +116,22 @@ export const editions: Edition[] = [
     todos: [],
   },
   {
+    id: "fbi-ic3-2023",
+    seriesId: "fbi-ic3",
+    label: "2023",
+    publishedLabel: null,
+    pageCount: null,
+    previousEditionId: null,
+    sources: [link("PDF, FBI IC3", "https://www.ic3.gov/AnnualReport/Reports/2023_IC3Report.pdf", "official", "pdf")],
+    todos: ["TODO: confirm the release date for the 2023 report."],
+  },
+  {
     id: "fbi-ic3-2024",
     seriesId: "fbi-ic3",
     label: "2024",
     publishedLabel: null,
     pageCount: 47,
-    previousEditionId: null,
+    previousEditionId: "fbi-ic3-2023",
     sources: [link("PDF, FBI IC3", "https://www.ic3.gov/AnnualReport/Reports/2024_IC3Report.pdf", "official", "pdf")],
     todos: ["TODO: confirm the release date for the 2024 report."],
   },
@@ -332,6 +342,111 @@ const ataDraftPage: ChangePage = {
   reviewStatus: "draft",
 };
 
+const ic3_2024DraftPage: ChangePage = {
+  editionId: "fbi-ic3-2024",
+  themes: ["fraud-and-scams", "ransomware"],
+  summary: "The 2024 report records slightly fewer complaints than 2023 but substantially higher reported losses, while investment fraud remains the costliest crime category.",
+  topChanges: [
+    {
+      kind: "changed",
+      title: "Complaints decline while reported losses rise",
+      text: "The 2024 report reports 859,532 complaints and $16.6 billion in losses, compared with 880,418 complaints and $12.5 billion in losses for 2023.",
+      anchor: "changed-1",
+      placeholder: false,
+    },
+    {
+      kind: "changed",
+      title: "Investment fraud becomes more costly",
+      text: "The 2024 report lists $6.570 billion in investment-fraud losses, compared with $4.57 billion in the 2023 report.",
+      anchor: "changed-2",
+      placeholder: false,
+    },
+    {
+      kind: "changed",
+      title: "Ransomware complaints decline but remain impactful",
+      text: "The 2024 report lists 2,705 ransomware complaints and $12.473 million in adjusted losses, compared with more than 2,825 complaints and $59.6 million in reported losses for 2023.",
+      anchor: "changed-3",
+      placeholder: false,
+    },
+  ],
+  changes: [
+    {
+      id: "changed-1",
+      block: "changed",
+      title: "Complaint count and reported losses move in different directions",
+      summary: "The 2024 report reports 859,532 complaints and $16.6 billion in losses. The 2023 report reports 880,418 complaints and $12.5 billion in losses.",
+      category: "numbers",
+      quotes: [
+        evidence(
+          "previous",
+          "In 2023, IC3 received a record number of complaints from the American public: 880,418 complaints were registered, with potential losses exceeding $12.5 billion.",
+          3,
+        ),
+        evidence(
+          "current",
+          "In 2024, complaints totaled 859,532, with losses of $16.6 billion, representing a 33 percent increase from 2023.",
+          4,
+        ),
+      ],
+      terms: [],
+      question: "How should the lower complaint count be read alongside higher reported losses and IC3's warning that the figures are conservative?",
+      placeholder: false,
+    },
+    {
+      id: "changed-2",
+      block: "changed",
+      title: "Investment-fraud reported losses increase",
+      summary: "The 2024 report lists $6,570,639,864 in investment-fraud losses. The 2023 report describes investment-fraud losses of $4.57 billion.",
+      category: "numbers",
+      quotes: [
+        evidence(
+          "previous",
+          "The past year, investment fraud was once again the costliest type of crime tracked by IC3. Losses to investment scams rose from $3.31 billion in 2022 to $4.57 billion in 2023.",
+          12,
+        ),
+        evidence("current", "Investment               $6,570,639,864", 10),
+      ],
+      terms: [],
+      question: "What does the increase mean for the share of overall reported losses attributed to investment fraud?",
+      placeholder: false,
+    },
+    {
+      id: "changed-3",
+      block: "changed",
+      title: "Ransomware complaints and reported-loss measures change",
+      summary: "The 2024 report lists 2,705 ransomware complaints and $12,473,156 in adjusted losses. The 2023 report reports more than 2,825 ransomware complaints and $59.6 million in reported losses.",
+      category: "numbers",
+      quotes: [
+        evidence(
+          "previous",
+          "In 2023, ransomware incidents continued to be impactful and costly. After a brief downturn in 2022, ransomware incidents were again on the rise with over 2,825 complaints. Reported losses rose 74%, from $34.3 million to $59.6 million.",
+          13,
+        ),
+        evidence("current", "Ransomware                          2,705     4,144     6,183", 18),
+        evidence("current", "Ransomware *                                    $12,473,156", 10),
+      ],
+      terms: [],
+      question: "Can the 2023 and 2024 loss figures be compared directly when the reports use related but different loss measures?",
+      placeholder: false,
+    },
+  ],
+  stated: [
+    {
+      id: "impacts-1",
+      kind: "risk",
+      title: "Ransomware remains a critical-infrastructure threat",
+      quote: evidence(
+        "current",
+        "The most reported cyber threats among critical infrastructure organizations were ransomware and data breaches.",
+        12,
+      ),
+      reading: null,
+      placeholder: false,
+    },
+  ],
+  reviewStatus: "draft",
+};
+
 const ic3DraftPage: ChangePage = {
   editionId: "fbi-ic3-2025",
   themes: ["fraud-and-scams", "ransomware", "artificial-intelligence"],
@@ -456,6 +571,7 @@ const lightPage = (editionId: string, themes: ChangePage["themes"], summary: str
 
 export const changePages: ChangePage[] = [
   ataDraftPage,
+  ic3_2024DraftPage,
   ic3DraftPage,
   lightPage("cisa-yir-2025", ["critical-infrastructure"], SUMMARY),
   lightPage("national-cyber-strategy-2026", ["federal-cyber-policy", "critical-infrastructure"], null),

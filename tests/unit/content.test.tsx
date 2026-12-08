@@ -48,19 +48,19 @@ describe("sample corpus", () => {
     expect(validateCorpus(corpus)).toEqual([]);
   });
 
-  it("has the four v1 series, each as a pair of editions", () => {
+  it("has the four v1 series and their edition tracks", () => {
     expect(series.map((s) => s.id)).toEqual(["odni-ata", "fbi-ic3", "cisa-yir", "national-cyber-strategy"]);
     expect(series.map((s) => editionsOf(s.id).map((e) => e.label))).toEqual([
       ["2025", "2026"],
-      ["2024", "2025"],
+      ["2023", "2024", "2025"],
       ["2024", "2025"],
       ["2023", "2026"],
     ]);
-    expect(editions).toHaveLength(8);
+    expect(editions).toHaveLength(9);
   });
 
   it("builds one route per edition", () => {
-    expect(editionPaths()).toHaveLength(8);
+    expect(editionPaths()).toHaveLength(9);
   });
 
   it("uses plain topic names, not NIST CSF functions", () => {
@@ -90,12 +90,15 @@ describe("sample corpus", () => {
 
   it("keeps unreviewed pages as placeholders and the reviewed drafts evidence-backed", () => {
     const ata = getChangePage("odni-ata-2026")!;
-    const ic3 = getChangePage("fbi-ic3-2025")!;
+    const ic3_2024 = getChangePage("fbi-ic3-2024")!;
+    const ic3_2025 = getChangePage("fbi-ic3-2025")!;
     expect(ata.reviewStatus).toBe("draft");
     expect(ata.changes.length).toBeGreaterThan(0);
-    expect(ic3.reviewStatus).toBe("draft");
-    expect(ic3.changes.length).toBeGreaterThan(0);
-    for (const page of [ata, ic3]) {
+    expect(ic3_2024.reviewStatus).toBe("draft");
+    expect(ic3_2024.changes.length).toBeGreaterThan(0);
+    expect(ic3_2025.reviewStatus).toBe("draft");
+    expect(ic3_2025.changes.length).toBeGreaterThan(0);
+    for (const page of [ata, ic3_2024, ic3_2025]) {
       for (const item of page.changes) {
         expect(item.placeholder).toBe(false);
         expect(item.quotes.length).toBeGreaterThan(0);
@@ -109,12 +112,16 @@ describe("sample corpus", () => {
     expect(ata.stated[0].placeholder).toBe(false);
     expect(ata.stated[0].quote?.page).toBeGreaterThan(0);
     expect(ata.stated[0].reading).toBeNull();
-    expect(ic3.stated).toHaveLength(1);
-    expect(ic3.stated[0].placeholder).toBe(false);
-    expect(ic3.stated[0].quote?.page).toBeGreaterThan(0);
-    expect(ic3.stated[0].reading).toBeNull();
+    expect(ic3_2024.stated).toHaveLength(1);
+    expect(ic3_2024.stated[0].placeholder).toBe(false);
+    expect(ic3_2024.stated[0].quote?.page).toBeGreaterThan(0);
+    expect(ic3_2024.stated[0].reading).toBeNull();
+    expect(ic3_2025.stated).toHaveLength(1);
+    expect(ic3_2025.stated[0].placeholder).toBe(false);
+    expect(ic3_2025.stated[0].quote?.page).toBeGreaterThan(0);
+    expect(ic3_2025.stated[0].reading).toBeNull();
 
-    for (const p of corpus.changePages.filter((page) => page !== ata && page !== ic3)) {
+    for (const p of corpus.changePages.filter((page) => page !== ata && page !== ic3_2024 && page !== ic3_2025)) {
       expect(p.reviewStatus).toBe("placeholder");
       for (const item of p.changes) {
         expect(item.placeholder).toBe(true);
