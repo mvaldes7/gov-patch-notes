@@ -65,7 +65,7 @@ Link status key: **Verified** means the URL was fetched on Dec 4, 2026 and loade
 
 | ID | Pair | Why it is in | Editions and links | Link status | Status |
 |---|---|---|---|---|---|
-| V1-1 | **ODNI Annual Threat Assessment, 2025 to 2026** | Flagship. Annual, March, statutory. Strong "added and dropped" signal. Unclassified public version of a classified assessment. | 2025: official ODNI archive PDF. 2026: official ODNI PDF (`dni.gov`) and Senate copy | 2025 and 2026 official PDFs: Verified on Dec 4, 2026; Senate copy Verified | In progress: first ATA 2025-2026 change-page draft is in M2-1 |
+| V1-1 | **ODNI Annual Threat Assessment, 2025 to 2026** | Flagship. Annual, March, statutory. Strong "added and dropped" signal. Unclassified public version of a classified assessment. | 2025: Senate Intelligence Committee copy. 2026: official ODNI PDF (`dni.gov`) and Senate copy | 2026 official: Verified (blocks curl, loaded through the fetch tool). 2025 official ODNI URL: **unconfirmed, TODO**; Senate copy Verified | Planned: pair is set up in PR 1 with placeholder change page; real change summary not started |
 | V1-2 | **FBI IC3 Internet Crime Report, 2024 to 2025** | Cleanest quantitative year-over-year series. Victim-submitted, self-reported data. | `ic3.gov/AnnualReport/Reports/2024_IC3Report.pdf` (47 pages), `.../2025_IC3Report.pdf` (66 pages) | Verified | Planned (same) |
 | V1-3 | **CISA Year in Review, 2024 to 2025** | How the agency describes itself. Web pages only, so no page numbers: cite by heading and a text fragment. | `cisa.gov/about/2024YIR`, `cisa.gov/about/2025YIR` | Verified (HTML). Publication dates: **unconfirmed, TODO** | Planned (same) |
 | V1-4 | **2023 National Cybersecurity Strategy to the Mar 2026 Cyber Strategy** | Not annual, but the highest-interest edition-to-edition comparison. 39 pages in 2023, 7 pages in 2026. | 2023: White House archive PDF. 2026: `whitehouse.gov` PDF "President Trump's Cyber Strategy for America" | Verified | Planned (same) |
@@ -76,7 +76,7 @@ Link status key: **Verified** means the URL was fetched on Dec 4, 2026 and loade
 
 | ID | Item | Status |
 |---|---|---|
-| L-1 | Official ODNI archive URL for the 2025 ATA | Verified on Dec 4, 2026: `archive.dni.gov/files/ODNI/documents/assessments/ATA-2025-Unclassified-Report.pdf` |
+| L-1 | Official ODNI (`dni.gov`) URL for the 2025 ATA. Only the Senate Intelligence Committee copy is verified | Open (TODO) |
 | L-2 | Publication dates for IC3 2024 and 2025 and CISA Year in Review 2024 and 2025 (scoping doc gives dates from search snippets only) | Open (TODO) |
 | L-3 | Series index pages (ODNI `intelligence.gov/annual-threat-assessment` blocks curl and was not loaded; IC3 and CISA indexes not recorded). No index URLs are on the site | Open |
 | L-4 | Wayback Machine links for every edition | Planned (V5) |
@@ -135,7 +135,7 @@ Plain topic names, not NIST CSF functions. Starting list: Ransomware, China, Rus
 
 | ID | Task | Output | Status |
 |---|---|---|---|
-| M2-1 | First real change page: ATA 2025 to 2026 | Change page | In progress (Dec 4, 2026): initial draft covers structure, cyber organization and AI/quantum framing; further quote and dropped-term review remains |
+| M2-1 | First real change page: ATA 2025 to 2026 | Change page | In progress (Dec 4, 2026): initial draft covers structure, cyber organization and AI/quantum framing; official 2025 ODNI URL remains TODO |
 | M2-2 | IC3 2024 to 2025 | Change page | Planned |
 | M2-3 | CISA Year in Review 2024 to 2025 | Change page | Planned |
 | M2-4 | 2023 National Cybersecurity Strategy to Mar 2026 Cyber Strategy | Change page | Planned |
