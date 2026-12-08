@@ -36,6 +36,8 @@ These rules apply to everyone who works in this repo: Builder, Architect, Produc
 
 ## Commands
 
+When interacting with Cloudflare, use the `cf` CLI unless the project has a Wrangler configuration file.
+
 ```bash
 pnpm install
 pnpm lint && pnpm typecheck && pnpm test
