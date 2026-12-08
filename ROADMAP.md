@@ -220,3 +220,31 @@ Mike approved one production deploy ("can you push the latest Gov Patch PR to cl
 - Production deploy: `4a5d5d00-e803-4fb1-bb4a-fdaabcbf744f` at 10:29 AM PT on Dec 4, 2026. Recorded in `DEPLOY.md`. Rollback: `7c739cfb-fa3d-4417-b301-d2939cd686dd`.
 - M2-1 and V1-1 marked in progress / live as a draft. L-1 closed (2025 official URL is in content). D-10 stays in progress.
 - No further deploy in this PR. No content edits. No report PDF was opened for this work.
+
+
+## V6 Semantic, topic-level comparative analysis
+
+This work establishes a platform-independent standard for AI-assisted and human comparative analysis. It supplements the extraction pipeline (V5): deterministic tools can locate and validate evidence, but semantic matching and assessment of substantive change require full-document review and human verification.
+
+| ID | Task | Output | Status |
+|---|---|---|---|
+| V6-1 | Define cross-platform agent instructions for comparative analysis: semantic topic matching, explicit change dimensions, evidence rules, neutral classifications, coverage audit and completion criteria | `AGENTS.md` | In review (this PR) |
+| V6-2 | Keep the three-item executive summary separate from the uncapped detailed findings inventory; ensure UI and content handling support a dozen-plus findings when warranted | Schema, validation, rendering and tests | Planned |
+| V6-3 | Add a structured topic coverage audit to each comparison, including topics present in both editions, added, removed, unchanged, structural-only, not found and not applicable | Comparison data model and review output | Planned |
+| V6-4 | Extend finding data to capture canonical topic/subtopic, change dimension, previous/current assessments, paired evidence, significance, reviewer notes and review status | `src/content/types.ts` and content corpus | Planned |
+| V6-5 | Add quality checks for evidence on both sides, duplicate/overlapping findings, semantic added/dropped review, comparable numeric definitions and topic coverage; retain human review for absence claims | `validateCorpus`, `pnpm content:check`, tests | Planned |
+| V6-6 | Rework the ATA 2025–2026 comparison using the new protocol; identify all supported substantive changes and distinguish them from structure-only changes | M2-1 change page and coverage audit | Planned (follow-on content review) |
+
+### Acceptance criteria
+
+- A comparison is built from the substance of both complete editions, not a literal text diff or headings-only review.
+- Topic matching is semantic and accounts for aliases, renamed actors, relocated sections and changed terminology.
+- Each material finding identifies the topic and the specific assessment dimension that changed.
+- Twelve or more distinct detailed findings are expected when supported by the source pair; this is not a quota and no unsupported or artificially split findings are allowed.
+- The three-item executive summary remains a ranked synopsis, not a cap on detailed findings.
+- Topics with no material change are accounted for in the coverage audit rather than silently omitted.
+- Added and dropped claims are checked across the full documents; keyword absence alone cannot establish removal.
+- Every published claim has verified evidence and page/section references; both editions are cited for comparisons wherever relevant.
+- The report's uncertainty, confidence, definitions, time windows and scope limitations are preserved.
+- Human review and the existing approval gate remain mandatory. No deployment or production change is included in this work.
+
