@@ -168,11 +168,11 @@ export function validateCorpus(c: Corpus = corpus): string[] {
       const quotes = "quotes" in item ? item.quotes : item.quote ? [item.quote] : [];
       if (item.placeholder) {
         if (!item.title.startsWith(EXAMPLE_PREFIX)) problems.push(`${where}: placeholder item ${item.id} title must start with "${EXAMPLE_PREFIX}"`);
-        for (const q of quotes) if (q.text !== null || q.page !== null) problems.push(`${where}: placeholder item ${item.id} must not carry a quote or page`);
+        for (const q of quotes) if (q.text !== null || q.page !== null || q.section) problems.push(`${where}: placeholder item ${item.id} must not carry a quote or page (or section)`);
       } else {
-        if (quotes.length === 0) problems.push(`${where}: a non-placeholder item (${item.id}) needs a quote and a page`);
+        if (quotes.length === 0) problems.push(`${where}: a non-placeholder item (${item.id}) needs a quote and a source location`);
         for (const q of quotes) {
-          if (!q.text || q.page === null) problems.push(`${where}: a non-placeholder item (${item.id}) needs a quote and a page`);
+          if (!q.text || (q.page === null && !q.section)) problems.push(`${where}: a non-placeholder item (${item.id}) needs a quote and a page or section`);
         }
         if ("summary" in item && item.summary.startsWith(EXAMPLE_PREFIX)) problems.push(`${where}: item ${item.id} is not a placeholder but is labeled as an example`);
       }

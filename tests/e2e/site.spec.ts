@@ -18,8 +18,8 @@ test("home lists the four series, the legend and the independence strip", async 
   await expect(page.getByRole("complementary", { name: "How to read a change page" })).toBeVisible();
   await expect(page.getByText("Independent project. Not affiliated with, or endorsed by, any U.S. government agency.")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Cyber threat picture" })).toBeVisible();
-  await expect(page.locator(".row").getByText("Draft", { exact: true })).toHaveCount(2);
-  await expect(page.locator(".row").getByText("Example", { exact: true })).toHaveCount(2);
+  await expect(page.locator(".row").getByText("Draft", { exact: true })).toHaveCount(3);
+  await expect(page.locator(".row").getByText("Example", { exact: true })).toHaveCount(1);
 });
 
 test("series to edition to change page", async ({ page }) => {
@@ -129,7 +129,11 @@ test.describe("executive summary", () => {
       expect(n).toBeGreaterThanOrEqual(1);
       expect(n).toBeLessThanOrEqual(3);
       await expect(page.getByRole("heading", { name: "Top changes" })).toBeVisible();
-      const isDraft = path === "/series/odni-ata/2026/" || path === "/series/fbi-ic3/2024/" || path === "/series/fbi-ic3/2025/";
+      const isDraft =
+        path === "/series/odni-ata/2026/" ||
+        path === "/series/fbi-ic3/2024/" ||
+        path === "/series/fbi-ic3/2025/" ||
+        path === "/series/cisa-yir/2025/";
       if (isDraft) {
         await expect(page.locator("#top-changes")).not.toContainText("[Example");
       } else {

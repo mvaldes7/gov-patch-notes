@@ -207,6 +207,7 @@ export const editions: Edition[] = [
 
 const quote = (side: Quote["side"]): Quote => ({ side, text: null, page: null });
 const evidence = (side: Quote["side"], text: string, page: number): Quote => ({ side, text, page });
+const sectionEvidence = (side: Quote["side"], text: string, section: string): Quote => ({ side, text, page: null, section });
 
 const item = (
   block: ChangeItem["block"],
@@ -250,8 +251,6 @@ const topChanges = (): TopChange[] => [
     placeholder: true,
   },
 ];
-
-const SUMMARY = "[Example summary] One plain line on what is different about this edition. Not a finding.";
 
 const ataDraftPage: ChangePage = {
   editionId: "odni-ata-2026",
@@ -548,6 +547,113 @@ const ic3DraftPage: ChangePage = {
   reviewStatus: "draft",
 };
 
+const cisaDraftPage: ChangePage = {
+  editionId: "cisa-yir-2025",
+  themes: ["critical-infrastructure", "ransomware", "artificial-intelligence"],
+  summary: "The 2025 review is organized around mission outcomes and operational resilience, while the 2024 review is organized around broad programs and agency activities.",
+  topChanges: [
+    {
+      kind: "changed",
+      title: "The 2025 report uses outcome-oriented sections",
+      text: "The 2024 report uses sections such as Election Security and Artificial Intelligence. The 2025 report uses sections such as Staying Ahead of the Threat and Real World Response.",
+      anchor: "changed-1",
+      placeholder: false,
+    },
+    {
+      kind: "changed",
+      title: "2025 puts more emphasis on vulnerability disclosure",
+      text: "The 2025 review reports 12,800 vulnerability reports, 1,099 remediated valid findings and seven bug bounty programs.",
+      anchor: "changed-2",
+      placeholder: false,
+    },
+    {
+      kind: "changed",
+      title: "Operational response metrics become more prominent",
+      text: "The 2025 review reports more than 30,000 triaged incidents and 148 cyber and physical exercises with more than 10,000 participants.",
+      anchor: "changed-3",
+      placeholder: false,
+    },
+  ],
+  changes: [
+    {
+      id: "changed-1",
+      block: "changed",
+      title: "The report's section structure changes",
+      summary: "The 2024 review presents program-area sections including Election Security, Secure by Design and Artificial Intelligence. The 2025 review presents mission-outcome sections including Staying Ahead of the Threat, Hardening the Terrain and Securing America.",
+      category: "structure",
+      quotes: [
+        sectionEvidence(
+          "previous",
+          "Election Security. Ensuring the security and resilience of our nation’s election infrastructure",
+          "Election Security",
+        ),
+        sectionEvidence(
+          "current",
+          "Staying Ahead of the Threat. Enhancing the Threat Picture",
+          "Staying Ahead of the Threat",
+        ),
+      ],
+      terms: [],
+      question: "How does the shift from program-area sections to mission-outcome sections affect the comparison?",
+      placeholder: false,
+    },
+    {
+      id: "changed-2",
+      block: "changed",
+      title: "Vulnerability disclosure and remediation receive a dedicated 2025 account",
+      summary: "The 2025 review describes vulnerability reports from public researchers, remediation by agencies and federal bug bounty programs.",
+      category: "scope",
+      quotes: [
+        sectionEvidence(
+          "current",
+          "In FY 2025, federal agencies participating in CISA's Vulnerability Disclosure Policy Platform service received over 12,800 vulnerability reports from public security researchers, including over 1,200 valid reports, of which agencies remediated 1,099 (90%). CISA also supported four agencies in managing 7 bug bounty programs",
+          "Hardening the Terrain",
+        ),
+      ],
+      terms: ["Vulnerability Disclosure Policy Platform", "bug bounty programs"],
+      question: "How do the 2025 vulnerability disclosure metrics compare with the 2024 review's cybersecurity and risk-management program highlights?",
+      placeholder: false,
+    },
+    {
+      id: "changed-3",
+      block: "changed",
+      title: "2025 emphasizes triaged incidents and exercises",
+      summary: "The 2025 introduction reports more than 1,600 CISA products, more than 30,000 triaged incidents, 148 cyber and physical exercises and more than 10,000 participants.",
+      category: "numbers",
+      quotes: [
+        sectionEvidence(
+          "current",
+          "CISA published more than 1,600 products and triaged more than 30,000 incidents reported to CISA’s 24/7 Operations Center",
+          "Introduction from CISA Acting Director Gottumukkala",
+        ),
+        sectionEvidence(
+          "current",
+          "CISA conducted 148 cyber and physical security exercises with more than 10,000 participants",
+          "Introduction from CISA Acting Director Gottumukkala",
+        ),
+      ],
+      terms: [],
+      question: "Do the 2025 incident and exercise totals describe a different scope than the 2024 election-assessment and cybersecurity metrics?",
+      placeholder: false,
+    },
+  ],
+  stated: [
+    {
+      id: "impacts-1",
+      kind: "impact",
+      title: "Emergency directives can reach patching or disconnection targets",
+      quote: sectionEvidence(
+        "current",
+        "93% of more than 7,000 in-scope devices across 53 federal agencies were patched or disconnected within 54 days.",
+        "Real World Response: Ready When You Need Us",
+      ),
+      reading: null,
+      placeholder: false,
+    },
+  ],
+  reviewStatus: "draft",
+};
+
 /** The lighter example: one item per block and nothing in impacts yet. */
 const lightPage = (editionId: string, themes: ChangePage["themes"], summary: string | null): ChangePage => ({
   editionId,
@@ -573,6 +679,6 @@ export const changePages: ChangePage[] = [
   ataDraftPage,
   ic3_2024DraftPage,
   ic3DraftPage,
-  lightPage("cisa-yir-2025", ["critical-infrastructure"], SUMMARY),
+  cisaDraftPage,
   lightPage("national-cyber-strategy-2026", ["federal-cyber-policy", "critical-infrastructure"], null),
 ];

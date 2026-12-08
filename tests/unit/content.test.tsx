@@ -92,19 +92,22 @@ describe("sample corpus", () => {
     const ata = getChangePage("odni-ata-2026")!;
     const ic3_2024 = getChangePage("fbi-ic3-2024")!;
     const ic3_2025 = getChangePage("fbi-ic3-2025")!;
+    const cisa = getChangePage("cisa-yir-2025")!;
     expect(ata.reviewStatus).toBe("draft");
     expect(ata.changes.length).toBeGreaterThan(0);
     expect(ic3_2024.reviewStatus).toBe("draft");
     expect(ic3_2024.changes.length).toBeGreaterThan(0);
     expect(ic3_2025.reviewStatus).toBe("draft");
     expect(ic3_2025.changes.length).toBeGreaterThan(0);
-    for (const page of [ata, ic3_2024, ic3_2025]) {
+    expect(cisa.reviewStatus).toBe("draft");
+    expect(cisa.changes.length).toBeGreaterThan(0);
+    for (const page of [ata, ic3_2024, ic3_2025, cisa]) {
       for (const item of page.changes) {
         expect(item.placeholder).toBe(false);
         expect(item.quotes.length).toBeGreaterThan(0);
         for (const q of item.quotes) {
           expect(q.text).toBeTruthy();
-          expect(q.page).toBeGreaterThan(0);
+          expect(q.page !== null ? q.page : q.section).toBeTruthy();
         }
       }
     }
@@ -120,8 +123,12 @@ describe("sample corpus", () => {
     expect(ic3_2025.stated[0].placeholder).toBe(false);
     expect(ic3_2025.stated[0].quote?.page).toBeGreaterThan(0);
     expect(ic3_2025.stated[0].reading).toBeNull();
+    expect(cisa.stated).toHaveLength(1);
+    expect(cisa.stated[0].placeholder).toBe(false);
+    expect(cisa.stated[0].quote?.section).toBeTruthy();
+    expect(cisa.stated[0].reading).toBeNull();
 
-    for (const p of corpus.changePages.filter((page) => page !== ata && page !== ic3_2024 && page !== ic3_2025)) {
+    for (const p of corpus.changePages.filter((page) => page !== ata && page !== ic3_2024 && page !== ic3_2025 && page !== cisa)) {
       expect(p.reviewStatus).toBe("placeholder");
       for (const item of p.changes) {
         expect(item.placeholder).toBe(true);
@@ -161,7 +168,7 @@ describe("executive summary content", () => {
   it("makes the one-line summary optional", () => {
     const summaries = corpus.changePages.map((p) => p.summary);
     expect(summaries.some((x) => x === null)).toBe(true);
-    expect(summaries.some((x) => typeof x === "string" && x.startsWith("[Example"))).toBe(true);
+    expect(summaries.every((x) => x === null || typeof x === "string")).toBe(true);
   });
 
   it("renders the blocks and links each to its detail section", () => {

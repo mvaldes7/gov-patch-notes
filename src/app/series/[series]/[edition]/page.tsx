@@ -235,7 +235,7 @@ export default async function EditionPage({ params }: Props) {
                       </span>
                     </li>
                     <li style={{ display: "flex", alignItems: "center", gap: 8, minHeight: 44, flexWrap: "wrap" }}>
-                      <span>Every quote checked against its PDF page:</span>
+                      <span>Every quote checked against its source section:</span>
                       {example ? <ExampleTag>Example, not yet done</ExampleTag> : <Tag tone="teal">Done</Tag>}
                     </li>
                   </ul>
