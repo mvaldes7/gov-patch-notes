@@ -197,4 +197,4 @@ Follow this checklist whenever a work item (feature, bug fix or audit finding) i
 - [ ] **Record the deploy in `ROADMAP.md`.** Add it to the deploy log there (the M3 Launch table) with the PR number, the commit and the deployment ID.
 - [ ] **Docs-only PR.** Make these doc updates in a docs-only PR right after the deploy, or in the same PR when possible.
 - [ ] **Only record what is live.** Never mark something deployed unless it is actually live in production. Never deploy just because a PR merged. Every deploy needs Mike's own OK, and one OK covers one deploy.
-- [ ] **Keep the structure.** Keep the existing `ROADMAP.md` structure: update the existing entry and add deploy rows to the existing deploy log. Do not append duplicate sections. Follow the status legend in `ROADMAP.md`.
+- [ ] **Follow the structure and status legend in `ROADMAP.md`.** Put updates in the existing entries and in the existing deploy log, using the status words from the legend. Do not add duplicate sections.
