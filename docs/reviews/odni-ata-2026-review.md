@@ -52,7 +52,7 @@ the 2026 document was searched. All four remain open until a person confirms the
 |---|---|---|
 | The COVID-19 origins assessment | All 34 pages, for COVID, coronavirus, pandemic, vaccine, Wuhan, biosecurity, laboratory, disease, pathogen, origin | COVID appears once, on page 26, describing Europe's COVID-era fiscal policies. Page 19 keeps a general point about dual-use biotechnology |
 | Malign influence activities per actor | All 34 pages, for malign, malign influence, influence activities, influence operations, disinformation, information operations, propaganda, social media | Influence operations appear once, on page 27, inside a list of Russia's gray zone tools. Propaganda appears in the terrorism discussion |
-| China's economic espionage | All 34 pages, for intellectual property, espionage, economic espionage, trade secrets, theft, steal | Espionion appears only as foreign intelligence. Page 21 assesses China's dependence on U.S. semiconductors and AI |
+| China's economic espionage | All 34 pages, for intellectual property, espionage, economic espionage, trade secrets, theft, steal | Espionage appears only as foreign intelligence. Page 21 assesses China's dependence on U.S. semiconductors and AI |
 | China's biotechnology and genetic data | All 34 pages, for biotechnology, biotech, genetic data, gene bank, health data, biomanufacturing, genetic sequencing | Biotechnology appears once, on page 19, as a dual-use risk in the WMD section |
 
 Two more absences are recorded in the coverage audit rather than published as findings, because a
