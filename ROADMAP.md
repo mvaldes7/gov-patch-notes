@@ -255,12 +255,12 @@ This work establishes a platform-independent standard for AI-assisted and human 
 
 | ID | Task | Output | Status |
 |---|---|---|---|
-| V6-1 | Define cross-platform agent instructions for comparative analysis: semantic topic matching, explicit change dimensions, evidence rules, neutral classifications, coverage audit and completion criteria | `AGENTS.md` | In review (this PR) |
-| V6-2 | Keep the three-item executive summary separate from the uncapped detailed findings inventory; ensure UI and content handling support a dozen-plus findings when warranted | Schema, validation, rendering and tests | Planned |
-| V6-3 | Add a structured topic coverage audit to each comparison, including topics present in both editions, added, removed, unchanged, structural-only, not found and not applicable | Comparison data model and review output | Planned |
-| V6-4 | Extend finding data to capture canonical topic/subtopic, change dimension, previous/current assessments, paired evidence, significance, reviewer notes and review status | `src/content/types.ts` and content corpus | Planned |
-| V6-5 | Add quality checks for evidence on both sides, duplicate/overlapping findings, semantic added/dropped review, comparable numeric definitions and topic coverage; retain human review for absence claims | `validateCorpus`, `pnpm content:check`, tests | Planned |
-| V6-6 | Rework the ATA 2025–2026 comparison using the new protocol; identify all supported substantive changes and distinguish them from structure-only changes | M2-1 change page and coverage audit | Planned (follow-on content review) |
+| V6-1 | Define cross-platform agent instructions for comparative analysis: semantic topic matching, explicit change dimensions, evidence rules, neutral classifications, coverage audit and completion criteria | `AGENTS.md` | Done (Dec 8, 2026): merged to main as `b2e9e4a` (PR #12) |
+| V6-2 | Keep the three-item executive summary separate from the uncapped detailed findings inventory; ensure UI and content handling support a dozen-plus findings when warranted | Schema, validation, rendering and tests | In review (this PR): the executive summary stays capped at three, the detailed inventory is uncapped and the ATA page carries 20 changed, 8 added and 4 dropped findings |
+| V6-3 | Add a structured topic coverage audit to each comparison, including topics present in both editions, added, removed, unchanged, structural-only, not found and not applicable | Comparison data model and review output | In review (this PR): `CoverageEntry` in `src/content/types.ts`, rendered as a Topic coverage table, full audit in `docs/reviews/odni-ata-2026-review.md` |
+| V6-4 | Extend finding data to capture canonical topic/subtopic, change dimension, previous/current assessments, paired evidence, significance, reviewer notes and review status | `src/content/types.ts` and content corpus | In review (this PR) |
+| V6-5 | Add quality checks for evidence on both sides, duplicate/overlapping findings, semantic added/dropped review, comparable numeric definitions and topic coverage; retain human review for absence claims | `validateCorpus`, `pnpm content:check`, tests | In review (this PR): 12 new checks in `validateCorpus`, covered by unit tests |
+| V6-6 | Rework the ATA 2025–2026 comparison using the new protocol; identify all supported substantive changes and distinguish them from structure-only changes | M2-1 change page and coverage audit | In review (this PR): 27 substantive findings (15 changed, 8 added, 4 dropped) and 5 structural findings, each with paired evidence and a page; page stays `draft` and readings stay unpublished |
 
 ### Acceptance criteria
 
@@ -274,4 +274,15 @@ This work establishes a platform-independent standard for AI-assisted and human 
 - Every published claim has verified evidence and page/section references; both editions are cited for comparisons wherever relevant.
 - The report's uncertainty, confidence, definitions, time windows and scope limitations are preserved.
 - Human review and the existing approval gate remain mandatory. No deployment or production change is included in this work.
+
+## PR 14: comparative analysis protocol and the ATA rework
+
+Branch: `feature/v6-ata-comparison`.
+
+- V6-2 to V6-5 are implemented with the ATA rework so the protocol is expressible in the content model: the finding data model in `src/content/types.ts`, the topic coverage audit, the quality checks in `validateCorpus`, and the rendering for structural findings and the coverage table.
+- V6-6 is done as far as an agent can take it: 27 substantive findings and 5 structural findings on the ATA 2025 to 2026 page, each with the topic, the change dimensions, what each edition assessed, what changed, why it matters, paired quotes with page numbers, and a reviewer note. The page stays `draft` and no tracker reading is drafted or published.
+- Every quote was checked as an exact substring against the text of the official PDFs: the 2025 edition (31 pages) and the 2026 edition (34 pages). The search behind every absence claim is recorded in the finding and in `docs/reviews/odni-ata-2026-review.md`.
+- D-10 moves on: the ATA comparison has been read document by document against the protocol. Further source review remains for the other series.
+- No deploy, no change to production, no reading published. The site is unchanged until Mike's own OK, one deploy per OK.
+- The IC3 and CISA Year in Review comparisons have not been rebuilt with this protocol. That is the obvious next piece of work.
 

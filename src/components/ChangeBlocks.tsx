@@ -1,4 +1,4 @@
-import type { ChangeBlock, ChangeItem, Edition, StatedItem } from "@/content/types";
+import type { ChangeBlock, ChangeDimension, ChangeItem, ChangePage, CoverageResult, Edition, StatedItem } from "@/content/types";
 import { hasPendingReading, publishableReading } from "@/lib/content";
 import { QuoteBlock } from "./QuoteBlock";
 import { BlockTag, ExampleTag, Tag } from "./Tags";
@@ -16,12 +16,28 @@ const TITLES: Record<ChangeBlock, string> = { changed: "Changed", added: "Added"
 
 const CATEGORY_LABELS = { structure: "Structure", scope: "Scope", vocabulary: "Vocabulary", numbers: "Numbers" } as const;
 
+/** Plain labels for the change dimensions of the comparative analysis protocol (section 3). */
+const DIMENSION_LABELS: Record<ChangeDimension, string> = {
+  framing: "Framing",
+  "actor-intent": "Actor and intent",
+  capabilities: "Capabilities",
+  likelihood: "Likelihood and severity",
+  geography: "Geography and targets",
+  scale: "Scale and trajectory",
+  resilience: "Resilience and constraints",
+  policy: "Policy implications",
+  economic: "Economic and technology",
+  confidence: "Confidence and sourcing",
+};
+
 function ChangeItemView({ item, previous, current }: { item: ChangeItem; previous: Edition; current: Edition }) {
   const byEdition = (side: "previous" | "current") => (side === "previous" ? previous : current);
   const pair = item.block === "changed" && item.quotes.length === 2;
+  const structural = item.classification === "structural";
   return (
     <article className="item" id={item.id}>
       <div className="item-top">
+        {structural ? <Tag tone="neutral">Structural change</Tag> : null}
         {item.block === "changed" && item.category ? <Tag>{CATEGORY_LABELS[item.category]}</Tag> : null}
         {item.block === "added" ? <BlockTag block="added">New in {current.label}</BlockTag> : null}
         {item.block === "dropped" ? (
@@ -30,10 +46,35 @@ function ChangeItemView({ item, previous, current }: { item: ChangeItem; previou
             <Tag>Text match</Tag>
           </>
         ) : null}
+        {item.topic ? <Tag tone="teal">{item.topic}</Tag> : null}
+        {(item.dimensions ?? []).map((d) => (
+          <Tag key={d}>{DIMENSION_LABELS[d]}</Tag>
+        ))}
         {item.placeholder ? <ExampleTag /> : null}
       </div>
       <h3>{item.title}</h3>
       <p className={`summary${item.placeholder ? " ex" : ""}`}>{item.summary}</p>
+      {item.previousAssessment || item.currentAssessment ? (
+        <div className="assessments">
+          {item.previousAssessment ? (
+            <div className="assessment">
+              <span className="pair-label">What the {previous.label} edition assessed</span>
+              <p>{item.previousAssessment}</p>
+            </div>
+          ) : null}
+          {item.currentAssessment ? (
+            <div className="assessment">
+              <span className="pair-label">What the {current.label} edition assesses</span>
+              <p>{item.currentAssessment}</p>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+      {item.change ? (
+        <p className="change-note">
+          <strong>What changed:</strong> {item.change}
+        </p>
+      ) : null}
       {item.terms.length > 0 ? (
         <ul className="term-chips" aria-label={`Terms found in ${previous.label} only`}>
           {item.terms.map((t) => (
@@ -56,6 +97,21 @@ function ChangeItemView({ item, previous, current }: { item: ChangeItem; previou
           </div>
         ))
       )}
+      {item.significance ? (
+        <p className="significance">
+          <strong>Why it matters to a reader:</strong> {item.significance}
+        </p>
+      ) : null}
+      {item.numericNote ? (
+        <p className="numeric-note">
+          <strong>Numbers:</strong> {item.numericNote}
+        </p>
+      ) : null}
+      {item.reviewerNote ? (
+        <p className="reviewer-note">
+          <strong>Reviewer note:</strong> {item.reviewerNote}
+        </p>
+      ) : null}
       {item.question ? (
         <p className="question">
           <strong>Question for the reader:</strong> {item.question}
@@ -76,6 +132,9 @@ export function ChangeSection({
   previous: Edition;
   current: Edition;
 }) {
+  // Structural findings are an editorial or organizational change, not a change in the assessment.
+  const structural = block === "changed" ? items.filter((item) => item.classification === "structural") : [];
+  const main = block === "changed" ? items.filter((item) => item.classification !== "structural") : items;
   return (
     <section className={`block ${block}`} id={block} aria-labelledby={`${block}-h`}>
       <div className="block-head">
@@ -88,8 +147,100 @@ export function ChangeSection({
       {items.length === 0 ? (
         <p className="caveat">Nothing entered yet.</p>
       ) : (
-        items.map((item) => <ChangeItemView key={item.id} item={item} previous={previous} current={current} />)
+        <>
+          {main.length === 0 ? <p className="caveat">Nothing entered yet.</p> : null}
+          {main.map((item) => (
+            <ChangeItemView key={item.id} item={item} previous={previous} current={current} />
+          ))}
+          {structural.length > 0 ? (
+            <div className="structural-group">
+              <h3 className="group-head">Structural and editorial changes</h3>
+              <p className="group-sub">
+                How the report is organized or worded changed. The underlying assessment did not. These are listed apart from the
+                substantive findings above.
+              </p>
+              {structural.map((item) => (
+                <ChangeItemView key={item.id} item={item} previous={previous} current={current} />
+              ))}
+            </div>
+          ) : null}
+        </>
       )}
+    </section>
+  );
+}
+
+/** Plain labels for the results of a topic coverage audit. */
+const COVERAGE_LABELS: Record<CoverageResult, string> = {
+  changed: "Changed",
+  added: "Added",
+  dropped: "Dropped",
+  unchanged: "No material change",
+  structural: "Structural only",
+  "not-found": "Not found",
+  "not-applicable": "Not applicable",
+};
+
+function pagesLabel(pages: number[] | undefined): string {
+  if (!pages || pages.length === 0) return "—";
+  if (pages.length === 1) return `p. ${pages[0]}`;
+  return `pp. ${pages[0]}-${pages[pages.length - 1]}`;
+}
+
+/**
+ * The topic coverage audit: every topic the comparison considered, where it appears in each
+ * edition and what the comparison found. Topics with no material change are listed here rather
+ * than left out, and rows a person has not checked yet are marked as open.
+ */
+export function CoverageSection({ page, previous, current }: { page: ChangePage; previous: Edition; current: Edition }) {
+  const rows = page.coverage ?? [];
+  if (rows.length === 0) return null;
+  return (
+    <section className="block coverage" id="coverage" aria-labelledby="coverage-h">
+      <div className="block-head">
+        <span className="block-mark" aria-hidden="true">
+          &equiv;
+        </span>
+        <h2 id="coverage-h">Topic coverage</h2>
+        <p className="sub">
+          Every topic the comparison considered, where it appears in each edition and what the comparison found. Topics with no
+          material change are listed here instead of being left out.
+        </p>
+      </div>
+      <div className="table-scroll">
+        <table className="cmp coverage-table">
+          <caption className="sr-only">
+            Topic coverage for the {previous.label} and {current.label} editions
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Topic</th>
+              <th scope="col">{previous.label}</th>
+              <th scope="col">{current.label}</th>
+              <th scope="col">Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={`${row.topic}-${row.subtopic ?? ""}`}>
+                <th scope="row">
+                  {row.topic}
+                  {row.subtopic ? <span className="sub-topic">{row.subtopic}</span> : null}
+                </th>
+                <td data-label={previous.label}>{pagesLabel(row.previousPages)}</td>
+                <td data-label={current.label}>{pagesLabel(row.currentPages)}</td>
+                <td data-label="Result">
+                  <Tag tone={row.result === "changed" || row.result === "added" || row.result === "dropped" ? "teal" : "neutral"}>
+                    {COVERAGE_LABELS[row.result]}
+                  </Tag>
+                  {row.reviewed ? null : <span className="open-flag">Open</span>}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="caveat">A row marked Open is still a question for the reviewer.</p>
     </section>
   );
 }

@@ -97,6 +97,55 @@ export type ChangeBlock = "changed" | "added" | "dropped";
 /** Neutral change labels. No adjectives like "weakened". */
 export type ChangeCategory = "structure" | "scope" | "vocabulary" | "numbers";
 
+/**
+ * How a finding is classified (comparative analysis protocol, section 4).
+ * "substantive" means the assessment itself differs. "structural" means the organization,
+ * terminology or presentation changed while the underlying assessment did not.
+ */
+export type FindingClassification = "substantive" | "structural";
+
+/**
+ * The change dimensions compared across editions (comparative analysis protocol, section 3).
+ * A finding names the dimension that changed; not every dimension applies to every topic.
+ */
+export type ChangeDimension =
+  | "framing"
+  | "actor-intent"
+  | "capabilities"
+  | "likelihood"
+  | "geography"
+  | "scale"
+  | "resilience"
+  | "policy"
+  | "economic"
+  | "confidence";
+
+/**
+ * The result of comparing one topic across the two editions (comparative analysis protocol, section 4).
+ * "not-found" means the topic or phrase was not located in the material reviewed. It is not a removal.
+ */
+export type CoverageResult = "changed" | "added" | "dropped" | "unchanged" | "structural" | "not-found" | "not-applicable";
+
+/** One row of the topic coverage audit: every topic considered, and what the comparison found. */
+export interface CoverageEntry {
+  /** Canonical topic, so the same issue can be matched across editions. */
+  topic: string;
+  /** Subtopic, when the editions treat the topic in parts. */
+  subtopic?: string | null;
+  /** Pages in the older edition, as printed in the source. */
+  previousPages?: number[];
+  /** Pages in the newer edition, as printed in the source. */
+  currentPages?: number[];
+  /** What the comparison found for this topic. */
+  result: CoverageResult;
+  /** The published finding for this topic, when it produced one. */
+  itemId?: string | null;
+  /** True once a person has checked this row. */
+  reviewed: boolean;
+  /** Why the row is not reviewed yet, or what still needs checking. */
+  note?: string | null;
+}
+
 export type EditionSide = "previous" | "current";
 
 /** An exact quote with its page. Both stay null while the item is a placeholder. */
@@ -124,6 +173,30 @@ export interface ChangeItem {
   /** A neutral question for the reader. Differences are questions, not conclusions. */
   question: string | null;
   placeholder: boolean;
+
+  /** Comparative analysis protocol fields (roadmap V6-4). Set on pages built with the protocol. */
+  /** "substantive" for a change in the assessment, "structural" for an editorial or organizational change. */
+  classification?: FindingClassification;
+  /** Canonical topic, so the same issue can be matched across editions. */
+  topic?: string;
+  /** Subtopic, when the two editions treat the topic in parts. */
+  subtopic?: string | null;
+  /** Which dimensions of the assessment changed. */
+  dimensions?: ChangeDimension[];
+  /** What the older edition assessed, in the source's own terms. */
+  previousAssessment?: string | null;
+  /** What the newer edition assesses, in the source's own terms. */
+  currentAssessment?: string | null;
+  /** What specifically changed, or why the evidence does not establish a change. */
+  change?: string | null;
+  /** Why this matters to a reader. Kept apart from what the source itself states. */
+  significance?: string | null;
+  /** When numbers are compared: their unit, denominator, time window and definition. */
+  numericNote?: string | null;
+  /** Open question, ambiguity, limitation or reviewer note. */
+  reviewerNote?: string | null;
+  /** Review status of this finding. */
+  findingStatus?: "draft" | "reviewed";
 }
 
 export type StatementKind = "impact" | "risk";
@@ -173,6 +246,8 @@ export interface ChangePage {
   changes: ChangeItem[];
   /** Impacts and risks, each with the source's words and the tracker's reading. */
   stated: StatedItem[];
+  /** Topic coverage audit (roadmap V6-3): every topic considered, and what the comparison found. */
+  coverage?: CoverageEntry[];
   /** Human review status for the whole page. */
   reviewStatus: "placeholder" | "draft" | "reviewed";
 }
