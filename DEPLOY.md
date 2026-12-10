@@ -25,7 +25,7 @@ The free Pages project `gov-patch-notes` is live. There is no custom domain, no 
 | Dec 4, 2026, 10:29 AM PT | `4a5d5d00-e803-4fb1-bb4a-fdaabcbf744f` | https://4a5d5d00.gov-patch-notes.pages.dev | `6c77fef799fe7396e79605e9fcd348ad44e6254f` | `7c739cfb-fa3d-4417-b301-d2939cd686dd` | Mike: "can you push the latest Gov Patch PR to cloudflare" (one OK, one deploy) |
 | Dec 8, 2026, 10:13 AM PT | `da062df6` | https://da062df6.gov-patch-notes.pages.dev | `a122ba164b1d0ac7245808fb88da2396560f1041` | `4a5d5d00-e803-4fb1-bb4a-fdaabcbf744f` | Mike: "push the updates to cloudflare" (one OK, one deploy) |
 | Dec 8, 2026, 10:45 AM PT | `71b681e2-a8af-4798-bd05-bd1d33d16104` | https://71b681e2.gov-patch-notes.pages.dev | `d78b8ebbbdbae61ac628d8f99283c7b4ffe4a1cd` | `da062df6-f1db-44ce-94d5-52dbfc024aa1` | Mike: "now deploy to cloudflare" (one OK, one deploy) |
-| Dec 10, 2026, 7:39 AM PT | `a14d6b27-c477-48c4-9ba0-cb70a26b13b2` | https://a14d6b27.gov-patch-notes.pages.dev | `e8de5615a5d7be77a1ec8da5706f055e249c44b1` | `71b681e2-a8af-4798-bd05-bd1d33d16104` | Reported by Product Lead; this docs PR approved by Mike: "go ahead and have builder handle that" (relayed by Product Lead) |
+| Dec 10, 2026, 7:39 AM PT | `a14d6b27-c477-48c4-9ba0-cb70a26b13b2` | https://a14d6b27.gov-patch-notes.pages.dev | `e8de5615a5d7be77a1ec8da5706f055e249c44b1` | `71b681e2-a8af-4798-bd05-bd1d33d16104` | Mike: "Yes, deploy e8de5615" (relayed by Product Lead; one OK, one deploy) |
 
 ## Every deploy needs Mike's OK
 

@@ -182,3 +182,19 @@ How a comparison is written into the site when it follows the protocol above (ro
 - Every page built this way carries a topic coverage audit: one row per topic considered, with the pages in each edition, the result (`changed`, `added`, `dropped`, `unchanged`, `structural`, `not-found`, `not-applicable`) and whether a person has reviewed the row. Topics with no material change are listed in the audit rather than dropped silently.
 - A coverage row that a person has not checked yet stays `reviewed: false` with a note saying what is still open. The page stays `reviewStatus: "draft"` until the repository's human approval rules are satisfied.
 - The full review output (topic inventory, coverage audit, open questions) belongs in `docs/reviews/`, not only in the published page.
+
+## After a work item ships: roadmap and deploy log
+
+Follow this checklist whenever a work item (feature, bug fix or audit finding) is built, merged or deployed, so the records stay current for the next agent.
+
+- [ ] **Roadmap entry with a status.** Every work item has an entry in `ROADMAP.md` with a status, added in the same PR or before work starts. Update that status as the item moves: planned, in progress, in review, merged, then deployed or done. Use the status words from the status legend in `ROADMAP.md`.
+- [ ] **Update `DEPLOY.md` after a deploy.** Once an item is merged and deployed, record in `DEPLOY.md` (in the state table and the deployment log):
+  - the production deployment ID,
+  - the commit SHA that was deployed,
+  - the date and time in PT,
+  - the rollback deployment ID and its commit,
+  - Mike's approval for that deploy, quoted word for word.
+- [ ] **Record the deploy in `ROADMAP.md`.** Add it to the deploy log there (the M3 Launch table) with the PR number, the commit and the deployment ID.
+- [ ] **Docs-only PR.** Make these doc updates in a docs-only PR right after the deploy, or in the same PR when possible.
+- [ ] **Only record what is live.** Never mark something deployed unless it is actually live in production. Never deploy just because a PR merged. Every deploy needs Mike's own OK, and one OK covers one deploy.
+- [ ] **Keep the structure.** Keep the existing `ROADMAP.md` structure: update the existing entry and add deploy rows to the existing deploy log. Do not append duplicate sections. Follow the status legend in `ROADMAP.md`.
