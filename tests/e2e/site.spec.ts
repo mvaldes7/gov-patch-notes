@@ -52,7 +52,9 @@ test("baseline edition has no comparison", async ({ page }) => {
 test("draft ATA page shows no tracker reading before approval", async ({ page }) => {
   await page.goto("/series/odni-ata/2026/");
   await expect(page.getByText("No reading yet")).toBeVisible();
-  await expect(page.getByText("The emergence of a cryptographically relevant quantum computer")).toBeVisible();
+  await expect(
+    page.locator("#impacts").getByText("The emergence of a cryptographically relevant quantum computer"),
+  ).toBeVisible();
   await expect(page.getByText("UNAPPROVED-READING-SENTINEL")).toHaveCount(0);
 });
 
