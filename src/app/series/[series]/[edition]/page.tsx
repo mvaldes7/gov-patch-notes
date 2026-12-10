@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { ChangeSection, ImpactsSection } from "@/components/ChangeBlocks";
+import { ChangeSection, CoverageSection, ImpactsSection } from "@/components/ChangeBlocks";
 import { ExecutiveSummary } from "@/components/ExecutiveSummary";
 import { OnThisPage, type TocEntry } from "@/components/OnThisPage";
 import { ExampleTag, ExternalArrow, Tag, BlockTag } from "@/components/Tags";
@@ -129,6 +129,7 @@ export default async function EditionPage({ params }: Props) {
     { id: "added", label: "Added" },
     { id: "dropped", label: "Dropped" },
     { id: "impacts", label: "Impacts and risks" },
+    ...(page.coverage && page.coverage.length > 0 ? [{ id: "coverage", label: "Topic coverage" }] : []),
     { id: "sources", label: "Sources" },
   ];
   const example = page.reviewStatus === "placeholder";
@@ -205,6 +206,7 @@ export default async function EditionPage({ params }: Props) {
             <ChangeSection block="added" items={added} previous={prev} current={e} />
             <ChangeSection block="dropped" items={dropped} previous={prev} current={e} />
             <ImpactsSection items={page.stated} current={e} />
+            <CoverageSection page={page} previous={prev} current={e} />
 
             <section className="block" id="sources" aria-labelledby="sources-h">
               <div className="block-head">

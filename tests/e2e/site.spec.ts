@@ -155,13 +155,13 @@ test.describe("executive summary", () => {
     const blocks = page.getByRole("list", { name: "Top changes" }).getByRole("listitem");
     await expect(blocks).toHaveCount(3);
     await blocks.nth(1).getByRole("link", { name: /See the detail/ }).click();
-    await expect(page).toHaveURL(/#changed-2$/);
-    await expect(page.locator("#changed-2")).toBeInViewport();
+    await expect(page).toHaveURL(/#changed-11$/);
+    await expect(page.locator("#changed-11")).toBeInViewport();
   });
 
   test("the one-line summary is optional", async ({ page }) => {
     await page.goto("/series/odni-ata/2026/");
-    await expect(page.locator(".exec-summary")).toContainText("The 2026 assessment reorganizes the report");
+    await expect(page.locator(".exec-summary")).toContainText("The 2026 report is organized by region rather than by actor");
     await page.goto("/series/national-cyber-strategy/2026/");
     await expect(page.locator(".exec-summary")).toHaveCount(0);
     await expect(page.getByRole("list", { name: "Top changes" })).toBeVisible();
@@ -213,13 +213,36 @@ test.describe("change page layout", () => {
 
   test("Changed, Added and Dropped each render their items", async ({ page }) => {
     await page.goto("/series/odni-ata/2026/");
-    await expect(page.locator("#changed .item")).toHaveCount(3);
-    for (const id of ["added", "dropped"]) {
-      await expect(page.locator(`#${id} .item`)).toHaveCount(0);
-      await expect(page.locator(`#${id}`)).toContainText("Nothing entered yet");
-    }
+    await expect(page.locator("#changed .item")).toHaveCount(20);
+    await expect(page.locator("#added .item")).toHaveCount(8);
+    await expect(page.locator("#dropped .item")).toHaveCount(4);
     await expect(page.locator("#changed .pair").first().locator("figure")).toHaveCount(2);
     await expect(page.locator("#changed .question").first()).toContainText("Question for the reader");
+  });
+
+  test("the detailed findings are not capped at three", async ({ page }) => {
+    await page.goto("/series/odni-ata/2026/");
+    const items = page.locator("#changed .item");
+    expect(await items.count()).toBeGreaterThanOrEqual(12);
+    await expect(page.getByRole("list", { name: "Top changes" }).getByRole("listitem")).toHaveCount(3);
+  });
+
+  test("structural findings are listed apart from substantive ones", async ({ page }) => {
+    await page.goto("/series/odni-ata/2026/");
+    const group = page.locator(".structural-group");
+    await expect(group).toBeVisible();
+    await expect(group).toContainText("Structural and editorial changes");
+    await expect(group.getByText("Structural change").first()).toBeVisible();
+  });
+
+  test("the topic coverage audit is published with its results", async ({ page }) => {
+    await page.goto("/series/odni-ata/2026/");
+    const table = page.locator("#coverage table");
+    await expect(table).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Topic coverage" })).toBeVisible();
+    await expect(table.locator("tbody tr")).not.toHaveCount(0);
+    await expect(table).toContainText("Changed");
+    await expect(table).toContainText("Open");
   });
 
   test("shows evidence-backed comparison quotes on the draft page", async ({ page }) => {
@@ -227,7 +250,7 @@ test.describe("change page layout", () => {
     const text = await page.locator("main").innerText();
     expect(text).toContain("The PRC remains the most active and persistent cyber threat");
     expect(text).toContain("Cyber actors from China, Russia, Iran, North Korea, and ransomware groups");
-    expect(text).toContain("TECHNOLOGICAL CHALLENGES");
+    expect(text).toContain("China almost certainly has a multifaceted, national-level strategy");
   });
 
   test("the themes page shows topics, the series table and what is held for later", async ({ page }) => {

@@ -58,7 +58,6 @@ pnpm test:e2e        # Playwright against out/ (run pnpm build first)
 ## Comparative analysis protocol (platform-independent)
 
 This protocol applies to every AI agent, researcher, reviewer or person comparing editions of a report series. It is about the quality of the analysis, not a particular model, IDE, vendor, prompt format or extraction tool. Follow it whether the work is done in ChatGPT, Claude, Copilot, Cursor, a local model, a script-assisted workflow or manually.
-
 ### 1. Compare the report's substance, not just its wording
 
 - Treat the two editions as assessments of a changing subject, not as documents to be text-diffed.
@@ -169,3 +168,17 @@ A comparison is not complete merely because it has a summary, a few keyword diff
 - Existing quote verification, review-status and tracker-reading approval rules remain in force.
 
 When tools or context prevent a complete review, state exactly what was and was not examined. Never imply full-document coverage from partial excerpts.
+
+## Recording a comparison in the content model
+
+How a comparison is written into the site when it follows the protocol above (roadmap V6).
+
+- Every finding carries a classification: `substantive` when the assessment itself changed, `structural` when only the organization, terminology or presentation changed. A structural finding also carries a neutral change category.
+- Every finding names a canonical topic, the change dimensions involved, what each edition assessed, what specifically changed, why it matters to a reader, and a reviewer note. `change`, `significance` and `findingStatus` are required by `pnpm content:check`.
+- Structural findings are rendered apart from the substantive ones and are never ranked in the executive summary. The three Top changes blocks rank substantive findings only.
+- A changed finding needs evidence from both editions. An added finding needs evidence from the newer edition. A dropped finding needs evidence from the older edition and a reviewer note recording where and how the newer edition was searched, because absence is not evidence.
+- The same quote is never used by two findings, and two findings never cover the same topic and dimension.
+- A finding that quotes a number carries a note on the unit, denominator, time window and definition. Two figures that measure different things are not a comparison.
+- Every page built this way carries a topic coverage audit: one row per topic considered, with the pages in each edition, the result (`changed`, `added`, `dropped`, `unchanged`, `structural`, `not-found`, `not-applicable`) and whether a person has reviewed the row. Topics with no material change are listed in the audit rather than dropped silently.
+- A coverage row that a person has not checked yet stays `reviewed: false` with a note saying what is still open. The page stays `reviewStatus: "draft"` until the repository's human approval rules are satisfied.
+- The full review output (topic inventory, coverage audit, open questions) belongs in `docs/reviews/`, not only in the published page.

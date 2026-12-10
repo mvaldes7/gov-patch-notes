@@ -2,9 +2,9 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { runContentCheck } from "../../scripts/check-content";
 import { ExecutiveSummary } from "@/components/ExecutiveSummary";
-import { ChangeSection, ImpactsSection } from "@/components/ChangeBlocks";
+import { ChangeSection, CoverageSection, ImpactsSection } from "@/components/ChangeBlocks";
 import { editions, series } from "@/content/sample";
-import type { ChangePage, Corpus, Reading, StatedItem, TopChange } from "@/content/types";
+import type { ChangeItem, ChangePage, Corpus, CoverageEntry, Reading, StatedItem, TopChange } from "@/content/types";
 import {
   anchorIds,
   corpus,
@@ -17,6 +17,9 @@ import {
   MAX_TOP_CHANGES,
   NIST_CSF_TERMS,
   publishableReading,
+  structuralChanges,
+  substantiveChanges,
+  usesProtocol,
   validateCorpus,
   visibleTopChanges,
 } from "@/lib/content";
@@ -176,7 +179,7 @@ describe("executive summary content", () => {
     const html = renderToStaticMarkup(<ExecutiveSummary page={page} />);
     expect(html.match(/class="card top-change /g)).toHaveLength(3);
     for (const t of page.topChanges) expect(html).toContain(`href="#${t.anchor}"`);
-    expect(html).toContain("Report structure differs by edition");
+    expect(html).toContain("The report now says what it expects for Taiwan, and when");
   });
 
   it("renders nothing when a page has no summary and no blocks", () => {
@@ -398,11 +401,267 @@ describe("impacts and risks card", () => {
     const page = getChangePage("odni-ata-2026")!;
     const prev = getEditionById("odni-ata-2025")!;
     const cur = getEditionById("odni-ata-2026")!;
-    for (const [block, count] of [["changed", 3], ["added", 0], ["dropped", 0]] as const) {
+    for (const [block, count] of [["changed", 20], ["added", 8], ["dropped", 4]] as const) {
       const items = page.changes.filter((c) => c.block === block);
       const out = renderToStaticMarkup(<ChangeSection block={block} items={items} previous={prev} current={cur} />);
       expect(out).toContain(`id="${block}"`);
       expect(out.match(/<article class="item"/g) ?? []).toHaveLength(count);
+    }
+  });
+});
+
+/**
+ * A page built with the comparative analysis protocol (roadmap V6): every finding carries a
+ * classification, a topic, the dimension that changed, paired evidence and a coverage audit.
+ */
+const protocolItem = (over: Partial<ChangeItem> = {}): ChangeItem => ({
+  id: "changed-1",
+  block: "changed",
+  title: "A topic is assessed differently",
+  summary: "The two editions assess the same topic differently.",
+  category: "scope",
+  quotes: [
+    { side: "previous", text: "The older edition assesses the topic.", page: 4 },
+    { side: "current", text: "The newer edition assesses the topic in different terms.", page: 5 },
+  ],
+  terms: [],
+  question: "How should a reader compare the two assessments?",
+  placeholder: false,
+  classification: "substantive",
+  topic: "A topic",
+  dimensions: ["framing"],
+  previousAssessment: "The older edition assesses the topic in one way.",
+  currentAssessment: "The newer edition assesses the topic in another way.",
+  change: "The framing of the topic changed.",
+  significance: "A reader comparing the two editions would notice this.",
+  findingStatus: "draft",
+  ...over,
+});
+
+const protocolCoverage = (over: Partial<CoverageEntry> = {}): CoverageEntry => ({
+  topic: "A topic",
+  result: "changed",
+  itemId: "changed-1",
+  reviewed: true,
+  ...over,
+});
+
+const protocolPage = (over: Partial<ChangePage> = {}): ChangePage => ({
+  editionId: "odni-ata-2026",
+  themes: ["china"],
+  summary: null,
+  topChanges: [
+    { kind: "changed", title: "A topic is assessed differently", text: "The framing of the topic changed.", anchor: "changed-1", placeholder: false },
+  ],
+  changes: [protocolItem()],
+  stated: [],
+  coverage: [protocolCoverage()],
+  reviewStatus: "draft",
+  ...over,
+});
+
+const withProtocolPage = (page: ChangePage): Corpus => {
+  const c = clone();
+  const index = c.changePages.findIndex((p) => p.editionId === page.editionId);
+  c.changePages[index] = page;
+  return c;
+};
+
+describe("validateCorpus: comparative analysis protocol", () => {
+  it("accepts a protocol page with paired evidence and a coverage audit", () => {
+    expect(validateCorpus(withProtocolPage(protocolPage()))).toEqual([]);
+  });
+
+  it("requires every finding to carry a classification", () => {
+    const item = protocolItem();
+    delete item.classification;
+    expect(validateCorpus(withProtocolPage(protocolPage({ changes: [item] }))).join("\n")).toMatch(/no classification/);
+  });
+
+  it("requires a canonical topic and a change dimension", () => {
+    const problems = validateCorpus(withProtocolPage(protocolPage({ changes: [protocolItem({ topic: "" })] }))).join("\n");
+    expect(problems).toMatch(/needs a canonical topic/);
+    expect(
+      validateCorpus(withProtocolPage(protocolPage({ changes: [protocolItem({ dimensions: [] })] }))).join("\n"),
+    ).toMatch(/needs at least one change dimension/);
+  });
+
+  it("requires evidence from both editions on a changed finding", () => {
+    const item = protocolItem({ quotes: [{ side: "current", text: "Only the newer edition.", page: 5 }] });
+    expect(validateCorpus(withProtocolPage(protocolPage({ changes: [item] }))).join("\n")).toMatch(/needs evidence from both editions/);
+  });
+
+  it("rejects the same quote used by two findings", () => {
+    const second = protocolItem({ id: "changed-2", topic: "Another topic" });
+    const problems = validateCorpus(withProtocolPage(protocolPage({ changes: [protocolItem(), second] }))).join("\n");
+    expect(problems).toMatch(/reuses a quote already used by/);
+  });
+
+  it("rejects two findings on the same topic and dimension", () => {
+    const second = protocolItem({ id: "changed-2", quotes: [{ side: "previous", text: "Other.", page: 6 }, { side: "current", text: "Other too.", page: 7 }] });
+    const problems = validateCorpus(withProtocolPage(protocolPage({ changes: [protocolItem(), second] }))).join("\n");
+    expect(problems).toMatch(/overlaps changed-1 on the topic "A topic"/);
+  });
+
+  it("requires a topic coverage audit", () => {
+    expect(validateCorpus(withProtocolPage(protocolPage({ coverage: [] }))).join("\n")).toMatch(/needs a topic coverage audit/);
+  });
+
+  it("requires a note on a coverage row that is not reviewed yet", () => {
+    const problems = validateCorpus(withProtocolPage(protocolPage({ coverage: [protocolCoverage({ reviewed: false })] }))).join("\n");
+    expect(problems).toMatch(/is not reviewed and needs a note/);
+  });
+
+  it("requires the finding id, or a note, on an added or dropped coverage row", () => {
+    const problems = validateCorpus(
+      withProtocolPage(protocolPage({ coverage: [protocolCoverage({ result: "dropped", itemId: null })] })),
+    ).join("\n");
+    expect(problems).toMatch(/needs either the id of the finding that carries it or a note/);
+  });
+
+  it("requires a coverage row for every topic a finding uses", () => {
+    const problems = validateCorpus(withProtocolPage(protocolPage({ coverage: [protocolCoverage({ topic: "Another topic" })] }))).join("\n");
+    expect(problems).toMatch(/missing from the coverage audit/);
+  });
+
+  it("requires a note on the numbers a finding compares", () => {
+    const item = protocolItem({ title: "A number changed", summary: "The report states 25 percent." });
+    expect(validateCorpus(withProtocolPage(protocolPage({ changes: [item] }))).join("\n")).toMatch(/needs a note on its unit/);
+  });
+
+  it("requires a reviewer note on a dropped finding, because absence needs a documented search", () => {
+    const item = protocolItem({
+      id: "dropped-1",
+      block: "dropped",
+      title: "A topic is not found in the newer edition",
+      quotes: [{ side: "previous", text: "The older edition assesses the topic.", page: 4 }],
+      topic: "A topic",
+    });
+    const page = protocolPage({
+      changes: [item],
+      coverage: [protocolCoverage({ result: "dropped", itemId: "dropped-1" })],
+      topChanges: [],
+    });
+    expect(validateCorpus(withProtocolPage(page)).join("\n")).toMatch(/absence claim and needs a reviewer note/);
+  });
+
+  it("requires a neutral category on a structural finding", () => {
+    const item = protocolItem({ id: "changed-2", topic: "Another topic", classification: "structural", category: null });
+    expect(validateCorpus(withProtocolPage(protocolPage({ changes: [protocolItem(), item] }))).join("\n")).toMatch(/needs a neutral change category/);
+  });
+
+  it("keeps structural findings out of the executive summary", () => {
+    const item = protocolItem({ classification: "structural" });
+    const page = protocolPage({ changes: [item], topChanges: [{ kind: "changed", title: "A topic", text: "A topic", anchor: "changed-1", placeholder: false }] });
+    expect(validateCorpus(withProtocolPage(page)).join("\n")).toMatch(/points at a structural finding/);
+  });
+});
+
+describe("comparative analysis rendering", () => {
+  const prev = getEditionById("odni-ata-2025")!;
+  const cur = getEditionById("odni-ata-2026")!;
+
+  it("lists structural findings apart from substantive ones", () => {
+    const items = [
+      protocolItem(),
+      protocolItem({ id: "changed-2", topic: "Another topic", classification: "structural", category: "structure" }),
+    ];
+    const out = renderToStaticMarkup(<ChangeSection block="changed" items={items} previous={prev} current={cur} />);
+    expect(out).toContain("Structural and editorial changes");
+    expect(out).toContain("Structural change");
+    expect(out.match(/<article class="item"/g) ?? []).toHaveLength(2);
+  });
+
+  it("shows the topic, the dimension and what changed", () => {
+    const out = renderToStaticMarkup(<ChangeSection block="changed" items={[protocolItem()]} previous={prev} current={cur} />);
+    expect(out).toContain("A topic");
+    expect(out).toContain("Framing");
+    expect(out).toContain("What changed:");
+    expect(out).toContain("Why it matters to a reader:");
+  });
+
+  it("renders the coverage audit with its pages and results", () => {
+    const page = protocolPage({
+      coverage: [protocolCoverage({ previousPages: [4, 5], currentPages: [6], result: "changed" })],
+    });
+    const out = renderToStaticMarkup(<CoverageSection page={page} previous={prev} current={cur} />);
+    expect(out).toContain("Topic coverage");
+    expect(out).toContain("pp. 4-5");
+    expect(out).toContain("p. 6");
+    expect(out).toContain("Changed");
+  });
+
+  it("marks a coverage row that is not reviewed yet", () => {
+    const page = protocolPage({ coverage: [protocolCoverage({ reviewed: false, note: "Still to check." })] });
+    const out = renderToStaticMarkup(<CoverageSection page={page} previous={prev} current={cur} />);
+    expect(out).toContain("Open");
+  });
+});
+
+describe("the ATA 2025 to 2026 comparison (roadmap V6-6)", () => {
+  const page = getChangePage("odni-ata-2026")!;
+
+  it("is built with the comparative analysis protocol", () => {
+    expect(usesProtocol(page)).toBe(true);
+    for (const item of page.changes) {
+      expect(item.classification).toBeDefined();
+      expect(item.topic).toBeTruthy();
+      expect(item.dimensions?.length).toBeGreaterThan(0);
+      expect(item.change).toBeTruthy();
+      expect(item.significance).toBeTruthy();
+      expect(item.findingStatus).toBe("draft");
+    }
+  });
+
+  it("carries more than a dozen substantive findings", () => {
+    const substantive = substantiveChanges(page).filter((item) => item.classification === "substantive");
+    expect(substantive.length).toBeGreaterThanOrEqual(12);
+  });
+
+  it("keeps structural findings apart from substantive ones", () => {
+    const structural = structuralChanges(page);
+    expect(structural.length).toBeGreaterThan(0);
+    for (const item of structural) expect(item.category).toBeTruthy();
+    for (const item of structural) expect(substantiveChanges(page)).not.toContain(item);
+  });
+
+  it("ranks only substantive findings in the executive summary", () => {
+    for (const t of page.topChanges) {
+      const target = page.changes.find((item) => item.id === t.anchor);
+      expect(target).toBeDefined();
+      expect(target?.classification).not.toBe("structural");
+    }
+  });
+
+  it("accounts for every finding in the topic coverage audit", () => {
+    const coverage = page.coverage ?? [];
+    expect(coverage.length).toBeGreaterThan(0);
+    for (const item of page.changes) {
+      expect(coverage.some((row) => row.topic.toLowerCase() === item.topic?.toLowerCase())).toBe(true);
+    }
+    for (const row of coverage) {
+      if (row.itemId) expect(page.changes.some((item) => item.id === row.itemId)).toBe(true);
+    }
+  });
+
+  it("cites a page for every quote on the page", () => {
+    for (const item of page.changes) {
+      for (const q of item.quotes) {
+        expect(q.text).toBeTruthy();
+        expect(q.page).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it("stays a draft with no published tracker reading", () => {
+    expect(page.reviewStatus).toBe("draft");
+    expect(page.stated.every((item) => item.reading === null)).toBe(true);
+  });
+
+  it("records the search behind every absence claim", () => {
+    for (const item of page.changes.filter((c) => c.block === "dropped")) {
+      expect(item.reviewerNote).toBeTruthy();
+      expect(item.reviewerNote).toMatch(/searched all 34 pages/i);
     }
   });
 });
