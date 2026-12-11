@@ -256,6 +256,27 @@ test.describe("change page layout", () => {
     expect(text).toContain("China almost certainly has a multifaceted, national-level strategy");
   });
 
+  test("the IC3 2023 to 2024 draft quotes both halves of each pair and words absences as not found by text match", async ({ page }) => {
+    await page.goto("/series/fbi-ic3/2024/");
+    await expect(page.locator("#changed .item")).toHaveCount(20);
+    const text = await page.locator("main").innerText();
+    for (const quote of [
+      "Investment 39,570",
+      "Investment 47,919 39,570 30,529",
+      "Investment $4,570,275,683",
+      "Ransomware 3,156 2,825 2,385",
+      "Reported losses rose 74%, from $34.3 million to $59.6 million.",
+      "47% Increase in Losses from 2023",
+    ]) {
+      expect(text).toContain(quote);
+    }
+    expect(text).toContain("not found by text match");
+    expect(text).toContain("Absence check: searched all 34 pages");
+    expect(text).not.toContain("does not reconcile");
+    expect(text).not.toContain("no longer the second-largest");
+    await expect(page.getByText("UNAPPROVED-READING-SENTINEL")).toHaveCount(0);
+  });
+
   test("the themes page shows topics, the series table and what is held for later", async ({ page }) => {
     await page.goto("/themes/");
     await expect(page.getByRole("heading", { level: 1, name: "Cyber threat picture" })).toBeVisible();

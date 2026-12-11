@@ -86,13 +86,13 @@ function ChangeItemView({ item, previous, current }: { item: ChangeItem; previou
       ) : null}
       {pair ? (
         <div className="pair">
-          {item.quotes.map((q) => (
-            <QuoteBlock key={q.side} quote={q} edition={byEdition(q.side)} />
+          {item.quotes.map((q, i) => (
+            <QuoteBlock key={`${q.side}-${i}`} quote={q} edition={byEdition(q.side)} />
           ))}
         </div>
       ) : (
-        item.quotes.map((q) => (
-          <div key={q.side} style={{ marginTop: 16 }}>
+        item.quotes.map((q, i) => (
+          <div key={`${q.side}-${i}`} style={{ marginTop: 16 }}>
             <QuoteBlock quote={q} edition={byEdition(q.side)} tone={item.block === "added" ? "added" : item.block === "dropped" ? "dropped" : undefined} />
           </div>
         ))

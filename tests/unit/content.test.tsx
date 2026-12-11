@@ -722,3 +722,101 @@ describe("the ATA 2025 to 2026 comparison (roadmap V6-6)", () => {
     }
   });
 });
+
+describe("the IC3 2023 to 2024 comparison (roadmap V6-8)", () => {
+  const page = getChangePage("fbi-ic3-2024")!;
+  const find = (id: string) => page.changes.find((c) => c.id === id)!;
+  const quoted = (id: string, side: "previous" | "current") =>
+    find(id)
+      .quotes.filter((q) => q.side === side)
+      .map((q) => `p${q.page}: ${q.text}`)
+      .join(" | ");
+  const prose = (id: string) => {
+    const c = find(id);
+    return [c.title, c.summary, c.previousAssessment, c.currentAssessment, c.change, c.significance, c.numericNote, c.question].join(" ");
+  };
+
+  it("is built with the comparative analysis protocol and stays a draft", () => {
+    expect(usesProtocol(page)).toBe(true);
+    expect(page.reviewStatus).toBe("draft");
+    expect(page.changes).toHaveLength(20);
+    expect(page.changes.filter((c) => c.classification === "substantive")).toHaveLength(14);
+    expect(page.changes.filter((c) => c.classification === "structural")).toHaveLength(6);
+    for (const row of page.coverage ?? []) expect(row.reviewed).toBe(false);
+    expect(page.stated.every((item) => item.reading === null)).toBe(true);
+  });
+
+  it("quotes the complaint count and the loss figure for both editions in each compared pair", () => {
+    const pairs: Record<string, { previous: string[]; current: string[] }> = {
+      "changed-2": { previous: ["p20: Investment 39,570", "p21: Investment $4,570,275,683"], current: ["p18: Investment 47,919", "p19: Investment $6,570,639,864"] },
+      "changed-4": { previous: ["p20: Extortion 48,223", "p21: Extortion $74,821,835"], current: ["p18: Extortion 86,415", "p19: Extortion $143,185,736"] },
+      "changed-5": { previous: ["p20: Personal Data Breach 55,851", "p21: Personal Data Breach $744,219,879"], current: ["p18: Personal Data Breach 64,882", "p19: Personal Data Breach $1,453,296,303"] },
+      "changed-6": { previous: ["p20: Phishing/Spoofing 298,878", "p21: Phishing/Spoofing $18,728,550"], current: ["p18: Phishing/Spoofing 193,407", "p19: Phishing/Spoofing $70,013,036"] },
+      "changed-7": { previous: ["p20: Employment 15,443", "p21: Employment $70,234,079"], current: ["p18: Employment 20,044", "p19: Employment $264,223,271"] },
+      "changed-8": { previous: ["p20: Tech Support 37,560", "p21: Tech Support $924,512,658"], current: ["p18: Tech Support 36,002", "p19: Tech Support $1,464,755,976"] },
+      "changed-9": { previous: ["p20: Non-payment/Non-Delivery 50,523", "p21: Non-payment/Non-Delivery $309,648,416"], current: ["p18: Non-Payment/Non-Delivery 49,572", "p19: Non-Payment/Non-Delivery $785,436,888"] },
+      "changed-10": { previous: ["p20: BEC 21,489", "p21: BEC $2,946,830,270"], current: ["p18: Business Email Compromise 21,442", "p19: Business Email Compromise $2,770,151,146"] },
+      "changed-11": { previous: ["p20: Confidence/Romance 17,823", "p21: Confidence/Romance $652,544,805"], current: ["p18: Confidence Fraud/Romance 17,910", "p19: Confidence Fraud/Romance $672,009,052"] },
+      "changed-12": { previous: ["p20: Credit Card/Check Fraud 13,718", "p21: Credit Card/Check Fraud $173,627,614"], current: ["p18: Credit Card/Check Fraud 12,876", "p19: Credit Card/Check Fraud $199,889,841"] },
+      "changed-13": { previous: ["p20: Ransomware 2,825", "p21: Ransomware* $59,641,384"], current: ["p18: Ransomware 3,156", "p19: Ransomware $12,473,156"] },
+    };
+    for (const [id, want] of Object.entries(pairs)) {
+      for (const text of want.previous) expect(quoted(id, "previous"), id).toContain(text);
+      for (const text of want.current) expect(quoted(id, "current"), id).toContain(text);
+    }
+    expect(quoted("changed-13", "previous")).toContain("p3: After a brief downturn in 2022");
+    expect(quoted("changed-13", "previous")).toContain("Reported losses rose 74%, from $34.3 million to $59.6 million.");
+  });
+
+  it("does not call the 47 percent crypto-investment increase a mismatch, and quotes it", () => {
+    expect(prose("changed-3")).not.toMatch(/does not reconcile|revised 2023 baseline|revised baseline/i);
+    expect(prose("changed-3")).toContain("46.5 percent");
+    expect(quoted("changed-3", "current")).toContain("p36: 47% Increase in Losses from 2023");
+    expect(quoted("changed-3", "previous")).toContain("$3.96 billion in 2023");
+  });
+
+  it("keeps business email compromise second in the loss table in both editions", () => {
+    const c = find("changed-10");
+    expect(prose("changed-10")).not.toMatch(/no longer the second/i);
+    expect(c.change).toMatch(/second-largest line in the loss table in both editions/);
+    expect(quoted("changed-10", "previous")).toContain("The second-costliest type of crime was business e-mail compromise (BEC)");
+  });
+
+  it("does not present the introduction's 9 percent as a source error", () => {
+    const c = find("changed-13");
+    expect(c.title).not.toMatch(/sharply|disagrees/i);
+    expect(prose("changed-13")).not.toMatch(/sharply|do not agree|does not reconcile|disagrees/i);
+    expect(c.change).toMatch(/not shown to measure the same thing/);
+    expect(quoted("changed-13", "current")).toContain("p3: ransomware was again the most pervasive threat to critical infrastructure, with complaints rising 9% from 2023.");
+  });
+
+  it("records an absence search for every absence claim and words it as not found by text match", () => {
+    for (const id of ["changed-15", "changed-16", "changed-17", "changed-20"]) {
+      const note = find(id).reviewerNote ?? "";
+      expect(note, id).toMatch(/Absence check: searched all (34|47) pages/);
+      expect(note, id).toMatch(/not found by text match/i);
+    }
+    expect(find("changed-17").reviewerNote).toMatch(/elder fraud/);
+    expect(find("changed-17").reviewerNote).toMatch(/pp\. 11, 12, 20, 21 and 34/);
+    for (const id of ["changed-15", "changed-17", "changed-20"]) {
+      expect(prose(id), id).not.toMatch(/has no counterpart|no counterpart anywhere|leave out|does not publish|publishes no|has no elder-fraud/i);
+    }
+    expect(page.summary).not.toMatch(/did not publish/);
+    expect(find("changed-20").title).toMatch(/not found by text match/);
+    expect(find("changed-15").title).toMatch(/not found by text match/);
+  });
+
+  it("describes changed-4 with a ratio, not an adjective", () => {
+    expect(find("changed-4").significance).not.toMatch(/close to double/);
+    expect(find("changed-4").significance).toMatch(/1\.79 times/);
+  });
+
+  it("renders every quote of a multi-quote finding with its page", () => {
+    const out = renderToStaticMarkup(
+      <ChangeSection block="changed" items={[find("changed-2")]} previous={getEditionById("fbi-ic3-2023")!} current={getEditionById("fbi-ic3-2024")!} />,
+    );
+    for (const text of ["Investment 39,570", "Investment $4,570,275,683", "Investment 47,919 39,570 30,529", "Investment $6,570,639,864"]) {
+      expect(out).toContain(text);
+    }
+  });
+});

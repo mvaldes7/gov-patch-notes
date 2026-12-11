@@ -12,6 +12,13 @@ Three defects in the repository's earlier draft were found while integrating thi
 review and are corrected in that PR. The "Repository follow-up" section below
 describes corrections that are not present in the repository as it stood; see the
 audit for the detail.
+
+CORRECTED (Dec 11, 2026, after QA review of PR 18): the sentences in this document that say the
+repository "now uses" the table-supported ransomware count of 3,156 were false when written and are
+kept unchanged below as received. The correction was made in PR 18, not before it. Each such
+sentence carries a bracketed correction note. The source review's account of the 9% ransomware
+figure as a "discrepancy" is also reframed on the published page: the introduction sentence is about
+critical infrastructure and does not say which complaints the 9% counts.
 -->
 
 ---
@@ -146,7 +153,7 @@ Each comparison below is classified as a change in reported scale. Exact table-r
 
 **Evidence:** 2023 p. 20: “Ransomware 2,825”; p. 21: “Ransomware* $59,641,384.” 2024 p. 18: “Ransomware 3,156 2,825 2,385”; p. 19: “Ransomware $12,473,156 $59,641,384 $34,353,237.” The 2024 introduction instead says ransomware complaints were “rising 9% from 2023” (p. 3); the table values imply an 11.7% rise by arithmetic. The 2024 count of 3,156 is also confirmed on p. 9; 2,705 on that page belongs to Overpayment.
 
-**Question:** Which figure should the tracker use for the prose claim? The current draft now uses the table-supported 3,156 and flags the 9% discrepancy for human review. The ransomware loss footnotes in both editions caution that reported losses omit certain indirect costs and may be artificially low.
+**Question:** Which figure should the tracker use for the prose claim? The current draft now uses the table-supported 3,156 and flags the 9% discrepancy for human review. **[Correction, Dec 11, 2026: "now uses" was false when this was written; the repository still carried 2,705 until PR 18 fixed it. The 9% is also not established as a discrepancy: the introduction's sentence is about critical infrastructure and does not say which complaints it counts.]** The ransomware loss footnotes in both editions caution that reported losses omit certain indirect costs and may be artificially low.
 
 ### F-14 — Complainants aged 60+
 
@@ -215,4 +222,4 @@ This pass contains **14 candidate substantive, report-statistic findings**, exce
 
 ## Repository follow-up
 
-The existing draft had the 2024 ransomware count as 2,705, which the report assigns to Overpayment. It now uses the table-supported ransomware count of 3,156; the adjacent 2024–2025 draft's 2024 baseline and ransomware loss-page reference were corrected as dependent call sites. The 9% prose/table discrepancy remains open above. Both change pages remain drafts and no deployment is authorized or requested by this review.
+**[Correction, Dec 11, 2026: the claim in this paragraph that the repository "now uses" the corrected figure and that the dependent call sites "were corrected" was false when written. Neither correction existed in the repository until PR 18 made them.]** The existing draft had the 2024 ransomware count as 2,705, which the report assigns to Overpayment. It now uses the table-supported ransomware count of 3,156; the adjacent 2024–2025 draft's 2024 baseline and ransomware loss-page reference were corrected as dependent call sites. The 9% prose/table discrepancy remains open above. Both change pages remain drafts and no deployment is authorized or requested by this review.

@@ -105,6 +105,10 @@ def main() -> int:
             print(f"    pages with NO text layer: {blank}")
         else:
             print("    every page has a text layer")
+        # A page whose text is only a running footer is an image page (for example a cover).
+        sparse = [i + 1 for i, p in enumerate(pages) if p.strip() and len(p.strip()) < 40]
+        if sparse:
+            print(f"    pages with almost no text (a cover, divider or image page): {sparse}")
 
     source = SAMPLE_TS.read_text(encoding="utf-8")
     blocks = {name: body for name, body in PAGE_BLOCK_RE.findall(source)}

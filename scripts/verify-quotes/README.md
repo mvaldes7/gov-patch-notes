@@ -13,7 +13,8 @@ substring of the page the corpus cites.
 
 It also prints which pages have no text layer. A page with no text layer is a page a
 keyword search would silently skip, so that count is the thing to read before trusting any
-absence claim.
+absence claim. It also lists pages with almost no text (for example an image cover whose only text
+is the running footer), because a title printed in an image cannot be found by a text search.
 
 ## Running it
 
