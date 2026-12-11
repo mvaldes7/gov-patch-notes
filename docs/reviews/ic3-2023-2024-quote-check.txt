@@ -1,0 +1,31 @@
+Quote verification run for the IC3 2023-2024 change pages
+========================================================
+
+Recorded output of: python scripts/verify-quotes/verify_ic3_quotes.py
+
+The run below was made against the official FBI IC3 PDFs, fetched from
+ic3.gov on Dec 11, 2026. The script is committed in the repo and can be re-run
+to reproduce this output. The PDFs themselves are not committed: AGENTS.md says
+to link out to the official PDFs and not host them.
+
+What the run establishes:
+
+  * every quote on the IC3 change pages is an exact substring of the page the
+    corpus cites;
+  * all 34 pages of the 2023 report, all 47 pages of the 2024 report and all 66
+    pages of the 2025 report have a text layer, so the absence searches behind
+    the "not found" rows in the coverage audit covered the whole documents.
+Fetching and extracting the official IC3 reports
+
+  2023: 34 PDF pages, 34 with a text layer
+    every page has a text layer
+  2024: 47 PDF pages, 47 with a text layer
+    every page has a text layer
+  2025: 66 PDF pages, 66 with a text layer
+    every page has a text layer
+
+Checking quotes
+  quotes checked: 49
+  pages skipped (not an IC3 edition pair): ['cisa-yir-2025', 'odni-ata-2026']
+
+PASSED: every quote is an exact substring of the page it cites.
