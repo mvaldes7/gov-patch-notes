@@ -1,6 +1,6 @@
 import type { ChangeItem, ChangePage, Edition, Quote, Series, SourceLink, TopChange } from "./types";
 
-// The ODNI 2025-2026 and IC3 2023-2025 change pages are drafts based on checked source quotes.
+// The ODNI 2025-2026 change page is reviewed; the IC3 2023-2025 and CISA change pages are drafts based on checked source quotes.
 // Other change pages remain placeholders until their reports are reviewed.
 
 const CHECKED = "2026-12-08";
@@ -206,7 +206,8 @@ export const editions: Edition[] = [
 // Placeholder items keep their quote and page null. The validator requires the "[Example" label on every placeholder.
 
 const quote = (side: Quote["side"]): Quote => ({ side, text: null, page: null });
-const evidence = (side: Quote["side"], text: string, page: number): Quote => ({ side, text, page });
+const evidence = (side: Quote["side"], text: string, page: number, source?: Quote["source"]): Quote =>
+  source ? { side, text, page, source } : { side, text, page };
 const sectionEvidence = (side: Quote["side"], text: string, section: string): Quote => ({ side, text, page: null, section });
 
 const item = (
@@ -258,8 +259,11 @@ const topChanges = (): TopChange[] => [
 // Page numbers are the pages printed in the source documents.
 //
 // Findings are classified: "substantive" where the assessment itself changed, "structural"
-// where only the organization or the terminology changed. The page stays a draft and the
-// tracker's readings stay unpublished until a person has reviewed them.
+// where only the organization or the terminology changed. The page was reviewed on Dec 11, 2026.
+// The tracker's readings stay unpublished: a reading renders only with Mike's approval.
+//
+// The 2026 PDF on dni.gov has no text layer on pages 1, 21, 24, 29, 32 and 34. Quotes from those pages
+// were checked against the Senate Select Committee copy, which has a text layer.
 const ataDraftPage: ChangePage = {
   editionId: "odni-ata-2026",
   themes: ["china", "russia", "iran", "north-korea", "ransomware", "artificial-intelligence", "quantum-computing", "critical-infrastructure", "fraud-and-scams"],
@@ -299,7 +303,7 @@ const ataDraftPage: ChangePage = {
       quotes: [
         evidence(
           "previous",
-          "China almost certainly has a multifaceted, national-level strategy designed to displace the United States as the world's most influential AI power by 2030.",
+          "China almost certainly has a multifaceted, national-level strategy designed to displace the United States as the world’s most influential AI power by 2030.",
           13,
         ),
         evidence("current", "China is the most capable competitor in the AI space, and aims to displace the U.S. as the global AI leader by 2030.", 13),
@@ -448,12 +452,12 @@ const ataDraftPage: ChangePage = {
       quotes: [
         evidence(
           "previous",
-          "The New Year's Day attacker in New Orleans was influenced by ISIS propaganda, and separately, an Afghan national was arrested in October for planning an election day attack in the name of ISIS, highlighting ISIS's ability to reach into the Homeland to both inspire and enable attacks.",
+          "The New Year’s Day attacker in New Orleans was influenced by ISIS propaganda, and separately, an Afghan national was arrested in October for planning an election day attack in the name of ISIS, highlighting ISIS’s ability to reach into the Homeland to both inspire and enable attacks.",
           6,
         ),
         evidence(
           "current",
-          "the most likely terrorist attack scenario in the Homeland involves U.S.-based lone offenders",
+          "While al-Qa‘ida and ISIS maintain the intent to launch operations targeting the U.S., the most likely terrorist attack scenario in the Homeland involves U.S.-based lone offenders—such as the New Orleans attacker on New Year’s Day in 2025 and the perpetrator of the attack on a pro-Israel gathering in Boulder, Colorado in June 2025.",
           9,
         ),
       ],
@@ -468,9 +472,11 @@ const ataDraftPage: ChangePage = {
       currentAssessment:
         "The most likely terrorist attack scenario in the Homeland involves U.S.-based lone offenders, with the New Orleans attacker and the attacker of the June 2025 pro-Israel gathering in Boulder, Colorado given as examples. The edition adds that teenage Islamist extremists were responsible for a significant portion of U.S.-based plotting in 2025, and that border-based encounters with terrorists seeking to attack the Homeland have fallen to a handful since January.",
       change:
-        "The edition moves from describing how groups inspire attacks to stating which scenario it assesses as most likely, and adds teenagers as a group of plotters.",
+        "The core judgment is consistent across the two editions: al-Qa‘ida and ISIS keep the intent to attack the United States, and the Homeland threat runs through people inspired by foreign terrorist ideology. The change is that the 2026 edition explicitly ranks U.S.-based lone offenders as the most likely attack scenario, and adds teenage Islamist extremists as a significant portion of U.S.-based plotting in 2025.",
       significance:
-        "The change is in the kind of judgment. A scenario the report calls most likely is a different statement from an example of what has happened.",
+        "A reader should not take this as a new threat picture. The change is in the kind of statement: an explicit ranking of scenarios is different from examples of past plots, and the teenage-plotter point is new to the 2026 edition.",
+      reviewerNote:
+        "The 2026 quote now carries the full sentence, which names al-Qa‘ida and ISIS as well as the lone-offender scenario. Read in full, the 2026 statement is materially close to the 2025 judgment, so this finding records only the explicit most-likely ranking and the teenage-plotter addition.",
       findingStatus: "draft",
     },
     {
@@ -483,7 +489,7 @@ const ataDraftPage: ChangePage = {
       quotes: [
         evidence(
           "previous",
-          "China has eclipsed Russia as a space leader and is poised to compete with the United States as the world's leader in space by deploying increasingly capable interconnected multi-sensor systems and working toward ambitious scientific and strategic goals.",
+          "China has eclipsed Russia as a space leader and is poised to compete with the United States as the world’s leader in space by deploying increasingly capable interconnected multi-sensor systems and working toward ambitious scientific and strategic goals.",
           15,
         ),
         evidence("current", "China has eclipsed Russia as the key U.S. competitor in space.", 15),
@@ -752,12 +758,12 @@ const ataDraftPage: ChangePage = {
         ),
         evidence(
           "current",
-          "Cryptocurrency heists and other financial crimes also continue to net at least $1 billion each year to fund the regime's weapons programs.",
+          "Cryptocurrency heists and other financial crimes also continue to net at least $1 billion each year to fund the regime’s weapons programs.",
           17,
         ),
         evidence(
           "current",
-          "North Korea's cyber program—combined with Pyongyang's use of IT workers with falsified credentials to gain employment with unwitting companies—is sophisticated and agile, and North Korea is capable of conducting espionage, cybercrime, and cyber attacks.",
+          "North Korea’s cyber program—combined with Pyongyang’s use of IT workers with falsified credentials to gain employment with unwitting companies—is sophisticated and agile, and North Korea is capable of conducting espionage, cybercrime, and cyber attacks.",
           17,
         ),
       ],
@@ -844,6 +850,85 @@ const ataDraftPage: ChangePage = {
         "The capability is the same, but it is now framed as part of a competition the report says will invite escalation, rather than as a single national program.",
       significance:
         "The same program now carries a stated escalation risk, which is a different kind of judgment about its significance.",
+      findingStatus: "draft",
+    },
+    {
+      id: "changed-21",
+      block: "changed",
+      title: "North Korea's foreign currency revenue",
+      summary:
+        "The 2025 edition says North Korea will continue to defy international sanctions and engage in illicit activities, including stealing cryptocurrency, sending labor overseas and trading prohibited goods, to resource and fund Kim's priorities. The 2026 edition adds a level: increased trade after the pandemic, income from selling munitions to Russia and illicit cyber activity including cryptocurrency thefts have boosted North Korea's foreign currency revenue generation to its highest levels since before extensive sanctions were imposed in 2018.",
+      category: "scope",
+      quotes: [
+        evidence(
+          "previous",
+          "North Korea will continue to defy international sanctions and engage in illicit activities, including stealing cryptocurrency, sending labor overseas, and trading UN-proscribed goods to resource and fund Kim’s priorities, including ballistic missiles and WMD.",
+          27,
+        ),
+        evidence(
+          "current",
+          "Increased trade after the pandemic, income from selling munitions to Russia, and illicit cyber activities including cryptocurrency thefts have boosted North Korea’s foreign currency revenue generation to its highest levels since before extensive sanctions were imposed in 2018.",
+          24,
+          "mirror",
+        ),
+      ],
+      terms: [],
+      question: "What does a revenue benchmark from 2018 tell a reader about the sanctions regime in between?",
+      placeholder: false,
+      classification: "substantive",
+      topic: "North Korea revenue",
+      dimensions: ["scale", "resilience"],
+      previousAssessment:
+        "North Korea will continue to defy international sanctions and engage in illicit activities, including stealing cryptocurrency, sending labor overseas and trading UN-proscribed goods, to resource and fund Kim's priorities, including ballistic missiles and WMD.",
+      currentAssessment:
+        "The 2026 edition assesses that increased trade after the pandemic, income from selling munitions to Russia, and illicit cyber activities including cryptocurrency thefts have boosted North Korea's foreign currency revenue generation to its highest levels since before extensive sanctions were imposed in 2018. North Korea's partnership with Russia is growing, and in 2025 Kim Jong Un took steps to improve ties to China.",
+      change:
+        "A list of illicit activities becomes a statement about the level of regime revenue those activities produce.",
+      significance:
+        "The new figure links the sanctions regime to the revenue it was meant to constrain, which is a different kind of claim from a list of activities.",
+      numericNote:
+        "The benchmark is the level before sanctions imposed in 2018, not a year-on-year comparison, and the report gives no absolute amount. The 2025 edition gives no level at all.",
+      reviewerNote:
+        "Searched all 31 pages of the 2025 report for revenue, income, foreign currency and sanctions levels. The 2025 edition names the illicit activities but gives no level for the revenue they produce. Reclassified from an added finding to a changed finding after review, because both editions cover the topic. The 2026 quote is cited to the Senate Select Committee copy, because page 24 of the dni.gov PDF is a scanned image with no text layer.",
+      findingStatus: "draft",
+    },
+    {
+      id: "changed-22",
+      block: "changed",
+      title: "China's economic espionage",
+      summary:
+        "The 2025 report states that China has stolen hundreds of gigabytes of intellectual property from companies in Asia, Europe and North America, with as much as 80 percent of U.S. economic espionage cases as of 2021 involving PRC entities. The 2026 report does not repeat the intellectual property or the 80 percent specifics. It says China has shown its ability to compromise U.S. infrastructure through formidable cyber capabilities for both espionage and strategic advantage in the event of a conflict.",
+      category: "scope",
+      quotes: [
+        evidence(
+          "previous",
+          "China has stolen hundreds of gigabytes of intellectual property from companies in Asia, Europe, and North America in an effort to leapfrog over technological hurdles, with as much as 80 percent of U.S. economic espionage cases as of 2021 involving PRC entities.",
+          13,
+        ),
+        evidence(
+          "current",
+          "In addition, China has shown its ability to compromise U.S. infrastructure through formidable cyber capabilities for both espionage and strategic advantage in the event of a conflict.",
+          21,
+        ),
+      ],
+      terms: ["intellectual property", "economic espionage"],
+      question: "Does a general statement about cyber capabilities carry the same information as an assessment with a figure and an attribution?",
+      placeholder: false,
+      classification: "substantive",
+      topic: "China economic espionage",
+      dimensions: ["capabilities", "scale"],
+      previousAssessment:
+        "The 2025 report assesses that China has stolen hundreds of gigabytes of intellectual property from companies in Asia, Europe and North America in an effort to leapfrog over technological hurdles, with as much as 80 percent of U.S. economic espionage cases as of 2021 involving PRC entities.",
+      currentAssessment:
+        "The 2026 report assesses that China has shown its ability to compromise U.S. infrastructure through formidable cyber capabilities for both espionage and strategic advantage in the event of a conflict. In the same passage it says China is accelerating efforts to reduce its dependence on the U.S. in sensitive or strategic areas, such as semiconductors and AI.",
+      change:
+        "The assessment narrows. The 2025 edition gives a specific assessment of intellectual property theft with a figure; the 2026 edition gives a general statement of cyber espionage capability and does not repeat the intellectual property or the 80 percent specifics.",
+      significance:
+        "One of the two editions gives a figure with a source and an attribution; the other gives the capability in general terms.",
+      numericNote:
+        "The 80 percent figure in the 2025 edition is stated as of 2021 and is attributed to U.S. economic espionage cases. The 2026 edition carries no comparable figure.",
+      reviewerNote:
+        "Reclassified from a dropped finding to a changed finding after review. The first search of the dni.gov copy missed page 21, because that page has no text layer there, so the automated search skipped it. The page 21 sentence was confirmed in the Senate Select Committee copy, which has a text layer. In that copy, the 2026 edition has no match for intellectual property, economic espionage or trade secret, so the intellectual property and 80 percent specifics from 2025 remain absent in 2026. The earlier note that espionage appears only as foreign intelligence was wrong.",
       findingStatus: "draft",
     },
     {
@@ -939,7 +1024,7 @@ const ataDraftPage: ChangePage = {
       block: "changed",
       title: "Migration becomes its own subsection",
       summary:
-        "The 2025 edition discusses migration inside Other transnational criminals, on pages 8 and 9. The 2026 edition lists Migration as a subsection of its own under Border Security, on page 7, and gives it a headline section in the Homeland summary.",
+        "The 2025 edition discusses migration inside Other transnational criminals, on page 8, within a subsection that runs from page 7 to page 8. The 2026 edition lists Migration as a subsection of its own under Border Security, on page 7, and gives it a headline section in the Homeland summary.",
       category: "structure",
       quotes: [evidence("previous", "Other Transnational Criminals", 3), evidence("current", "Migration", 3)],
       terms: [],
@@ -949,7 +1034,7 @@ const ataDraftPage: ChangePage = {
       topic: "Border security",
       dimensions: ["framing"],
       previousAssessment:
-        "Migration is discussed inside Other Transnational Criminals, which runs from page 7 to page 9 of the 2025 edition and covers money laundering, cyber crime, ransomware, water infrastructure and human trafficking alongside migration.",
+        "Migration is discussed inside Other Transnational Criminals, which runs from page 7 to page 8 of the 2025 edition and covers money laundering, cyber crime, ransomware, water infrastructure and human trafficking alongside migration.",
       currentAssessment:
         "Migration is a subsection of its own on page 7 of the 2026 edition, under Border Security, alongside Foreign Illicit Drug Actors and Other Transnational Criminals, and is listed in the Homeland summary as one of the top concerns.",
       change: "A subject that shared a subsection with other crimes gets its own heading and a place in the summary of the report's top concerns.",
@@ -966,7 +1051,7 @@ const ataDraftPage: ChangePage = {
       summary:
         "The 2025 edition has no arms control subsection; treaty questions appear inside Russia's WMD and Space discussion. The 2026 edition lists Arms Control as a subsection of its own on page 19, between WMD and Regional challenges.",
       category: "structure",
-      quotes: [evidence("previous", "WMD", 3), evidence("current", "Arms Control", 3)],
+      quotes: [evidence("previous", "WMD", 20), evidence("current", "Arms Control", 3)],
       terms: [],
       question: "What does a heading for arms control signal about how much weight the report puts on the treaty framework?",
       placeholder: false,
@@ -1092,45 +1177,6 @@ const ataDraftPage: ChangePage = {
         "Both figures are ranges, given as probably has, and neither carries an as-of date beyond the report's own information cutoff of 14 March 2026. The 2025 edition gives no comparable figure, so there is nothing to compare them against yet.",
       reviewerNote:
         "Searched all 31 pages of the 2025 report for membership estimates, using members, membership, 15,000, 28,000, 12,000 and 18,000. The 2025 edition gives no estimate for either organization.",
-      findingStatus: "draft",
-    },
-    {
-      id: "added-4",
-      block: "added",
-      title: "North Korea's foreign currency revenue",
-      summary:
-        "The 2025 edition says North Korea will continue to defy international sanctions and engage in illicit activities, including stealing cryptocurrency, sending labor overseas and trading prohibited goods, to resource and fund Kim's priorities. The 2026 edition adds a level: increased trade after the pandemic, income from selling munitions to Russia and illicit cyber activity including cryptocurrency thefts have boosted North Korea's foreign currency revenue generation to its highest levels since before extensive sanctions were imposed in 2018.",
-      category: null,
-      quotes: [
-        evidence(
-          "previous",
-          "North Korea will continue to defy international sanctions and engage in illicit activities, including stealing cryptocurrency, sending labor overseas, and trading UN-proscribed goods to resource and fund Kim's priorities, including ballistic missiles and WMD.",
-          27,
-        ),
-        evidence(
-          "current",
-          "Increased trade after the pandemic, income from selling munitions to Russia, and illicit cyber activities including cryptocurrency thefts have boosted North Korea's foreign currency revenue generation to its highest levels since before extensive sanctions were imposed in 2018.",
-          24,
-        ),
-      ],
-      terms: [],
-      question: "What does a revenue benchmark from 2018 tell a reader about the sanctions regime in between?",
-      placeholder: false,
-      classification: "substantive",
-      topic: "North Korea revenue",
-      dimensions: ["scale", "resilience"],
-      previousAssessment:
-        "North Korea will continue to defy international sanctions and engage in illicit activities, including stealing cryptocurrency, sending labor overseas and trading UN-proscribed goods, to resource and fund Kim's priorities, including ballistic missiles and WMD.",
-      currentAssessment:
-        "The 2026 edition assesses that increased trade after the pandemic, income from selling munitions to Russia, and illicit cyber activities including cryptocurrency thefts have boosted North Korea's foreign currency revenue generation to its highest levels since before extensive sanctions were imposed in 2018. North Korea's partnership with Russia is growing, and in 2025 Kim Jong Un took steps to improve ties to China.",
-      change:
-        "A list of illicit activities becomes a statement about the level of regime revenue those activities produce.",
-      significance:
-        "The new figure links the sanctions regime to the revenue it was meant to constrain, which is a different kind of claim from a list of activities.",
-      numericNote:
-        "The benchmark is the level before sanctions imposed in 2018, not a year-on-year comparison, and the report gives no absolute amount. The 2025 edition gives no level at all.",
-      reviewerNote:
-        "Searched all 31 pages of the 2025 report for revenue, income, foreign currency and sanctions levels. The 2025 edition names the illicit activities but gives no level for the revenue they produce.",
       findingStatus: "draft",
     },
     {
@@ -1262,7 +1308,7 @@ const ataDraftPage: ChangePage = {
         ),
         evidence(
           "current",
-          "Chinese officials probably fear that the Golden Dome for America will reduce Washington's threshold for initiating military action against Beijing in a crisis, which is likely driving China to focus on using international arms control discussions, particularly on its space-based elements.",
+          "Chinese officials probably fear that the Golden Dome for America will reduce Washington’s threshold for initiating military action against Beijing in a crisis, which is likely driving China to focus on using international arms control discussions, particularly on its space-based elements.",
           11,
         ),
       ],
@@ -1319,7 +1365,7 @@ const ataDraftPage: ChangePage = {
       numericNote:
         "The 2025 figure is more than one million American deaths, and multiples more worldwide. The 2026 report carries no comparable figure.",
       reviewerNote:
-        "Searched all 34 pages of the 2026 report for COVID, coronavirus, pandemic, vaccine, Wuhan, biosecurity, laboratory, disease, pathogen and origin. The only occurrence of COVID is on page 26, describing Europe's COVID-era fiscal policies, and the WMD section on page 19 keeps a general point about dual-use biotechnology. Not found in the material reviewed. A person should confirm this before it is read as a removal.",
+        "Searched all 34 pages of the 2026 report for COVID, coronavirus, pandemic, vaccine, Wuhan, biosecurity, laboratory, disease, pathogen and origin. The only occurrence of COVID is on page 26, describing Europe's COVID-era fiscal policies, and the WMD section on page 19 keeps a general point about dual-use biotechnology. Re-checked on Dec 11, 2026 against the Senate Select Committee copy, which has a text layer on pages 2 to 33 (the dni.gov copy has pages with no text layer, which the first search skipped). No new matches. Not found in the material reviewed. A person should confirm this before it is read as a removal.",
       findingStatus: "draft",
     },
     {
@@ -1337,7 +1383,7 @@ const ataDraftPage: ChangePage = {
         ),
         evidence(
           "previous",
-          "Moscow's malign influence activities will continue for the foreseeable future and will almost certainly increase in sophistication and volume.",
+          "Moscow’s malign influence activities will continue for the foreseeable future and will almost certainly increase in sophistication and volume.",
           20,
         ),
         evidence(
@@ -1360,40 +1406,7 @@ const ataDraftPage: ChangePage = {
       significance:
         "A reader tracking influence operations per actor loses the per-actor assessment, though a cross-cutting mention remains for Russia.",
       reviewerNote:
-        "Searched all 34 pages of the 2026 report for malign, malign influence, influence activities, influence operations, disinformation, information operations, propaganda and social media. Influence operations appear once, on page 27, inside a list of Russia's gray zone tools, and propaganda appears in the terrorism discussion. No per-actor assessment was found in the material reviewed. A person should confirm this before it is read as a removal.",
-      findingStatus: "draft",
-    },
-    {
-      id: "dropped-3",
-      block: "dropped",
-      title: "China's economic espionage",
-      summary:
-        "The 2025 report states that China has stolen hundreds of gigabytes of intellectual property from companies in Asia, Europe and North America, with as much as 80 percent of U.S. economic espionage cases as of 2021 involving PRC entities. The 2026 report does not carry that assessment.",
-      category: null,
-      quotes: [
-        evidence(
-          "previous",
-          "China has stolen hundreds of gigabytes of intellectual property from companies in Asia, Europe, and North America in an effort to leapfrog over technological hurdles, with as much as 80 percent of U.S. economic espionage cases as of 2021 involving PRC entities.",
-          13,
-        ),
-      ],
-      terms: ["intellectual property", "economic espionage"],
-      question: "Is the intellectual property assessment absent, or is it now covered by a different heading in the China profile?",
-      placeholder: false,
-      classification: "substantive",
-      topic: "China economic espionage",
-      dimensions: ["capabilities", "scale"],
-      previousAssessment:
-        "The 2025 report assesses that China has stolen hundreds of gigabytes of intellectual property from companies in Asia, Europe and North America in an effort to leapfrog over technological hurdles, with as much as 80 percent of U.S. economic espionage cases as of 2021 involving PRC entities.",
-      currentAssessment: null,
-      change:
-        "The 2026 report does not restate this assessment. It does assess that China has shown its ability to compromise U.S. infrastructure through formidable cyber capabilities, and that it is accelerating efforts to reduce its dependence on the United States in sensitive or strategic areas such as semiconductors and AI.",
-      significance:
-        "One of the two editions gives a figure with a source and an attribution; the other gives the capability in general terms.",
-      numericNote:
-        "The 80 percent figure in the 2025 edition is stated as of 2021 and is attributed to U.S. economic espionage cases. The 2026 edition carries no comparable figure.",
-      reviewerNote:
-        "Searched all 34 pages of the 2026 report for intellectual property, espionage, economic espionage, trade secrets, theft and steal. The word espionage appears only as foreign intelligence. Not found in the material reviewed. A person should confirm this before it is read as a removal.",
+        "Searched all 34 pages of the 2026 report for malign, malign influence, influence activities, influence operations, disinformation, information operations, propaganda and social media. Influence operations appear once, on page 27, inside a list of Russia's gray zone tools, and propaganda appears in the terrorism discussion. Re-checked on Dec 11, 2026 against the Senate Select Committee copy, which has a text layer on pages 2 to 33 (the dni.gov copy has pages with no text layer, which the first search skipped). No new matches. No per-actor assessment was found in the material reviewed. A person should confirm this before it is read as a removal.",
       findingStatus: "draft",
     },
     {
@@ -1424,7 +1437,7 @@ const ataDraftPage: ChangePage = {
       significance:
         "The 2025 assessment treats health and genetic data as a national strategic resource; the 2026 report does not say that.",
       reviewerNote:
-        "Searched all 34 pages of the 2026 report for biotechnology, biotech, genetic data, gene bank, health data, biomanufacturing and genetic sequencing. The only occurrence is on page 19, in the WMD section, about dual-use biotechnology risks. Not found in the material reviewed. A person should confirm this before it is read as a removal.",
+        "Searched all 34 pages of the 2026 report for biotechnology, biotech, genetic data, gene bank, health data, biomanufacturing and genetic sequencing. The only occurrence is on page 19, in the WMD section, about dual-use biotechnology risks. Re-checked on Dec 11, 2026 against the Senate Select Committee copy, which has a text layer on pages 2 to 33 (the dni.gov copy has pages with no text layer, which the first search skipped). No new matches. Not found in the material reviewed. A person should confirm this before it is read as a removal.",
       findingStatus: "draft",
     },
   ],
@@ -1447,7 +1460,7 @@ const ataDraftPage: ChangePage = {
     { topic: "Cyber organization", previousPages: [3, 4], currentPages: [3, 4], result: "structural", itemId: "changed-17", reviewed: true },
     { topic: "Technology challenges", previousPages: [3], currentPages: [3], result: "structural", itemId: "changed-18", reviewed: true },
     { topic: "Border security", previousPages: [3], currentPages: [3], result: "structural", itemId: "changed-19", reviewed: true },
-    { topic: "Arms control organization", previousPages: [3], currentPages: [3], result: "structural", itemId: "changed-20", reviewed: true },
+    { topic: "Arms control organization", previousPages: [20], currentPages: [3], result: "structural", itemId: "changed-20", reviewed: true },
     { topic: "Artificial intelligence", previousPages: [13], currentPages: [12, 13], result: "changed", itemId: "changed-1", reviewed: true },
     { topic: "Quantum computing", previousPages: [13], currentPages: [13], result: "added", itemId: "added-1", reviewed: true },
     { topic: "Synthetic opioids", previousPages: [5], currentPages: [5, 6], result: "changed", itemId: "changed-2", reviewed: true },
@@ -1466,14 +1479,14 @@ const ataDraftPage: ChangePage = {
     { topic: "Counterspace", previousPages: [21, 22], currentPages: [16], result: "changed", itemId: "changed-15", reviewed: true },
     { topic: "Missile threat to the Homeland", previousPages: [], currentPages: [10, 11], result: "added", itemId: "added-2", reviewed: true },
     { topic: "Al-Qaida and ISIS membership", previousPages: [], currentPages: [10], result: "added", itemId: "added-3", reviewed: true },
-    { topic: "North Korea revenue", previousPages: [27], currentPages: [24, 25], result: "added", itemId: "added-4", reviewed: true },
+    { topic: "North Korea revenue", previousPages: [27], currentPages: [24, 25], result: "changed", itemId: "changed-21", reviewed: true },
     { topic: "Global armed conflict", previousPages: [], currentPages: [14, 15], result: "added", itemId: "added-5", reviewed: true },
     { topic: "Proliferation to non-WMD states", previousPages: [], currentPages: [17], result: "added", itemId: "added-6", reviewed: true },
     { topic: "Russia and arms control", previousPages: [], currentPages: [19], result: "added", itemId: "added-7", reviewed: true },
     { topic: "Missile defense and the Golden Dome", previousPages: [], currentPages: [11], result: "added", itemId: "added-8", reviewed: true },
     { topic: "COVID-19 origins", previousPages: [14, 15], currentPages: [], result: "dropped", itemId: "dropped-1", reviewed: false, note: "The 2025 judgment on the cause of the pandemic is not in the 2026 text. Searched all 34 pages. A person should confirm before this is read as a removal." },
     { topic: "Malign influence activities", previousPages: [15, 20, 26], currentPages: [27], result: "dropped", itemId: "dropped-2", reviewed: false, note: "The per-actor assessment is not in the 2026 text; influence operations appear once, inside a list of Russia's gray zone tools. Searched all 34 pages. A person should confirm before this is read as a removal." },
-    { topic: "China economic espionage", previousPages: [13], currentPages: [], result: "dropped", itemId: "dropped-3", reviewed: false, note: "The 2025 assessment of intellectual property theft is not in the 2026 text. Searched all 34 pages. A person should confirm before this is read as a removal." },
+    { topic: "China economic espionage", previousPages: [13], currentPages: [21], result: "changed", itemId: "changed-22", reviewed: true, note: "The 2025 intellectual property assessment and its figures are not in the 2026 text. The 2026 text carries a general cyber espionage capability statement on page 21, which has no text layer in the dni.gov PDF." },
     { topic: "China biotechnology and genetic data", previousPages: [13], currentPages: [], result: "dropped", itemId: "dropped-4", reviewed: false, note: "The 2025 assessment of health and genetic data as a national strategic resource is not in the 2026 text. Searched all 34 pages. A person should confirm before this is read as a removal." },
     { topic: "Illegal drugs: Mexico-based groups", previousPages: [5, 6], currentPages: [5, 6], result: "unchanged", reviewed: true },
     { topic: "Illegal drugs: Colombia-based groups", previousPages: [6], currentPages: [6], result: "unchanged", reviewed: true },
@@ -1504,7 +1517,7 @@ const ataDraftPage: ChangePage = {
     { topic: "Iran: internal fragility", previousPages: [23], currentPages: [32, 33], result: "changed", reviewed: false, note: "Both editions assess Iran's economic strain and the risk of domestic unrest; the 2026 text adds a stated intent to seek revenge if the regime survives. Not yet written up as a finding." },
     { topic: "Terrorist group membership and reconstitution", previousPages: [6, 7], currentPages: [10, 31], result: "changed", itemId: "added-3", reviewed: true },
   ],
-  reviewStatus: "draft",
+  reviewStatus: "reviewed",
 };
 
 const ic3_2024DraftPage: ChangePage = {

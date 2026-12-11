@@ -96,7 +96,7 @@ describe("sample corpus", () => {
     const ic3_2024 = getChangePage("fbi-ic3-2024")!;
     const ic3_2025 = getChangePage("fbi-ic3-2025")!;
     const cisa = getChangePage("cisa-yir-2025")!;
-    expect(ata.reviewStatus).toBe("draft");
+    expect(ata.reviewStatus).toBe("reviewed");
     expect(ata.changes.length).toBeGreaterThan(0);
     expect(ic3_2024.reviewStatus).toBe("draft");
     expect(ic3_2024.changes.length).toBeGreaterThan(0);
@@ -401,7 +401,7 @@ describe("impacts and risks card", () => {
     const page = getChangePage("odni-ata-2026")!;
     const prev = getEditionById("odni-ata-2025")!;
     const cur = getEditionById("odni-ata-2026")!;
-    for (const [block, count] of [["changed", 20], ["added", 8], ["dropped", 4]] as const) {
+    for (const [block, count] of [["changed", 22], ["added", 7], ["dropped", 3]] as const) {
       const items = page.changes.filter((c) => c.block === block);
       const out = renderToStaticMarkup(<ChangeSection block={block} items={items} previous={prev} current={cur} />);
       expect(out).toContain(`id="${block}"`);
@@ -653,9 +653,66 @@ describe("the ATA 2025 to 2026 comparison (roadmap V6-6)", () => {
     }
   });
 
-  it("stays a draft with no published tracker reading", () => {
-    expect(page.reviewStatus).toBe("draft");
+  it("is reviewed, with no published tracker reading", () => {
+    expect(page.reviewStatus).toBe("reviewed");
     expect(page.stated.every((item) => item.reading === null)).toBe(true);
+    expect(page.stated.every((item) => publishableReading(item.reading) === null)).toBe(true);
+  });
+
+  it("carries 17 substantive changed, 7 added and 3 dropped findings, plus 5 structural", () => {
+    const count = (block: string, classification: string) =>
+      page.changes.filter((c) => c.block === block && c.classification === classification).length;
+    expect(count("changed", "substantive")).toBe(17);
+    expect(count("added", "substantive")).toBe(7);
+    expect(count("dropped", "substantive")).toBe(3);
+    expect(page.changes.filter((c) => c.classification === "structural")).toHaveLength(5);
+    expect(page.changes).toHaveLength(32);
+  });
+
+  it("reclassifies the North Korea revenue and China espionage findings as changes", () => {
+    const ids = page.changes.map((c) => c.id);
+    expect(ids).not.toContain("added-4");
+    expect(ids).not.toContain("dropped-3");
+    const revenue = page.changes.find((c) => c.id === "changed-21")!;
+    expect(revenue.block).toBe("changed");
+    expect(revenue.classification).toBe("substantive");
+    expect(revenue.dimensions).toEqual(["scale", "resilience"]);
+    expect(revenue.quotes.find((q) => q.side === "current")).toMatchObject({ page: 24, source: "mirror" });
+    const espionage = page.changes.find((c) => c.id === "changed-22")!;
+    expect(espionage.block).toBe("changed");
+    expect(espionage.quotes.find((q) => q.side === "current")).toMatchObject({
+      page: 21,
+      text: "In addition, China has shown its ability to compromise U.S. infrastructure through formidable cyber capabilities for both espionage and strategic advantage in the event of a conflict.",
+    });
+    expect(espionage.reviewerNote).toMatch(/no text layer/i);
+    const rows = page.coverage ?? [];
+    expect(rows.find((r) => r.topic === "North Korea revenue")).toMatchObject({ result: "changed", itemId: "changed-21" });
+    expect(rows.find((r) => r.topic === "China economic espionage")).toMatchObject({ result: "changed", itemId: "changed-22" });
+  });
+
+  it("quotes the full 2026 sentence on the domestic terrorism finding", () => {
+    const item = page.changes.find((c) => c.id === "changed-5")!;
+    const current = item.quotes.find((q) => q.side === "current")!;
+    expect(current.page).toBe(9);
+    expect(current.text).toMatch(/^While al-Qa‘ida and ISIS maintain the intent to launch operations targeting the U\.S\., the most likely/);
+    expect(current.text).toMatch(/in June 2025\.$/);
+  });
+
+  it("uses the printed curly quote marks where the PDFs print them", () => {
+    for (const id of ["changed-1", "changed-5", "changed-6", "changed-13", "changed-21", "added-8", "dropped-2"]) {
+      const item = page.changes.find((c) => c.id === id)!;
+      for (const q of item.quotes) expect(q.text, id).not.toContain("'");
+    }
+  });
+
+  it("renders a mirror-copy quote with the mirror link and a label", () => {
+    const item = page.changes.find((c) => c.id === "changed-21")!;
+    const out = renderToStaticMarkup(
+      <ChangeSection block="changed" items={[item]} previous={getEditionById("odni-ata-2025")!} current={getEditionById("odni-ata-2026")!} />,
+    );
+    expect(out).toContain("https://www.intelligence.senate.gov/wp-content/uploads/2026/03/ATA-2026-unclassified-16-Mar-FINAL.pdf#page=24");
+    expect(out).toContain("Page 24, 2026 PDF (mirror copy)");
+    expect(out).toContain("https://archive.dni.gov/files/ODNI/documents/assessments/ATA-2025-Unclassified-Report.pdf#page=27");
   });
 
   it("records the search behind every absence claim", () => {

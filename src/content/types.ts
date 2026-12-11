@@ -157,6 +157,11 @@ export interface Quote {
   page: number | null;
   /** HTML heading or section for a web-page quote. */
   section?: string | null;
+  /**
+   * Which source link the page number refers to. Omitted means the official source. "mirror" cites the
+   * edition's mirror copy, for example when the official PDF page is a scanned image with no text layer.
+   */
+  source?: SourceKind;
 }
 
 export interface ChangeItem {
