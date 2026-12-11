@@ -21,7 +21,9 @@ export function QuoteBlock({
   tone?: "dropped" | "added";
 }) {
   const real = quote.text !== null && (quote.page !== null || !!quote.section);
-  const source = primarySource(edition);
+  // A quote can cite the edition's mirror copy, for example when the official PDF page has no text layer.
+  const mirror = quote.source === "mirror" ? edition.sources.find((s) => s.kind === "mirror") : undefined;
+  const source = mirror ?? primarySource(edition);
   const href = source && real && source.format === "pdf" ? `${source.url}#page=${quote.page}` : source?.url;
   const cls = ["quote", showSide ? (quote.side === "previous" ? "prev" : "next") : "", tone === "dropped" ? "drop-q" : ""]
     .filter(Boolean)
@@ -43,11 +45,11 @@ export function QuoteBlock({
         {real && href ? (
           <a href={href} target="_blank" rel="noopener noreferrer">
             {quote.page !== null
-              ? `Page ${quote.page}, ${edition.label} PDF`
+              ? `Page ${quote.page}, ${edition.label} PDF${mirror ? " (mirror copy)" : ""}`
               : `${quote.section}, ${edition.label} page`}
             {" "}
             <ExternalArrow />
-            <span className="sr-only"> (opens the official source in a new tab)</span>
+            <span className="sr-only"> (opens the {mirror ? "mirror" : "official"} source in a new tab)</span>
           </a>
         ) : (
           <>

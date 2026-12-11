@@ -18,7 +18,8 @@ test("home lists the four series, the legend and the independence strip", async 
   await expect(page.getByRole("complementary", { name: "How to read a change page" })).toBeVisible();
   await expect(page.getByText("Independent project. Not affiliated with, or endorsed by, any U.S. government agency.")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Cyber threat picture" })).toBeVisible();
-  await expect(page.locator(".row").getByText("Draft", { exact: true })).toHaveCount(3);
+  await expect(page.locator(".row").getByText("Draft", { exact: true })).toHaveCount(2);
+  await expect(page.locator(".row").getByText("Reviewed", { exact: true })).toHaveCount(1);
   await expect(page.locator(".row").getByText("Example", { exact: true })).toHaveCount(1);
 });
 
@@ -215,9 +216,9 @@ test.describe("change page layout", () => {
 
   test("Changed, Added and Dropped each render their items", async ({ page }) => {
     await page.goto("/series/odni-ata/2026/");
-    await expect(page.locator("#changed .item")).toHaveCount(20);
-    await expect(page.locator("#added .item")).toHaveCount(8);
-    await expect(page.locator("#dropped .item")).toHaveCount(4);
+    await expect(page.locator("#changed .item")).toHaveCount(22);
+    await expect(page.locator("#added .item")).toHaveCount(7);
+    await expect(page.locator("#dropped .item")).toHaveCount(3);
     await expect(page.locator("#changed .pair").first().locator("figure")).toHaveCount(2);
     await expect(page.locator("#changed .question").first()).toContainText("Question for the reader");
   });
