@@ -799,11 +799,25 @@ describe("the IC3 2023 to 2024 comparison (roadmap V6-8)", () => {
     expect(find("changed-17").reviewerNote).toMatch(/elder fraud/);
     expect(find("changed-17").reviewerNote).toMatch(/pp\. 11, 12, 20, 21 and 34/);
     for (const id of ["changed-15", "changed-17", "changed-20"]) {
-      expect(prose(id), id).not.toMatch(/has no counterpart|no counterpart anywhere|leave out|does not publish|publishes no|has no elder-fraud/i);
+      expect(prose(id), id).not.toMatch(
+        /has no counterpart|no counterpart anywhere|leave out|does not publish|publishes no|has no elder-fraud|has no equivalent|did not offer|no equivalent aggregate in/i,
+      );
     }
+    expect(find("changed-15").numericNote).toMatch(/not found by text match/i);
+    expect(find("changed-15").significance).toMatch(/not found by text match/i);
     expect(page.summary).not.toMatch(/did not publish/);
     expect(find("changed-20").title).toMatch(/not found by text match/);
     expect(find("changed-15").title).toMatch(/not found by text match/);
+  });
+
+  it("quotes the 2024 descriptor loss figure in changed-20 on its page", () => {
+    expect(quoted("changed-20", "current")).toContain("p10: Descriptor** Cryptocurrency $9,322,335,911");
+    expect(find("changed-20").currentAssessment).toContain("$9,322,335,911");
+  });
+
+  it("avoids conclusion-style phrases in changed-12 and changed-16", () => {
+    expect(prose("changed-12")).not.toMatch(/wrong picture/i);
+    expect(prose("changed-16")).not.toMatch(/would be wrong/i);
   });
 
   it("describes changed-4 with a ratio, not an adjective", () => {

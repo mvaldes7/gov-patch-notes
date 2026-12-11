@@ -1971,7 +1971,7 @@ const ic3_2024DraftPage: ChangePage = {
       change:
         "The complaint count falls and the reported loss total rises.",
       significance:
-        "The two measures move in opposite directions, so quoting one without the other would give a reader the wrong picture of the year.",
+        "The two measures move in opposite directions, so quoting one without the other would leave out part of the year's change.",
       numericNote:
         "Unit: complaints and adjusted losses in US dollars from the crime-type tables. Denominator: none; category totals. Window: 2023 against 2024, with 2022 in the 2024 table. Definition: the crime type as assigned by IC3 analysts. The 2024 table prints its 2022 loss value without a currency sign.",
       reviewerNote:
@@ -2075,9 +2075,9 @@ const ic3_2024DraftPage: ChangePage = {
       change:
         "The 2024 edition groups a set of crime types under a single fraud label and publishes an aggregate for it. The 2023 edition publishes the component crime types separately.",
       significance:
-        "A reader now gets a fraud-wide total in one place, which the 2023 report did not offer.",
+        "A reader of the 2024 report gets a fraud-wide total in one place. A fraud-wide total of this kind was not found by text match in the 2023 report.",
       numericNote:
-        "Unit: complaints and losses in US dollars from the accessibility description of the 2024 chart. Denominator: 38% of 2024 complaints received and 83% of 2024 losses, as stated by the report. Window: 2024 only. Definition: the crime types the report says are generally considered to be cyber-enabled fraud. The 2023 edition has no equivalent aggregate, so no year-over-year figure is computed here.",
+        "Unit: complaints and losses in US dollars from the accessibility description of the 2024 chart. Denominator: 38% of 2024 complaints received and 83% of 2024 losses, as stated by the report. Window: 2024 only. Definition: the crime types the report says are generally considered to be cyber-enabled fraud. An equivalent aggregate was not found by text match in the 2023 edition (all 34 pages searched; see the reviewer note), so no year-over-year figure is computed here.",
       reviewerNote:
         "Absence check: searched all 34 pages of the 2023 report for cyber-enabled, a fraud-wide total and similar phrases. All 34 pages of the 2023 report returned text (p. 1 is a cover image whose only text is the running footer), so the search covered the whole document. Not found by text match: an aggregate of this kind. The one hit for cyber-enabled is on p. 15, in a sentence about law-enforcement operations in India, not an aggregate. The 2024 report's own list of included crime types is on p. 11. Confirm the basket before any year-over-year comparison is published.",
       findingStatus: "draft",
@@ -2111,7 +2111,7 @@ const ic3_2024DraftPage: ChangePage = {
       change:
         "The 2024 edition reports a broader, cyber-threat-wide total with a separate critical-infrastructure count inside it. The 2023 edition reports a narrower ransomware-only figure.",
       significance:
-        "The two editions give a reader a similar-sounding number in very different scopes, and reading one against the other would be wrong.",
+        "The two editions give a reader a similar-sounding number in very different scopes, so the two are not read against each other on this page.",
       numericNote:
         "Unit: complaints and losses in US dollars. Denominator: none; totals for the defined scope. Window: 2023 against 2024, but the scopes differ. Definition: the 2024 cyber-threat scope includes several attack vectors and covers all sectors; the 2023 figure covers ransomware only and only critical-infrastructure organisations.",
       reviewerNote:
@@ -2229,6 +2229,7 @@ const ic3_2024DraftPage: ChangePage = {
       quotes: [
         evidence("previous", "Descriptors* Cryptocurrency 43,653 Cryptocurrency Wallet 25,815", 20),
         evidence("current", "Descriptor** Cryptocurrency 149,686", 9),
+        evidence("current", "Descriptor** Cryptocurrency $9,322,335,911", 10),
       ],
       terms: [],
       question:
@@ -2281,7 +2282,7 @@ const ic3_2024DraftPage: ChangePage = {
     { topic: "Credit card and check fraud", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", itemId: "changed-12", reviewed: false, note: "Table values confirmed in both editions." },
     { topic: "Ransomware", previousPages: [3, 13, 14, 20, 21], currentPages: [3, 9, 10, 12, 15, 18, 19], result: "changed", itemId: "changed-13", reviewed: false, note: "The 2024 introduction's 9 percent on p. 3 sits in a sentence about critical infrastructure and does not say which complaints it counts; the table's 3,156 and 2,825 give 11.7 percent. The table figures are used; a person should decide which complaints the 9 percent covers." },
     { topic: "Complainants aged 60 and older", previousPages: [3, 17], currentPages: [3, 8, 26, 27, 28, 29, 30, 31, 32, 33], result: "changed", itemId: "changed-14", reviewed: false, note: "Both editions exclude complaints without an associated age range. The 2024 elder-fraud section measures a different set and is not compared with the age-group table." },
-    { topic: "Cyber-enabled fraud aggregate", previousPages: [], currentPages: [11], result: "structural", itemId: "changed-15", reviewed: false, note: "No equivalent aggregate was found in the 2023 report; all 34 pages have a text layer. The category basket needs to be confirmed before any year-over-year comparison." },
+    { topic: "Cyber-enabled fraud aggregate", previousPages: [], currentPages: [11], result: "structural", itemId: "changed-15", reviewed: false, note: "An equivalent aggregate was not found by text match in the 2023 report; all 34 pages returned text. The category basket needs to be confirmed before any year-over-year comparison." },
     { topic: "Cyber threats aggregate", previousPages: [13, 14], currentPages: [12, 15], result: "structural", itemId: "changed-16", reviewed: false, note: "The 2024 aggregate and the 2023 ransomware-only figure are not the same measure and are not compared." },
     { topic: "Dedicated report sections", previousPages: [12, 17], currentPages: [26, 34], result: "structural", itemId: "changed-17", reviewed: false, note: "Standalone elder-fraud and cryptocurrency-fraud sections were not found by text match in the 2023 report (all 34 pages searched); the topics they cover are in the 2023 report." },
     { topic: "Ransomware variant rankings", previousPages: [14], currentPages: [12], result: "structural", itemId: "changed-18", reviewed: false, note: "The stated populations differ. The underlying chart populations should be checked before this is read as a change in which variants lead." },
