@@ -1024,7 +1024,7 @@ const ataDraftPage: ChangePage = {
       block: "changed",
       title: "Migration becomes its own subsection",
       summary:
-        "The 2025 edition discusses migration inside Other transnational criminals, on pages 8 and 9. The 2026 edition lists Migration as a subsection of its own under Border Security, on page 7, and gives it a headline section in the Homeland summary.",
+        "The 2025 edition discusses migration inside Other transnational criminals, on page 8, within a subsection that runs from page 7 to page 8. The 2026 edition lists Migration as a subsection of its own under Border Security, on page 7, and gives it a headline section in the Homeland summary.",
       category: "structure",
       quotes: [evidence("previous", "Other Transnational Criminals", 3), evidence("current", "Migration", 3)],
       terms: [],
@@ -1034,7 +1034,7 @@ const ataDraftPage: ChangePage = {
       topic: "Border security",
       dimensions: ["framing"],
       previousAssessment:
-        "Migration is discussed inside Other Transnational Criminals, which runs from page 7 to page 9 of the 2025 edition and covers money laundering, cyber crime, ransomware, water infrastructure and human trafficking alongside migration.",
+        "Migration is discussed inside Other Transnational Criminals, which runs from page 7 to page 8 of the 2025 edition and covers money laundering, cyber crime, ransomware, water infrastructure and human trafficking alongside migration.",
       currentAssessment:
         "Migration is a subsection of its own on page 7 of the 2026 edition, under Border Security, alongside Foreign Illicit Drug Actors and Other Transnational Criminals, and is listed in the Homeland summary as one of the top concerns.",
       change: "A subject that shared a subsection with other crimes gets its own heading and a place in the summary of the report's top concerns.",
@@ -1051,7 +1051,7 @@ const ataDraftPage: ChangePage = {
       summary:
         "The 2025 edition has no arms control subsection; treaty questions appear inside Russia's WMD and Space discussion. The 2026 edition lists Arms Control as a subsection of its own on page 19, between WMD and Regional challenges.",
       category: "structure",
-      quotes: [evidence("previous", "WMD", 3), evidence("current", "Arms Control", 3)],
+      quotes: [evidence("previous", "WMD", 20), evidence("current", "Arms Control", 3)],
       terms: [],
       question: "What does a heading for arms control signal about how much weight the report puts on the treaty framework?",
       placeholder: false,
@@ -1460,7 +1460,7 @@ const ataDraftPage: ChangePage = {
     { topic: "Cyber organization", previousPages: [3, 4], currentPages: [3, 4], result: "structural", itemId: "changed-17", reviewed: true },
     { topic: "Technology challenges", previousPages: [3], currentPages: [3], result: "structural", itemId: "changed-18", reviewed: true },
     { topic: "Border security", previousPages: [3], currentPages: [3], result: "structural", itemId: "changed-19", reviewed: true },
-    { topic: "Arms control organization", previousPages: [3], currentPages: [3], result: "structural", itemId: "changed-20", reviewed: true },
+    { topic: "Arms control organization", previousPages: [20], currentPages: [3], result: "structural", itemId: "changed-20", reviewed: true },
     { topic: "Artificial intelligence", previousPages: [13], currentPages: [12, 13], result: "changed", itemId: "changed-1", reviewed: true },
     { topic: "Quantum computing", previousPages: [13], currentPages: [13], result: "added", itemId: "added-1", reviewed: true },
     { topic: "Synthetic opioids", previousPages: [5], currentPages: [5, 6], result: "changed", itemId: "changed-2", reviewed: true },
