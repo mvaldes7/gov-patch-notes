@@ -1398,7 +1398,7 @@ const ataDraftPage: ChangePage = {
       block: "dropped",
       title: "Malign influence activities as a per-actor assessment",
       summary:
-        "The 2025 report has a Malign Influence Activities subsection for China, for Russia and for Iran, each assessing how the actor uses influence operations. The 2026 report has no such assessment: the phrase does not appear, and influence operations appear once, inside a list of Russia's gray zone tools.",
+        "The 2025 report has a Malign Influence Activities subsection for China, for Russia and for Iran, each assessing how the actor uses influence operations. A per-actor assessment of malign influence was not found by text match in the 2026 report; influence operations appear once, inside a list of Russia's gray zone tools.",
       category: null,
       quotes: [
         evidence(
@@ -1427,7 +1427,7 @@ const ataDraftPage: ChangePage = {
         "Each of the three state actors is separately assessed on malign influence: Beijing expanding coercive and subversive influence activities to weaken the United States internally and globally, Moscow's activities continuing and almost certainly increasing in sophistication and volume, and Iran amplifying influence operations with offensive cyber activities.",
       currentAssessment: null,
       change:
-        "The per-actor assessment is not present in the 2026 report. Russia mentions influence operations once, in a list of gray zone tools alongside cyber attacks, energy market manipulation, military intimidation and sabotage.",
+        "The per-actor assessment was not found by text match in the 2026 report. Russia mentions influence operations once, in a list of gray zone tools alongside cyber attacks, energy market manipulation, military intimidation and sabotage.",
       significance:
         "A reader tracking influence operations per actor loses the per-actor assessment, though a cross-cutting mention remains for Russia.",
       reviewerNote:
@@ -1439,7 +1439,7 @@ const ataDraftPage: ChangePage = {
       block: "dropped",
       title: "China's biotechnology and genetic data posture",
       summary:
-        "The 2025 report assesses that Beijing is investing heavily in collecting health and genetic data at home and abroad and can be globally competitive in certain low-cost, high-volume commodities such as biomanufacturing and genetic sequencing, and that it has identified genetic data as a national strategic resource. The 2026 report does not carry that assessment.",
+        "The 2025 report assesses that Beijing is investing heavily in collecting health and genetic data at home and abroad and can be globally competitive in certain low-cost, high-volume commodities such as biomanufacturing and genetic sequencing, and that it has identified genetic data as a national strategic resource. That assessment was not found by text match in the 2026 report.",
       category: null,
       quotes: [
         evidence(
@@ -1595,7 +1595,7 @@ const ataDraftPage: ChangePage = {
       topic: "Europe: migration, integration and defense spending",
       dimensions: ["geography", "policy"],
       previousAssessment:
-        "The 2025 report has no section on Europe, and its contents page (p. 3) lists none. Europe appears only in passing: European unity and Finland and Sweden joining NATO, in the Russia section (p. 22); insecurity among NATO Allies in Central, Eastern and Northern Europe as a risk of the war continuing (p. 19); and arrests of ISIS-K supporters in Europe (p. 6).",
+        "A section on Europe was not found by text match in the 2025 report, and its contents page (p. 3) lists none. Europe appears only in passing: European unity and Finland and Sweden joining NATO, in the Russia section (p. 22); insecurity among NATO Allies in Central, Eastern and Northern Europe as a risk of the war continuing (p. 19); and arrests of ISIS-K supporters in Europe (p. 6).",
       currentAssessment:
         "The 2026 report says the strength and resiliency of European countries have clear implications for U.S. interests and national security. It says European leaders have taken action to reverse decades of underinvestment in defense and are increasing defense spending, that much of Europe faces capacity limitations that inhibit robust security cooperation in the near term, that several EU members face mounting national debt and anemic growth, and that many countries are contending with the effects of large-scale migration, including Islamist radicalization within some immigrant communities.",
       change:
@@ -1647,7 +1647,7 @@ const ataDraftPage: ChangePage = {
       topic: "Africa",
       dimensions: ["geography", "economic"],
       previousAssessment:
-        "The 2025 report assesses al-Qa'ida and ISIS activity in Africa within its terrorism discussion: ISIS-Somalia has doubled in size, ISIS-West Africa remains the largest branch, ISIS-Sahel is expanding into coastal West Africa, and al-Qa'ida is expanding its territorial control in West Africa and threatening urban centers in Burkina Faso and Mali. It has no section on Africa.",
+        "The 2025 report assesses al-Qa'ida and ISIS activity in Africa within its terrorism discussion: ISIS-Somalia has doubled in size, ISIS-West Africa remains the largest branch, ISIS-Sahel is expanding into coastal West Africa, and al-Qa'ida is expanding its territorial control in West Africa and threatening urban centers in Burkina Faso and Mali. A section on Africa was not found by text match in the 2025 report, and its contents page (p. 3) lists none.",
       currentAssessment:
         "The 2026 report has an Africa section. It says African governments will use their wealth in critical minerals to seek partnerships, that China-based firms own more productive mines across Africa for five critical minerals than any other country, that infectious diseases such as Ebola and Mpox continue to crop up in new regions and threaten to spill over, and that al-Qa'ida and ISIS have exploited weak governance and local conflicts to expand their areas of operation.",
       change:
@@ -2844,8 +2844,8 @@ const ic3_2024DraftPage: ChangePage = {
     { topic: "Business email compromise", previousPages: [3, 11, 20, 21], currentPages: [9, 10, 15, 18, 19], result: "changed", itemId: "changed-10", reviewed: false, note: "Table values used for the comparison; the 2023 narrative rounds the same figure. A person should decide whether a near-flat complaint count is worth a finding of its own." },
     { topic: "Confidence and romance fraud", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", itemId: "changed-11", reviewed: false, note: "Label change treated as vocabulary only." },
     { topic: "Credit card and check fraud", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", itemId: "changed-12", reviewed: false, note: "Table values match both PDFs by a machine text check; not yet checked by a person." },
-    { topic: "Ransomware", previousPages: [3, 13, 14, 20, 21], currentPages: [3, 9, 10, 12, 15, 18, 19], result: "changed", itemId: "changed-13", reviewed: false, note: "The 2024 introduction's 9 percent on p. 3 sits in a sentence about critical infrastructure and does not say which complaints it counts; the table's 3,156 and 2,825 give 11.7 percent. The table figures are used; a person should decide which complaints the 9 percent covers." },
-    { topic: "Complainants aged 60 and older", previousPages: [3, 17], currentPages: [3, 8, 26, 27, 28, 29, 30, 31, 32, 33], result: "changed", itemId: "changed-14", reviewed: false, note: "Both editions exclude complaints without an associated age range. The 2024 elder-fraud section repeats the 147,127 complaint count from the age-group table and prints $4.885 billion in losses where the table prints $4.8 billion; its other panels are different measures and are not compared." },
+    { topic: "Ransomware", previousPages: [3, 13, 14, 20, 21], currentPages: [3, 9, 10, 12, 15, 18, 19], result: "changed", itemId: "changed-13", reviewed: false, note: "The 2024 introduction's 9 percent on p. 3 sits in a sentence about critical infrastructure and does not say which complaints it counts; the table's 3,156 and 2,825 give 11.7 percent*. The table figures are used; a person should decide which complaints the 9 percent covers. * Our calculation from the printed figures; the report does not state it." },
+    { topic: "Complainants aged 60 and older", previousPages: [3, 17], currentPages: [3, 8, 26, 27, 28, 29, 30, 31, 32, 33], result: "changed", itemId: "changed-14", reviewed: false, note: "Both editions exclude complaints without an associated age range. The 2024 elder-fraud section repeats the 147,127 complaint count from the age-group table and prints $4.885 billion in losses (p. 27) where the table prints $4.8 billion; its other panels are different measures and are not compared." },
     { topic: "Cyber-enabled fraud aggregate", previousPages: [], currentPages: [11], result: "structural", itemId: "changed-15", reviewed: false, note: "An equivalent aggregate was not found by text match in the 2023 report; all 34 pages returned text. The category basket needs to be confirmed before any year-over-year comparison. The two hits for cyber-enabled in the 2023 report are on pp. 4 and 15; neither is an aggregate." },
     { topic: "Cyber threats aggregate", previousPages: [13, 14], currentPages: [12, 15], result: "structural", itemId: "changed-16", reviewed: false, note: "The 2024 report's cyber-threat language covers ransomware, viruses and malware, data breaches, Denial of Service attacks and other attack vectors. The 2023 critical-infrastructure count is for ransomware only. The two counts are not the same scope and are not compared." },
     { topic: "Dedicated report sections", previousPages: [12, 17], currentPages: [26, 34], result: "structural", reviewed: false, note: "The 2024 report gives elder fraud (pp. 26 to 33) and cryptocurrency fraud (pp. 34 to 40) their own sections. Absence check: searched all 34 pages of the 2023 report. Not found by text match: the phrase elder fraud on any page, the phrase cryptocurrency fraud on any page, or either heading in the 2023 contents on p. 2. Elder occurs once, on p. 3; older adults on pp. 15 and 34; cryptocurrency on pp. 11, 12, 20, 21 and 34. The 2023 report carries figures for both topics in other sections (age-group table p. 17, investment section p. 12, descriptor tables pp. 20 and 21), so this is recorded as a change in how the report is organised with no new measure. No finding is written. A person should confirm." },

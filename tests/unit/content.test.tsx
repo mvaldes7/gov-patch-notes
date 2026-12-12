@@ -998,6 +998,28 @@ describe("the IC3 2023 to 2024 comparison (roadmap V6-8)", () => {
     expect(quoted("changed-3", "current")).toContain("29% Increase in Complaints from 2023");
   });
 
+  it("gives every calculation in a coverage-row note its asterisk and the footnote", () => {
+    const page = getChangePage("fbi-ic3-2024")!;
+    const note = (topic: string) => (page.coverage ?? []).find((r) => r.topic === topic)?.note ?? "";
+    expect(note("Ransomware")).toContain("give 11.7 percent*");
+    for (const topic of ["Ransomware", "Cryptocurrency investment fraud", "Cryptocurrency descriptor"]) {
+      expect(note(topic), topic).toMatch(/\*/);
+      expect(note(topic), topic).toContain("* Our calculation from the printed figures; the report does not state it.");
+    }
+    // Any coverage note that states one of our calculated figures must mark it with an asterisk.
+    for (const row of page.coverage ?? []) {
+      for (const calc of ["11.7 percent", "46.5 percent", "2.447", "144.7 percent", "1.79 times", "20,886"]) {
+        if ((row.note ?? "").includes(calc)) expect(row.note, row.topic).toContain(calc + "*");
+      }
+    }
+  });
+
+  it("cites the 2024 p. 27 figure for the 60 and older coverage row", () => {
+    const page = getChangePage("fbi-ic3-2024")!;
+    const row = (page.coverage ?? []).find((r) => r.topic === "Complainants aged 60 and older")!;
+    expect(row.note).toContain("$4.885 billion in losses (p. 27)");
+  });
+
   it("does not say confirmed while a coverage row is unreviewed, and has no one-word sentence quotes", () => {
     for (const row of page.coverage ?? []) {
       expect(row.note ?? "", row.topic).not.toMatch(/(Table values|Exact quote and page) confirmed|confirmed against/);
