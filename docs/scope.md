@@ -173,7 +173,7 @@ Framing: state the dropped-term fact, then ask a question ("Were these campaigns
    - *Within a series:* match claims across editions by theme plus embedding similarity; label `continued`, `changed`, `added`, `dropped`.
    - *Across agencies:* for a theme, line up claims from different series; label `agree`, `diverge`, `different-scope`.
 7. **Edition-to-edition diff.** Deterministic text diff first (headings, sentences, extracted numbers such as IC3 complaints and losses). The LLM labels and summarizes; it does not invent the diff.
-8. **Impacts and risks, kept honest.** Every summary has two blocks: **"Stated by the source"** (impacts and risks the document itself states, quoted) and **"Tracker's reading"** (labeled analyst inference, visually distinct, human-approved). Never present inference as the agency's view.
+8. **Impacts and risks, kept honest.** Every summary has two blocks: **"Stated by the source"** (impacts and risks the document itself states, quoted) and **"Our Take"** (labeled analyst inference, visually distinct, human-approved). Never present inference as the agency's view.
 9. **Human review gate.** Nothing publishes until a person has checked every quote against the PDF page, every number, and every "dropped" claim (re-search for synonyms).
 10. **Deterministic verification.** Each `quote` must be an exact substring of the page text after normalization (ligatures, hyphenation, whitespace), else the claim is rejected. Pure code, no LLM.
 
@@ -204,7 +204,7 @@ Framing: state the dropped-term fact, then ask a question ("Were these campaigns
 | `/` | Home | "What's new" feed (latest editions and change summaries), series count, last-checked time, "expected soon" watchlist. |
 | `/series` | **Series index** | One row per series: publisher, cadence, # editions archived, latest edition, next expected, archive-consistency badge (yes/partial/no), topics. Filters: topic (AI, cyber, telecom, quantum, semis, spectrum), publisher, cadence. |
 | `/series/[id]` | **Per-series edition timeline** | Horizontal timeline of editions (year → source link, page count, hash, status: active/superseded/rescinded). Gaps shown explicitly (e.g., ATA has no 2020; DHS HTA skips 2021–2023). Toggle between editions to see any pair. Series-level "what stayed constant for years" panel. |
-| `/series/[id]/[edition]` | **Change-summary page** (core product) | Header: edition vs. previous edition. Four blocks: **Changed**, **Added**, **Dropped** (text-match; question-framed), **Impacts & risks** (two sub-blocks: "Stated by the source" and "Tracker's reading", labeled). Every bullet carries a quote with page number and a link to `source.pdf#page=N`. Numbers table (e.g., IC3 complaints and losses, year over year). Review status and reviewer date. |
+| `/series/[id]/[edition]` | **Change-summary page** (core product) | Header: edition vs. previous edition. Four blocks: **Changed**, **Added**, **Dropped** (text-match; question-framed), **Impacts & risks** (two sub-blocks: "Stated by the source" and "Our Take", labeled). Every bullet carries a quote with page number and a link to `source.pdf#page=N`. Numbers table (e.g., IC3 complaints and losses, year over year). Review status and reviewer date. |
 | `/series/[id]/[edition]/source` | Source viewer | Metadata (publisher, URL, final URL, fetch date, SHA-256, Wayback link, license note). Link out to the original PDF; optional hosted copy (open question). |
 | `/themes/[id]` | **Cross-agency view** (layer 2) | One theme, all series, grouped by year: who says what, with quotes. Label: agree, diverge, different scope. |
 | `/compare?a=…&b=…` | Pair view | Any two editions; precomputed for adjacent pairs, on-demand client-side for others. |
@@ -345,7 +345,7 @@ Batch APIs are about 50% off where offered (Gemini Batch confirmed; OpenAI batch
 
 1. **Launch subtopic:** cyber threat landscape (recommended; ATA and IC3 give the strongest YoY diffs) or AI governance (closer to your public brand, but fewer clean YoY series)? Or both on day one?
 2. **Hero edition pair:** lead with ATA 2025 → 2026 (the worked example above shows a real structure change and a dropped-term finding)? That is the most shareable.
-3. **Impacts and risks:** OK with the two-block design (what the source states vs. a labeled "tracker's reading") and a human approval gate before publishing? Or source-stated only?
+3. **Impacts and risks:** OK with the two-block design (what the source states vs. a labeled "Our Take") and a human approval gate before publishing? Or source-stated only?
 4. **Hosting PDFs:** link out only (safest) or host hashed copies on R2 for link-rot protection?
 5. **Review capacity:** how many hours a week can you spend on the human gate? That sets how many series we can track (my guess: 4 series with about 2 hours per new edition).
 6. **Name and branding:** neutral and non-partisan wording, no agency marks. Any name preference?

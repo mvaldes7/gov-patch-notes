@@ -119,21 +119,29 @@ export const editions: Edition[] = [
     id: "fbi-ic3-2023",
     seriesId: "fbi-ic3",
     label: "2023",
-    publishedLabel: null,
+    publishedLabel: "March 2024",
     pageCount: null,
     previousEditionId: null,
-    sources: [link("PDF, FBI IC3", "https://www.ic3.gov/AnnualReport/Reports/2023_IC3Report.pdf", "official", "pdf")],
-    todos: ["TODO: confirm the release date for the 2023 report."],
+    sources: [
+      link("PDF, FBI IC3", "https://www.ic3.gov/AnnualReport/Reports/2023_IC3Report.pdf", "official", "pdf"),
+      // IC3 public service announcement I-031824-PSA (March 18, 2024): "On 03/06/2024, the FBI Internet Crime Complaint Center (IC3) released the 2023 IC3 Annual Report."
+      { ...link("Release notice, FBI IC3 (I-031824-PSA)", "https://www.ic3.gov/PSA/2024/PSA240318", "official", "html", "fetch-tool"), verifiedOn: "2026-12-11" },
+    ],
+    todos: [],
   },
   {
     id: "fbi-ic3-2024",
     seriesId: "fbi-ic3",
     label: "2024",
-    publishedLabel: null,
+    publishedLabel: "April 2025",
     pageCount: 47,
     previousEditionId: "fbi-ic3-2023",
-    sources: [link("PDF, FBI IC3", "https://www.ic3.gov/AnnualReport/Reports/2024_IC3Report.pdf", "official", "pdf")],
-    todos: ["TODO: confirm the release date for the 2024 report."],
+    sources: [
+      link("PDF, FBI IC3", "https://www.ic3.gov/AnnualReport/Reports/2024_IC3Report.pdf", "official", "pdf"),
+      // FBI National Press Office, April 23, 2025: "FBI Releases Annual Internet Crime Report".
+      { ...link("Press release, FBI (April 23, 2025)", "https://www.fbi.gov/news/press-releases/fbi-releases-annual-internet-crime-report", "official", "html"), verifiedOn: "2026-12-11" },
+    ],
+    todos: [],
   },
   {
     id: "fbi-ic3-2025",
@@ -208,6 +216,23 @@ export const editions: Edition[] = [
 const quote = (side: Quote["side"]): Quote => ({ side, text: null, page: null });
 const evidence = (side: Quote["side"], text: string, page: number, source?: Quote["source"]): Quote =>
   source ? { side, text, page, source } : { side, text, page };
+// A quote carries a short note shown beside its page, for example which column of a table it is from.
+const withNote = (q: Quote, note?: string): Quote => (note ? { ...q, note } : q);
+// Cells copied from a printed table are labelled as a table extraction, not a quote.
+const tableEvidence = (side: Quote["side"], text: string, page: number, note?: string): Quote =>
+  withNote({ side, text, page, kind: "table" }, note);
+// Text printed on a chart or panel, such as "47% Increase in Losses from 2023".
+const chartEvidence = (side: Quote["side"], text: string, page: number, note?: string): Quote =>
+  withNote({ side, text, page, kind: "chart" }, note);
+// Chart text printed as an image: it is not in the PDF text layer, so scripts/verify-quotes cannot match it and a person checks it on the page.
+const imageEvidence = (side: Quote["side"], text: string, page: number, note: string): Quote => ({
+  side,
+  text,
+  page,
+  kind: "chart",
+  inTextLayer: false,
+  note,
+});
 const sectionEvidence = (side: Quote["side"], text: string, section: string): Quote => ({ side, text, page: null, section });
 
 const item = (
@@ -260,7 +285,7 @@ const topChanges = (): TopChange[] => [
 //
 // Findings are classified: "substantive" where the assessment itself changed, "structural"
 // where only the organization or the terminology changed. The page was reviewed on Dec 11, 2026.
-// The tracker's readings stay unpublished: a reading renders only with Mike's approval.
+// Our Take renders only with Mike's approval (approved, approvedBy and approvedOn).
 //
 // The 2026 PDF on dni.gov has no text layer on pages 1, 21, 24, 29, 32 and 34. Quotes from those pages
 // were checked against the Senate Select Committee copy, which has a text layer.
@@ -908,7 +933,7 @@ const ataDraftPage: ChangePage = {
         evidence(
           "current",
           "In addition, China has shown its ability to compromise U.S. infrastructure through formidable cyber capabilities for both espionage and strategic advantage in the event of a conflict.",
-          21,
+          21, "mirror",
         ),
       ],
       terms: ["intellectual property", "economic espionage"],
@@ -1335,7 +1360,7 @@ const ataDraftPage: ChangePage = {
       block: "dropped",
       title: "The COVID-19 origins assessment",
       summary:
-        "The 2025 report has a Biosecurity discussion inside China's profile that assesses the cause of the pandemic, stating that CIA assesses a research-related hypothesis is more likely than a natural origin hypothesis. The 2026 report does not contain that assessment.",
+        "The 2025 report has a Biosecurity discussion inside China's profile that assesses the cause of the pandemic, stating that CIA assesses a research-related hypothesis is more likely than a natural origin hypothesis. That assessment was not found by text match in the 2026 report.",
       category: null,
       quotes: [
         evidence(
@@ -1359,13 +1384,13 @@ const ataDraftPage: ChangePage = {
         "The 2025 report states that CIA assesses a research-related hypothesis is more likely than a natural origin hypothesis, after describing the pandemic's origin in China, Beijing's refusal to acknowledge it, and the effects of its censorship on the world's response.",
       currentAssessment: null,
       change:
-        "The 2026 report contains no assessment of the cause of the pandemic. It keeps a related but different point in its WMD section, that advances in dual-use biotechnology could lead to novel biological threats or raise the potential for biological safety events resulting from the unintentional release of pathogens.",
+        "An assessment of the cause of the pandemic was not found by text match in the 2026 report. It keeps a related but different point in its WMD section, that advances in dual-use biotechnology could lead to novel biological threats or raise the potential for biological safety events resulting from the unintentional release of pathogens.",
       significance:
         "This is one of the most specific judgments in either edition, and a reader comparing the two would look for it specifically.",
       numericNote:
-        "The 2025 figure is more than one million American deaths, and multiples more worldwide. The 2026 report carries no comparable figure.",
+        "The 2025 figure is more than one million American deaths, and multiples more worldwide. A comparable figure was not found by text match in the 2026 report.",
       reviewerNote:
-        "Searched all 34 pages of the 2026 report for COVID, coronavirus, pandemic, vaccine, Wuhan, biosecurity, laboratory, disease, pathogen and origin. The only occurrence of COVID is on page 26, describing Europe's COVID-era fiscal policies, and the WMD section on page 19 keeps a general point about dual-use biotechnology. Re-checked on Dec 11, 2026 against the Senate Select Committee copy, which has a text layer on pages 2 to 33 (the dni.gov copy has pages with no text layer, which the first search skipped). No new matches. Not found in the material reviewed. A person should confirm this before it is read as a removal.",
+        "Searched all 34 pages of the 2026 report for COVID, coronavirus, pandemic, vaccine, Wuhan, biosecurity, laboratory, disease, pathogen and origin. The only occurrence of COVID is on page 26, describing Europe's COVID-era fiscal policies, and the WMD section on page 19 keeps a general point about dual-use biotechnology. Re-checked on Dec 11, 2026 against the Senate Select Committee copy, which has a text layer on pages 2 to 33 (the dni.gov copy has pages with no text layer, which the first search skipped). No new matches. Not found in the material reviewed.",
       findingStatus: "draft",
     },
     {
@@ -1373,7 +1398,7 @@ const ataDraftPage: ChangePage = {
       block: "dropped",
       title: "Malign influence activities as a per-actor assessment",
       summary:
-        "The 2025 report has a Malign Influence Activities subsection for China, for Russia and for Iran, each assessing how the actor uses influence operations. The 2026 report has no such assessment: the phrase does not appear, and influence operations appear once, inside a list of Russia's gray zone tools.",
+        "The 2025 report has a Malign Influence Activities subsection for China, for Russia and for Iran, each assessing how the actor uses influence operations. A per-actor assessment of malign influence was not found by text match in the 2026 report; influence operations appear once, inside a list of Russia's gray zone tools.",
       category: null,
       quotes: [
         evidence(
@@ -1402,11 +1427,11 @@ const ataDraftPage: ChangePage = {
         "Each of the three state actors is separately assessed on malign influence: Beijing expanding coercive and subversive influence activities to weaken the United States internally and globally, Moscow's activities continuing and almost certainly increasing in sophistication and volume, and Iran amplifying influence operations with offensive cyber activities.",
       currentAssessment: null,
       change:
-        "The per-actor assessment is not present in the 2026 report. Russia mentions influence operations once, in a list of gray zone tools alongside cyber attacks, energy market manipulation, military intimidation and sabotage.",
+        "The per-actor assessment was not found by text match in the 2026 report. Russia mentions influence operations once, in a list of gray zone tools alongside cyber attacks, energy market manipulation, military intimidation and sabotage.",
       significance:
         "A reader tracking influence operations per actor loses the per-actor assessment, though a cross-cutting mention remains for Russia.",
       reviewerNote:
-        "Searched all 34 pages of the 2026 report for malign, malign influence, influence activities, influence operations, disinformation, information operations, propaganda and social media. Influence operations appear once, on page 27, inside a list of Russia's gray zone tools, and propaganda appears in the terrorism discussion. Re-checked on Dec 11, 2026 against the Senate Select Committee copy, which has a text layer on pages 2 to 33 (the dni.gov copy has pages with no text layer, which the first search skipped). No new matches. No per-actor assessment was found in the material reviewed. A person should confirm this before it is read as a removal.",
+        "Searched all 34 pages of the 2026 report for malign, malign influence, influence activities, influence operations, disinformation, information operations, propaganda and social media. Influence operations appear once, on page 27, inside a list of Russia's gray zone tools, and propaganda appears in the terrorism discussion. Re-checked on Dec 11, 2026 against the Senate Select Committee copy, which has a text layer on pages 2 to 33 (the dni.gov copy has pages with no text layer, which the first search skipped). No new matches. No per-actor assessment was found in the material reviewed.",
       findingStatus: "draft",
     },
     {
@@ -1414,7 +1439,7 @@ const ataDraftPage: ChangePage = {
       block: "dropped",
       title: "China's biotechnology and genetic data posture",
       summary:
-        "The 2025 report assesses that Beijing is investing heavily in collecting health and genetic data at home and abroad and can be globally competitive in certain low-cost, high-volume commodities such as biomanufacturing and genetic sequencing, and that it has identified genetic data as a national strategic resource. The 2026 report does not carry that assessment.",
+        "The 2025 report assesses that Beijing is investing heavily in collecting health and genetic data at home and abroad and can be globally competitive in certain low-cost, high-volume commodities such as biomanufacturing and genetic sequencing, and that it has identified genetic data as a national strategic resource. That assessment was not found by text match in the 2026 report.",
       category: null,
       quotes: [
         evidence(
@@ -1433,11 +1458,293 @@ const ataDraftPage: ChangePage = {
         "The 2025 report assesses Beijing's investment in collecting health and genetic data at home and abroad, its competitiveness in certain low-cost, high-volume commodities such as biomanufacturing and genetic sequencing, and the identification of genetic data as a national strategic resource, with state control over the country's gene banks.",
       currentAssessment: null,
       change:
-        "The 2026 report mentions biotechnology once, in its WMD section, as a dual-use technology that could lead to novel biological threats or raise the potential for biological safety events. It does not assess China's biotechnology or genetic data posture.",
+        "The 2026 report mentions biotechnology once, in its WMD section, as a dual-use technology that could lead to novel biological threats or raise the potential for biological safety events. An assessment of China's biotechnology or genetic data posture was not found by text match in the 2026 report.",
       significance:
-        "The 2025 assessment treats health and genetic data as a national strategic resource; the 2026 report does not say that.",
+        "The 2025 assessment treats health and genetic data as a national strategic resource; a statement that health and genetic data are a national strategic resource was not found by text match in the 2026 report.",
       reviewerNote:
-        "Searched all 34 pages of the 2026 report for biotechnology, biotech, genetic data, gene bank, health data, biomanufacturing and genetic sequencing. The only occurrence is on page 19, in the WMD section, about dual-use biotechnology risks. Re-checked on Dec 11, 2026 against the Senate Select Committee copy, which has a text layer on pages 2 to 33 (the dni.gov copy has pages with no text layer, which the first search skipped). No new matches. Not found in the material reviewed. A person should confirm this before it is read as a removal.",
+        "Searched all 34 pages of the 2026 report for biotechnology, biotech, genetic data, gene bank, health data, biomanufacturing and genetic sequencing. The only occurrence is on page 19, in the WMD section, about dual-use biotechnology risks. Re-checked on Dec 11, 2026 against the Senate Select Committee copy, which has a text layer on pages 2 to 33 (the dni.gov copy has pages with no text layer, which the first search skipped). No new matches. Not found in the material reviewed.",
+      findingStatus: "draft",
+    },
+    {
+      id: "changed-23",
+      block: "changed",
+      title: "Iran and the region after Operation Epic Fury",
+      summary:
+        "The 2025 edition expects the situation in Gaza, Israel-Hizballah and Israel-Iran dynamics to remain volatile, and assesses that Iran's prospects for reconstituting its force losses and posing a credible deterrent are dim in the near term. The 2026 edition says the U.S.-led Operation Epic Fury is advancing fundamental change in the region, resulting in weakening Iran and its partners and proxies, and that Iran will try to recover and rebuild its influence, including a viable retaliatory threat.",
+      category: "scope",
+      quotes: [
+        evidence(
+          "previous",
+          "We expect the situation in Gaza, as well as Israel-Hizballah and Israel–Iran dynamics, to remain volatile.",
+          25,
+        ),
+        evidence(
+          "previous",
+          "The IC assesses Iran’s prospects for reconstituting force losses and posing a credible deterrent, particularly to Israeli actions, are dim in the near-term.",
+          24,
+        ),
+        evidence(
+          "current",
+          "The U.S.-led Operation Epic Fury launched at the end of February is advancing fundamental change in the region that began with HAMAS’s attack on Israel on 7 October 2023 and continued with the 12-Day War, resulting in weakening Iran and its partners and proxies.",
+          29, "mirror",
+        ),
+        evidence(
+          "current",
+          "Iran, meanwhile, will try to recover and rebuild its influence, including maintaining its ability to project power and pose a viable retaliatory threat to Israeli and U.S. interests.",
+          30,
+        ),
+      ],
+      terms: [],
+      question: "Does the 2026 statement that Iran will try to recover and rebuild replace the 2025 judgment that its prospects for reconstituting are dim, or is it the same judgment applied after a war?",
+      placeholder: false,
+      classification: "substantive",
+      topic: "Middle East: Iran, Israel and the region",
+      dimensions: ["framing", "capabilities"],
+      previousAssessment:
+        "The report expects the situation in Gaza, as well as Israel-Hizballah and Israel-Iran dynamics, to remain volatile. It assesses that Iran's prospects for reconstituting force losses and posing a credible deterrent, particularly to Israeli actions, are dim in the near term.",
+      currentAssessment:
+        "The report says the U.S.-led Operation Epic Fury, launched at the end of February, is advancing fundamental change in the region that began with HAMAS's attack on Israel in October 2023 and continued with the 12-Day War, resulting in weakening Iran and its partners and proxies. It says Iran will try to recover and rebuild its influence, including its ability to project power and pose a viable retaliatory threat to Israeli and U.S. interests.",
+      change:
+        "The 2025 text describes a volatile situation and a limited Iranian ability to rebuild. The 2026 text describes regional change driven by a U.S.-led operation, and an Iran that is weakened but intends to rebuild. The 2026 passage says what Iran will try to do, not whether it will succeed; the 2025 passage gave a judgment on the prospects.",
+      significance:
+        "A reader comparing Iran's outlook across the two editions is comparing a judgment made before the campaign with one made during it.",
+      reviewerNote:
+        "Draft. Compared the Iran and Middle East conflict passages of the 2025 report (pp. 22 to 25) with the Middle East and Iran passages of the 2026 report (pp. 29 to 32). Iran's weapons status (changed-11), Iran's cyber intent (changed-12) and the Syria, HAMAS and Hizballah comparison (changed-24) are separate findings and are not repeated here. Page 29 of the 2026 report has no text layer in the dni.gov copy, so that quote cites the Senate Select Committee copy.",
+      findingStatus: "draft",
+    },
+    {
+      id: "changed-24",
+      block: "changed",
+      title: "Syria's government, HAMAS and Hizballah",
+      summary:
+        "The 2025 edition says the fall of the Asad regime has created conditions for extended instability in Syria, that HAMAS probably has used the ceasefire to reinforce and resupply so that it can fight again, and that a weakened Hizballah maintains the capability to target U.S. persons and interests. The 2026 edition says Syria's government is focused on asserting control over former Syrian Democratic Forces territory, that HAMAS is degraded but has used the cease-fire to restore some of its capabilities and control over parts of Gaza, and that renewed conflict with Israel almost certainly will further weaken Hizballah.",
+      category: "scope",
+      quotes: [
+        evidence(
+          "previous",
+          "The fall of President Bashar al-Asad’s regime at the hands of opposition forces led by Hay'at Tahrir al-Sham (HTS)—a group formerly associated with al-Qa‘ida—has created conditions for extended instability in Syria and could contribute to a resurgence of ISIS and other Islamist terror groups.",
+          23,
+        ),
+        evidence(
+          "current",
+          "Syria’s Government is focused on asserting control over the vast territory formerly controlled by the Kurdish-led Syrian Democratic Forces and advancing President Ahmad al-Shara’s goal of unifying Syria.",
+          30,
+        ),
+        evidence(
+          "previous",
+          "The group retains thousands of fighters and much of its underground infrastructure, and probably has used the ceasefire to reinforce and resupply its military and munitions stock so that it can fight again.",
+          25,
+        ),
+        evidence(
+          "current",
+          "HAMAS is degraded but has used the cease-fire with Israel to restore some of its capabilities and control over parts of Gaza.",
+          30,
+        ),
+        evidence(
+          "previous",
+          "Although weakened, Hizballah maintains the capability to target U.S. persons and interests in the region, worldwide, and—to a lesser extent—in the United States.",
+          25,
+        ),
+        evidence(
+          "current",
+          "Lebanese Hizballah’s decision to attack Israel on behalf of Iran has exposed the group to new military pressure from Israel at the same time that support from Iran appears uncertain going forward. The group had been trying to rebuild its military capabilities and revive its political influence in Lebanon, but renewed conflict with Israel almost certainly will further weaken the group and lead to internal debate about its future.",
+          31,
+        ),
+      ],
+      terms: [],
+      question: "Does the 2026 account of HAMAS restoring some capabilities confirm the 2025 judgment that it probably used the ceasefire to rebuild, or does it describe a different state of affairs?",
+      placeholder: false,
+      classification: "substantive",
+      topic: "Middle East: Syria, HAMAS and Hizballah",
+      dimensions: ["capabilities", "framing"],
+      previousAssessment:
+        "The report says the fall of President Bashar al-Asad's regime has created conditions for extended instability in Syria and could contribute to a resurgence of ISIS and other Islamist terror groups. It says HAMAS retains thousands of fighters and much of its underground infrastructure and probably has used the ceasefire to reinforce and resupply so that it can fight again, and that, although weakened, Hizballah maintains the capability to target U.S. persons and interests in the region, worldwide and, to a lesser extent, in the United States.",
+      currentAssessment:
+        "The report says Syria's government is focused on asserting control over the territory formerly controlled by the Kurdish-led Syrian Democratic Forces and advancing President Ahmad al-Shara's goal of unifying Syria. It says HAMAS is degraded but has used the cease-fire with Israel to restore some of its capabilities and control over parts of Gaza. It says Hizballah's decision to attack Israel on behalf of Iran has exposed the group to new military pressure while support from Iran appears uncertain, and that renewed conflict with Israel almost certainly will further weaken it.",
+      change:
+        "On HAMAS and Hizballah, both editions describe weakened groups. The 2025 text says what each retains; the 2026 text says what each has done since and what it now faces. On Syria, the 2025 text assesses the risks created by the regime's fall, and the 2026 text describes what the new government is doing.",
+      significance:
+        "Both editions assess the same actors, so this is a change in the assessment over time, not a new topic. A reader can check the 2025 expectation that HAMAS could fight again against the 2026 statement that it has restored some capabilities.",
+      reviewerNote:
+        "Draft. Compared 2025 pp. 23 and 25 with 2026 pp. 30 and 31. ISIS and al-Qa'ida in Syria (2026 p. 31) is part of the membership and reconstitution finding (added-3) and is not repeated here. The 2026 quotes are on pages that have a text layer in the dni.gov copy.",
+      findingStatus: "draft",
+    },
+    {
+      id: "added-9",
+      block: "added",
+      title: "Europe's defense spending, migration and integration",
+      summary:
+        "Europe was not found by text match as a subject of assessment in the 2025 report. The 2026 report has a Europe section that assesses European defense spending, national debt and slow growth, and the effects of large-scale migration, including Islamist radicalization within some immigrant communities.",
+      category: null,
+      quotes: [
+        evidence(
+          "current",
+          "European leaders have taken action to reverse decades of underinvestment in defense and national security and are increasing defense spending.",
+          25,
+        ),
+        evidence(
+          "current",
+          "In addition, many countries across the continent are contending with the effects of large-scale migration, to include Islamist radicalization within some immigrant communities.",
+          25,
+        ),
+      ],
+      terms: [],
+      question: "Is Europe a new subject of assessment in the 2026 report, or is the same ground covered in the 2025 report under Russia, NATO and terrorism?",
+      placeholder: false,
+      classification: "substantive",
+      topic: "Europe: migration, integration and defense spending",
+      dimensions: ["geography", "policy"],
+      previousAssessment:
+        "A section on Europe was not found by text match in the 2025 report, and its contents page (p. 3) lists none. Europe appears only in passing: European unity and Finland and Sweden joining NATO, in the Russia section (p. 22); insecurity among NATO Allies in Central, Eastern and Northern Europe as a risk of the war continuing (p. 19); and arrests of ISIS-K supporters in Europe (p. 6).",
+      currentAssessment:
+        "The 2026 report says the strength and resiliency of European countries have clear implications for U.S. interests and national security. It says European leaders have taken action to reverse decades of underinvestment in defense and are increasing defense spending, that much of Europe faces capacity limitations that inhibit robust security cooperation in the near term, that several EU members face mounting national debt and anemic growth, and that many countries are contending with the effects of large-scale migration, including Islamist radicalization within some immigrant communities.",
+      change:
+        "A new region is assessed. Its defense spending, capacity limits and migration are assessed in the 2026 report and were not found by text match in the 2025 report.",
+      significance:
+        "A reader looking for the report's view on European defense spending, migration or integration will find it only in the 2026 edition.",
+      reviewerNote:
+        "Searched pages 2 to 30 of the 2025 report (the text layer of the archive.dni.gov PDF; pages 1 and 31 are image-only covers with no text) for: defense spending, defence spending, European defense, immigrant, integration, assimilation, radicalization, Muslim Brotherhood, pension, demographic, migrant and EU. None was found by text match as an assessment of Europe. Hits that are about something else: defense spending once (p. 19, Russia's), demographic once (p. 16, China's leaders), migrant on pp. 4 and 8 (migration to the United States). Europe appears only in passing on pp. 6, 13, 15, 19, 22, 23 and 25. The 2025 contents page (p. 3) lists no Europe section. Both 2026 quotes are on p. 25, which has a text layer in the dni.gov copy.",
+      findingStatus: "draft",
+    },
+    {
+      id: "changed-25",
+      block: "changed",
+      title: "Africa as a region: jihadist expansion, critical minerals and disease",
+      summary:
+        "The 2025 edition discusses Africa inside its terrorism section: the ISIS spokesman hailing the group's Africa expansion, and al-Qa'ida expanding its territorial control in West Africa. The 2026 edition gives Africa its own regional section. It says Africa has increasingly become a focal point for the global Sunni jihadist movement, that China-based firms own more productive mines across Africa for five critical minerals than any other country, and that infectious diseases endemic to Africa continue to crop up in new regions and threaten to spill over.",
+      category: "scope",
+      quotes: [
+        evidence(
+          "previous",
+          "In 2024, the ISIS spokesman publicly hailed the group’s Africa expansion, highlighting the growing importance of the continent to the group.",
+          6,
+        ),
+        evidence(
+          "previous",
+          "In West Africa, al-Qa‘ida is expanding its territorial control by gaining inroads with civilians through the provision of services and intimidation, and is threatening urban centers in Burkina Faso and Mali",
+          7,
+        ),
+        evidence(
+          "current",
+          "Africa has increasingly become a focal point for the global Sunni jihadist movement, as al-Qa‘ida and ISIS have exploited weak governance and local conflicts to expand their areas of operation, heightening the threat to U.S. interests in the region and fueling instability.",
+          33,
+        ),
+        evidence(
+          "current",
+          "China-based firms own more productive mines across Africa for five critical minerals—bauxite, cobalt, graphite, lithium, and manganese",
+          32, "mirror",
+        ),
+        evidence(
+          "current",
+          "Infectious diseases endemic to Africa, such as Ebola and Mpox, continue to crop up in new regions on the continent and threaten to spill over.",
+          32, "mirror",
+        ),
+      ],
+      terms: [],
+      question: "Is the 2026 Africa section a change in what the report assesses, or a change in where the same assessments are placed?",
+      placeholder: false,
+      classification: "substantive",
+      topic: "Africa",
+      dimensions: ["geography", "economic"],
+      previousAssessment:
+        "The 2025 report assesses al-Qa'ida and ISIS activity in Africa within its terrorism discussion: ISIS-Somalia has doubled in size, ISIS-West Africa remains the largest branch, ISIS-Sahel is expanding into coastal West Africa, and al-Qa'ida is expanding its territorial control in West Africa and threatening urban centers in Burkina Faso and Mali. A section on Africa was not found by text match in the 2025 report, and its contents page (p. 3) lists none.",
+      currentAssessment:
+        "The 2026 report has an Africa section. It says African governments will use their wealth in critical minerals to seek partnerships, that China-based firms own more productive mines across Africa for five critical minerals than any other country, that infectious diseases such as Ebola and Mpox continue to crop up in new regions and threaten to spill over, and that al-Qa'ida and ISIS have exploited weak governance and local conflicts to expand their areas of operation.",
+      change:
+        "The jihadist assessment continues across both editions. The 2026 edition adds a regional frame and two topics that were not found by text match in the 2025 report: critical minerals and the spillover of infectious disease.",
+      significance:
+        "The 2026 report ties the minerals to advanced weapon and computer processing technology, areas in which it says China is seeking to become a global leader. That is a technology-competition point, not a terrorism one.",
+      reviewerNote:
+        "Searched pages 2 to 30 of the 2025 report (pages 1 and 31 are image-only covers) for critical mineral, cobalt, lithium, bauxite, graphite, manganese, Ebola, Mpox, infectious, spillover and spill over. None was found by text match. Disease appears twice, both on p. 14, about the origin of COVID-19. Africa appears on pp. 6 and 7 (terrorism), p. 17 (South Africa, in the BRICS group) and p. 23 (Iran's ties to African states). The 2025 contents page (p. 3) lists no Africa section. The coverage row currently says added; this finding is filed as changed because both editions assess jihadist activity in Africa, the same reasoning Mike gave for moving added-4 to changed-21. Both 2026 quotes on p. 32 have no text layer in the dni.gov copy, so they cite the Senate Select Committee copy.",
+      findingStatus: "draft",
+    },
+    {
+      id: "added-10",
+      block: "added",
+      title: "India-Pakistan nuclear risk and Pakistan-Taliban clashes",
+      summary:
+        "India-Pakistan relations were not found by text match in the 2025 report, which mentions Pakistan only as the target of Tehrik-e-Taliban attacks. The 2026 report has a South Asia section that assesses India-Pakistan relations as a risk for nuclear conflict, reports fighting between the Afghan Taliban and Pakistan, and says Pakistan continues to develop increasingly sophisticated missile technology.",
+      category: null,
+      quotes: [
+        evidence(
+          "current",
+          "India–Pakistan relations remain a risk for nuclear conflict given past conflicts where these two nuclear states squared off, creating the danger of escalation.",
+          24, "mirror",
+        ),
+        evidence(
+          "current",
+          "President Trump’s intervention deescalated the most recent nuclear tensions, and we assess that neither country seeks to return to open conflict, but that conditions exist for terrorist actors to continue to create catalysts for crises.",
+          24, "mirror",
+        ),
+        evidence(
+          "current",
+          "On 26 February, the Afghan Taliban launched strikes against Pakistani military positions along their shared border, claiming retaliation for prior Pakistani airstrikes. Pakistan responded within hours by bombing Afghan border provinces and the capital Kabul—the first time Pakistan has struck Afghanistan’s urban centers.",
+          25,
+        ),
+        evidence(
+          "current",
+          "Pakistan continues to develop increasingly sophisticated missile technology that provides its military the means to develop missile systems with the capability to strike targets beyond South Asia, and if these trends continue, ICBMs that would threaten the U.S.",
+          25,
+        ),
+      ],
+      terms: [],
+      question: "Does the 2026 report assess a South Asia risk that the 2025 report did not address, or one it addressed under another heading?",
+      placeholder: false,
+      classification: "substantive",
+      topic: "India-Pakistan nuclear tensions and the Taliban",
+      dimensions: ["geography", "likelihood"],
+      previousAssessment:
+        "India-Pakistan relations and Pakistan-Afghanistan relations were not found by text match in the 2025 report. Pakistan appears once, on p. 7, as the target of Tehrik-e-Taliban (TTP) operations, and anti-India groups, including Lashkar-e Tayyiba, are named once on the same page as a concern because of their historical links with al-Qa'ida.",
+      currentAssessment:
+        "The 2026 report says India-Pakistan relations remain a risk for nuclear conflict given past conflicts, and that the terrorist attack near Pahalgam demonstrated the dangers of terrorist attacks sparking conflict. It credits a U.S. intervention with deescalating the most recent tensions and assesses that neither country seeks to return to open conflict but that conditions exist for terrorist actors to create catalysts for crises. It reports that the Afghan Taliban struck Pakistani military positions on 26 February and that Pakistan responded by bombing Afghan border provinces and Kabul, the first time Pakistan has struck Afghanistan's urban centers, and that Pakistan continues to develop increasingly sophisticated missile technology with the capability to strike targets beyond South Asia and, if these trends continue, ICBMs that would threaten the U.S.",
+      change:
+        "A new regional assessment: a nuclear-conflict risk between two named states, fighting between the Taliban and Pakistan, and Pakistan's missile development.",
+      significance:
+        "A reader looking for the report's view on India-Pakistan risk or the Pakistan-Taliban fighting will find it only in the 2026 edition.",
+      reviewerNote:
+        "Searched pages 2 to 30 of the 2025 report (pages 1 and 31 are image-only covers) for India-Pakistan, India and Pakistan, Kashmir, Pahalgam, nuclear conflict, Pakistan, Taliban, Afghan, India and Lashkar. Not found by text match: India-Pakistan, India and Pakistan, Kashmir, Pahalgam, nuclear conflict. Found, but about something else: Pakistan once (p. 7, TTP targets the Pakistani government), Taliban once (p. 7, inside Tehrik-e-Taliban), Afghan once (p. 6, an Afghan national arrested for planning an election day attack in the United States), India on p. 6 (fentanyl precursors), p. 7 (anti-India groups) and p. 17 (BRICS). The existing coverage note says the 2025 edition mentions the Taliban and Pakistan only in the North Korea and Russia sections; the text search shows the hits are on p. 7, in the terrorism section, so that note should be corrected. ISIS-K and South Asia stays an unchanged row and is not repeated here. The 2026 quotes on p. 24 have no text layer in the dni.gov copy, so they cite the Senate Select Committee copy; the p. 25 quotes are in both copies.",
+      findingStatus: "draft",
+    },
+    {
+      id: "added-11",
+      block: "added",
+      title: "Venezuela and Latin America as a regional assessment",
+      summary:
+        "The 2025 report discusses the Western Hemisphere through drug trafficking and migration, and names Venezuela only among the nationalities most frequently encountered at the U.S.-Mexico border. The 2026 report has a Western Hemisphere section that assesses Venezuela's government after the arrest of Nicolas Maduro, expects hotspots of volatility across Latin America and the Caribbean, and says China, Russia and Iran are seeking to sustain engagement in the region.",
+      category: null,
+      quotes: [
+        evidence(
+          "current",
+          "Venezuela continues to struggle with many of these dynamics, but since the arrest of Nicolas Maduro—who led a corrupt, authoritarian government—we have seen a willingness on the part of the Venezuelan Government to cooperate with the U.S. to open up its economy and develop the country’s abundant oil and natural gas extraction capability.",
+          20,
+        ),
+        evidence(
+          "current",
+          "Latin America and the Caribbean almost certainly will see hotspots of volatility during the coming year, which have the potential to undermine or distract countries, particularly U.S. partners, from improving living conditions, tackling illicit drug flows, and warding off foreign influence.",
+          20,
+        ),
+        evidence(
+          "current",
+          "China, Russia, and Iran are seeking to sustain economic, political, and military engagement with Latin America that may conflict with U.S. interests in the region.",
+          20,
+        ),
+      ],
+      terms: [],
+      question: "Is Latin America a new subject of assessment in the 2026 report, beyond the drug and migration topics both editions cover?",
+      placeholder: false,
+      classification: "substantive",
+      topic: "Western Hemisphere: Venezuela and Latin America",
+      dimensions: ["geography", "economic"],
+      previousAssessment:
+        "The 2025 report covers the Western Hemisphere only through drug trafficking (p. 5) and migration (p. 8). Venezuela appears once, on p. 8, among the nationalities most frequently encountered at the U.S.-Mexico border. An assessment of Venezuela's government, of Latin American economies or of foreign powers' engagement in the region was not found by text match.",
+      currentAssessment:
+        "The 2026 report says Venezuela continues to struggle with the region's dynamics, but since the arrest of Nicolas Maduro its government has shown a willingness to cooperate with the U.S. to open up its economy and develop its oil and natural gas extraction capability, and has released some political prisoners as part of an amnesty program. It says Latin America and the Caribbean almost certainly will see hotspots of volatility, that the review of the U.S.-Mexico-Canada Agreement almost certainly will increase uncertainty among Latin American economies, and that China, Russia and Iran are seeking to sustain economic, political and military engagement in the region that may conflict with U.S. interests.",
+      change:
+        "A new region is assessed beyond drugs and migration: Venezuela's government after Maduro's arrest, regional volatility, and the engagement of China, Russia and Iran.",
+      significance:
+        "A reader looking for the report's view on Venezuela, trade uncertainty in Latin America or foreign engagement there will find it only in the 2026 edition.",
+      reviewerNote:
+        "Searched pages 2 to 30 of the 2025 report (pages 1 and 31 are image-only covers) for Venezuela, Maduro, Latin America, Caribbean, USMCA, Cuba, Nicaragua, Western Hemisphere, amnesty, political prisoner and hotspots of volatility. Not found by text match: Maduro, Latin America, Caribbean, USMCA, Cuba, amnesty, political prisoner, hotspots of volatility. Found, but about something else: Venezuela once (p. 8, nationalities at the border), Nicaragua twice (p. 8, visa rules and migration), Western Hemisphere on p. 5 (drug trafficking) and p. 8 (migration). Drug trafficking and migration are already covered by the illegal drugs rows and changed-4 and are not repeated here. All three 2026 quotes are on p. 20, which has a text layer in the dni.gov copy.",
       findingStatus: "draft",
     },
   ],
@@ -1448,10 +1755,100 @@ const ataDraftPage: ChangePage = {
       title: "Quantum computing and encryption",
       quote: evidence(
         "current",
-        "The emergence of a cryptographically relevant quantum computer (CRQC), which no country has yet to build, threatens the encryption underpinning secure online transactions and communication.",
+        "CRQC could break the current encryption methods used to protect sensitive finance, health care, and government information, leading to a compromise in the confidentiality and integrity of the information.",
         13,
       ),
-      reading: null,
+      reading: {
+        text: "Quantum has moved from a footnote to a named threat. The 2025 report mentions quantum only once, in a list of Chinese tech priorities. The 2026 report treats it as a direct risk to the encryption that protects finance, health care and government data, even though no one has built the machine yet. We expect later editions to keep it on the list and get more specific. Anyone holding sensitive data that has to stay secret for years should start moving to quantum-resistant encryption now, not wait for a date the report itself calls unclear.",
+        approved: true,
+        approvedBy: "Mike Valdes",
+        approvedOn: "2026-12-11",
+      },
+      placeholder: false,
+    },
+    {
+      id: "impacts-2",
+      kind: "risk",
+      title: "Russia and the risk of escalation",
+      quote: evidence(
+        "current",
+        "The most dangerous threat posed by Russia to the U.S. is an escalatory spiral in an ongoing conflict such as Ukraine or a new conflict that led to direct hostilities, including nuclear exchanges.",
+        26,
+      ),
+      reading: {
+        text: "The report calls an escalatory spiral the most dangerous thing Russia poses to the U.S., and we think that is the right place to put it. The risk was already in the 2025 report, and the 2026 report says the war's continuation increases it. We expect later editions to keep it first and to name more concrete triggers, because the report already cites Russian sabotage in Europe and nuclear threats as evidence. Plan for escalation as a real possibility, not a remote one.",
+        approved: true,
+        approvedBy: "Mike Valdes",
+        approvedOn: "2026-12-11",
+      },
+      placeholder: false,
+    },
+    {
+      id: "impacts-3",
+      kind: "risk",
+      title: "Terrorism inspired by Iran after Khamenei's death",
+      quote: evidence(
+        "current",
+        "Prominent Shia religious leaders in Iran issued religious decrees calling to avenge Khamenei, which is likely to inspire at least some individuals to seek to conduct terrorist activities against U.S. targets worldwide.",
+        10,
+      ),
+      reading: {
+        text: "The most useful point here is who the risk comes from. Calls to avenge Khamenei are religious decrees, the kind of message that reaches individuals more easily than organized teams, and the same report says U.S.-based lone offenders are the most likely terrorist attack scenario in the Homeland. It also says Iran has proven capable of lethal operations against Americans and probably will try again if the current government stays in power and can rebuild, and that Tehran almost certainly will seek revenge for Khamenei's death if the regime survives. We expect this to be a standing risk in the next edition, framed around inspired individuals as well as directed plots, for as long as the regime survives. Security planning for U.S. targets should cover both.",
+        approved: true,
+        approvedBy: "Mike Valdes",
+        approvedOn: "2026-12-11",
+      },
+      placeholder: false,
+    },
+    {
+      id: "impacts-4",
+      kind: "impact",
+      title: "AI already in use in war",
+      quote: evidence(
+        "current",
+        "In the defense industry, AI has already been employed in recent conflicts to influence targeting and streamline decisionmaking, marking a significant shift in the nature of modern warfare.",
+        12,
+      ),
+      reading: {
+        text: "The word that matters is \"already.\" The report states that AI has been used in recent conflicts to influence targeting and streamline decisionmaking, and calls that a significant shift in the nature of modern warfare. Next to its other AI points, that China is the most capable competitor and aims to displace the U.S. as the global AI leader by 2030, and that AI autonomy carries risks that need careful human engineering before broad deployment, we read this as the report treating AI as an operational issue, not only a competitiveness one. We expect the next edition to tie AI more closely to specific conflicts and to cyber operations, which the report already says AI could influence. Anyone building or buying AI for high-stakes decisions should expect human control to be the question they get asked.",
+        approved: true,
+        approvedBy: "Mike Valdes",
+        approvedOn: "2026-12-11",
+      },
+      placeholder: false,
+    },
+    {
+      id: "impacts-5",
+      kind: "risk",
+      title: "Growing weapons of mass destruction threats",
+      quote: evidence(
+        "current",
+        "The range of WMD threats to the U.S. will grow as states create more diverse use options and delivery systems that could reduce the threshold for use, circumvent U.S. missile defenses, or evade detection.",
+        18,
+      ),
+      reading: {
+        text: "This is the report's broadest statement on WMD threats, and it points one way: more weapons, more ways to deliver them, and less warning. The 2026 report projects the missile threats to the Homeland growing to more than 16,000 by 2035 from more than 3,000 now, says countries without WMD may choose to pursue them as global norms deteriorate, and says China and Russia are developing nuclear-capable systems meant to bypass U.S. missile defenses. We expect later editions to keep widening this section, with missile defense and arms control in the foreground. Readers should treat the direction of travel as the finding: each edition is more likely to add to this list than to shorten it.",
+        approved: true,
+        approvedBy: "Mike Valdes",
+        approvedOn: "2026-12-11",
+      },
+      placeholder: false,
+    },
+    {
+      id: "impacts-6",
+      kind: "risk",
+      title: "Dual-use biotechnology and biological threats",
+      quote: evidence(
+        "current",
+        "Advances in dual-use biotechnology—including bioinformatics, synthetic biology, nanotechnology, and genomic editing—could lead to novel biological threats or raise the potential for biological safety events resulting in the unintentional release of pathogens.",
+        19,
+      ),
+      reading: {
+        text: "Biotechnology has changed roles in this report. In 2025 it sat in the China profile, where the report assessed Beijing's collection of health and genetic data. In 2026, biotechnology has been broadened and placed in the WMD section, as dual-use technology, from synthetic biology to genomic editing, that could lead to novel biological threats or an accidental release of pathogens. We read that as the report treating biotechnology as a weapons-safety problem, and a hard one: it also says dual-use technologies make it harder for the Intelligence Community to collect on and detect weapons development. We expect later editions to keep biotechnology in the WMD frame and to name more specific technologies as they mature. Labs and companies working in synthetic biology or genomic editing should expect scrutiny to focus on the technology itself, not on one country.",
+        approved: true,
+        approvedBy: "Mike Valdes",
+        approvedOn: "2026-12-11",
+      },
       placeholder: false,
     },
   ],
@@ -1484,10 +1881,10 @@ const ataDraftPage: ChangePage = {
     { topic: "Proliferation to non-WMD states", previousPages: [], currentPages: [17], result: "added", itemId: "added-6", reviewed: true },
     { topic: "Russia and arms control", previousPages: [], currentPages: [19], result: "added", itemId: "added-7", reviewed: true },
     { topic: "Missile defense and the Golden Dome", previousPages: [], currentPages: [11], result: "added", itemId: "added-8", reviewed: true },
-    { topic: "COVID-19 origins", previousPages: [14, 15], currentPages: [], result: "dropped", itemId: "dropped-1", reviewed: false, note: "The 2025 judgment on the cause of the pandemic is not in the 2026 text. Searched all 34 pages. A person should confirm before this is read as a removal." },
-    { topic: "Malign influence activities", previousPages: [15, 20, 26], currentPages: [27], result: "dropped", itemId: "dropped-2", reviewed: false, note: "The per-actor assessment is not in the 2026 text; influence operations appear once, inside a list of Russia's gray zone tools. Searched all 34 pages. A person should confirm before this is read as a removal." },
+    { topic: "COVID-19 origins", previousPages: [14, 15], currentPages: [], result: "dropped", itemId: "dropped-1", reviewed: true, note: "The 2025 judgment on the cause of the pandemic was not found by text match in the 2026 text. Searched all 34 pages, using the Senate Select Committee copy for the pages with no text layer in the dni.gov copy. Reviewed and approved by Mike Valdes in the ATA 2025 to 2026 card review (final summary, Dec 11, 2026)." },
+    { topic: "Malign influence activities", previousPages: [15, 20, 26], currentPages: [27], result: "dropped", itemId: "dropped-2", reviewed: true, note: "The per-actor malign influence assessment was not found by text match in the 2026 text; influence operations appear once, inside a list of Russia's gray zone tools. Searched all 34 pages, using the Senate Select Committee copy for the pages with no text layer in the dni.gov copy. Reviewed and approved by Mike Valdes in the ATA 2025 to 2026 card review (final summary, Dec 11, 2026)." },
     { topic: "China economic espionage", previousPages: [13], currentPages: [21], result: "changed", itemId: "changed-22", reviewed: true, note: "The 2025 intellectual property assessment and its figures are not in the 2026 text. The 2026 text carries a general cyber espionage capability statement on page 21, which has no text layer in the dni.gov PDF." },
-    { topic: "China biotechnology and genetic data", previousPages: [13], currentPages: [], result: "dropped", itemId: "dropped-4", reviewed: false, note: "The 2025 assessment of health and genetic data as a national strategic resource is not in the 2026 text. Searched all 34 pages. A person should confirm before this is read as a removal." },
+    { topic: "China biotechnology and genetic data", previousPages: [13], currentPages: [], result: "dropped", itemId: "dropped-4", reviewed: true, note: "The 2025 assessment of health and genetic data as a national strategic resource was not found by text match in the 2026 text. Searched all 34 pages, using the Senate Select Committee copy for the pages with no text layer in the dni.gov copy. Reviewed and approved by Mike Valdes in the ATA 2025 to 2026 card review (final summary, Dec 11, 2026)." },
     { topic: "Illegal drugs: Mexico-based groups", previousPages: [5, 6], currentPages: [5, 6], result: "unchanged", reviewed: true },
     { topic: "Illegal drugs: Colombia-based groups", previousPages: [6], currentPages: [6], result: "unchanged", reviewed: true },
     { topic: "Transnational gangs and human trafficking", previousPages: [7, 8, 9], currentPages: [6, 7], result: "unchanged", reviewed: true },
@@ -1508,42 +1905,57 @@ const ataDraftPage: ChangePage = {
     { topic: "North Korea: nuclear program", previousPages: [27, 28], currentPages: [18, 24], result: "unchanged", reviewed: true },
     { topic: "Chemical and biological weapons", previousPages: [21, 26, 28], currentPages: [18, 19], result: "unchanged", reviewed: true },
     { topic: "Nuclear modernization", previousPages: [14, 21, 27], currentPages: [18], result: "unchanged", reviewed: true },
-    { topic: "Middle East: Iran, Israel and the region", previousPages: [23, 24], currentPages: [29, 30, 31, 32], result: "changed", reviewed: false, note: "Both editions assess the Middle East conflict. The 2026 text adds Operation Epic Fury, the death of Khamenei and the stated intent to retaliate. Not yet written up as a finding; a person should decide whether it belongs in the v1 scope." },
-    { topic: "Middle East: Syria, HAMAS and Hizballah", previousPages: [24, 25], currentPages: [30, 31], result: "changed", reviewed: false, note: "Both editions assess the same groups. The 2026 text adds the peace plan for Gaza and the ceasefire HAMAS has used to restore capabilities. Not yet written up as a finding." },
-    { topic: "Europe: migration, integration and defense spending", previousPages: [], currentPages: [25, 26], result: "added", reviewed: false, note: "The 2025 edition has no Europe section. The 2026 text assesses European defense spending, migration, integration and Islamist radicalization. Not yet written up as a finding." },
-    { topic: "Africa", previousPages: [7, 8], currentPages: [32, 33], result: "added", reviewed: false, note: "The 2025 edition covers Africa through al-Qaida and ISIS branches; the 2026 edition gives Africa its own section and adds critical minerals and infectious disease spillover. Not yet written up as a finding." },
-    { topic: "India-Pakistan nuclear tensions and the Taliban", previousPages: [], currentPages: [24, 25], result: "added", reviewed: false, note: "The 2025 edition mentions the Taliban and Pakistan only in the North Korea and Russia sections. The 2026 text assesses the Pahalgam attack, Pakistani strikes on Afghan cities and Pakistan's missile development. Not yet written up as a finding." },
-    { topic: "Western Hemisphere: Venezuela and Latin America", previousPages: [], currentPages: [20], result: "added", reviewed: false, note: "The 2025 edition does not assess Latin American economies or the arrest of Maduro. Not yet written up as a finding." },
-    { topic: "Iran: internal fragility", previousPages: [23], currentPages: [32, 33], result: "changed", reviewed: false, note: "Both editions assess Iran's economic strain and the risk of domestic unrest; the 2026 text adds a stated intent to seek revenge if the regime survives. Not yet written up as a finding." },
+    { topic: "Middle East: Iran, Israel and the region", previousPages: [24, 25], currentPages: [29, 30, 31, 32], result: "changed", itemId: "changed-23", reviewed: true },
+    { topic: "Middle East: Syria, HAMAS and Hizballah", previousPages: [23, 25], currentPages: [30, 31], result: "changed", itemId: "changed-24", reviewed: true },
+    { topic: "Europe: migration, integration and defense spending", previousPages: [], currentPages: [25, 26], result: "added", itemId: "added-9", reviewed: true },
+    { topic: "Africa", previousPages: [6, 7], currentPages: [32, 33], result: "changed", itemId: "changed-25", reviewed: true },
+    { topic: "India-Pakistan nuclear tensions and the Taliban", previousPages: [], currentPages: [24, 25], result: "added", itemId: "added-10", reviewed: true },
+    { topic: "Western Hemisphere: Venezuela and Latin America", previousPages: [], currentPages: [20], result: "added", itemId: "added-11", reviewed: true },
+    { topic: "Iran: internal fragility", previousPages: [22, 23], currentPages: [19, 32], result: "unchanged", reviewed: true, note: "Both editions carry nearly the same judgment: the economic, political and societal seeds of popular discontent could threaten further domestic strife akin to earlier protests, the economy is beset by low growth, exchange rate volatility and high inflation, and these trends probably will continue for the foreseeable future absent sanctions relief (2025 p. 23, 2026 p. 32). The 2026 text updates the earlier protests to 2022, 2023 and 2025-2026, adds that the economy exacerbates the population's discontent, and adds government mismanagement, high-level corruption, low voter turnout and cynicism about peaceful political change. These are updates to the same judgment, so no finding is published. The stated intent to seek revenge for Khamenei's death is about Iran's external intent, not internal fragility." },
     { topic: "Terrorist group membership and reconstitution", previousPages: [6, 7], currentPages: [10, 31], result: "changed", itemId: "added-3", reviewed: true },
   ],
   reviewStatus: "reviewed",
 };
 
+// The FBI IC3 2023 to 2024 comparison, rebuilt with the comparative analysis protocol in
+// AGENTS.md (roadmap M2-2). Every quote below was checked against the text layer of the official
+// PDFs: the 2023 edition (34 pages) and the 2024 edition (47 pages). Both PDFs have a text layer on
+// every page, and the PDF page indexes match the printed page numbers, so the page number on each
+// quote is the page the quote is printed on.
+//
+// Findings are classified: "substantive" where the assessment itself changed, "structural" where
+// only the organization, terminology or presentation changed. The page stays `draft` until a person
+// has checked it. Our Take stays unpublished: it renders only with Mike's
+// approval.
+//
+// Table rows are quoted with the column spacing collapsed to single spaces. The words, numbers and
+// punctuation are as printed. The full review output, including the coverage audit and the open
+// questions, is in docs/reviews/ic3-2023-2024-review.md.
 const ic3_2024DraftPage: ChangePage = {
   editionId: "fbi-ic3-2024",
-  themes: ["fraud-and-scams", "ransomware"],
-  summary: "The 2024 report records slightly fewer complaints than 2023 but substantially higher reported losses, while investment fraud remains the costliest crime category.",
+  themes: ["fraud-and-scams", "ransomware", "critical-infrastructure"],
+  summary:
+    "The 2024 report records fewer complaints than 2023 but higher reported losses, and it publishes fraud and cyber-threat totals that were not found by text match in the 2023 report.",
   topChanges: [
     {
       kind: "changed",
-      title: "Complaints decline while reported losses rise",
-      text: "The 2024 report reports 859,532 complaints and $16.6 billion in losses, compared with 880,418 complaints and $12.5 billion in losses for 2023.",
+      title: "Complaints fall while reported losses rise",
+      text: "The 2024 report records 859,532 complaints and $16.6 billion in losses, and its p. 4 graphic labels the loss figure '33% Increase in Losses from 2023'. The 2023 report records 880,418 complaints and potential losses exceeding $12.5 billion.",
       anchor: "changed-1",
       placeholder: false,
     },
     {
       kind: "changed",
-      title: "Investment fraud becomes more costly",
-      text: "The 2024 report lists $6.570 billion in investment-fraud losses, compared with $4.57 billion in the 2023 report.",
+      title: "Investment fraud stays the costliest category",
+      text: "The 2024 report lists $6,570,639,864 in investment-fraud losses and 47,919 complaints. The 2023 report lists $4,570,275,683 and 39,570.",
       anchor: "changed-2",
       placeholder: false,
     },
     {
       kind: "changed",
-      title: "Ransomware complaints decline but remain impactful",
-      text: "The 2024 report lists 2,705 ransomware complaints and $12.473 million in adjusted losses, compared with more than 2,825 complaints and $59.6 million in reported losses for 2023.",
-      anchor: "changed-3",
+      title: "Complainants aged 60 and older account for the most complaints and the most losses",
+      text: "The 2024 report lists 147,127 complaints and $4.8 billion in losses for complainants aged 60 and older. The 2023 report lists 101,068 complaints and $3.4 billion in losses.",
+      anchor: "changed-14",
       placeholder: false,
     },
   ],
@@ -1551,8 +1963,9 @@ const ic3_2024DraftPage: ChangePage = {
     {
       id: "changed-1",
       block: "changed",
-      title: "Complaint count and reported losses move in different directions",
-      summary: "The 2024 report reports 859,532 complaints and $16.6 billion in losses. The 2023 report reports 880,418 complaints and $12.5 billion in losses.",
+      title: "Complaint count and reported losses move in opposite directions",
+      summary:
+        "The 2024 report records 859,532 complaints and $16.6 billion in losses, and its p. 4 graphic labels the loss figure '33% Increase in Losses from 2023'. The 2023 report records 880,418 complaints and potential losses exceeding $12.5 billion.",
       category: "numbers",
       quotes: [
         evidence(
@@ -1560,59 +1973,855 @@ const ic3_2024DraftPage: ChangePage = {
           "In 2023, IC3 received a record number of complaints from the American public: 880,418 complaints were registered, with potential losses exceeding $12.5 billion.",
           3,
         ),
-        evidence(
+        withNote(evidence("current", "In 2024, complaints totaled 859,532, with losses of $16.6 billion, representing a 33 percent increase from 2023.", 4), "Footnote text that describes the p. 4 graphic"),
+        imageEvidence(
           "current",
-          "In 2024, complaints totaled 859,532, with losses of $16.6 billion, representing a 33 percent increase from 2023.",
+          "33% Increase in Losses from 2023",
           4,
+          "Graphic label on p. 4, printed as an image, so it is not in the PDF text layer. Checked by eye on the page.",
         ),
       ],
       terms: [],
-      question: "How should the lower complaint count be read alongside higher reported losses and IC3's warning that the figures are conservative?",
+      question:
+        "How should a lower complaint count and a higher reported loss total be read side by side, given that IC3 describes its own figures as conservative?",
       placeholder: false,
+      classification: "substantive",
+      topic: "Overall complaints and reported losses",
+      dimensions: ["scale"],
+      previousAssessment:
+        "The 2023 introduction reports a record number of complaints for the year and calls the figures conservative, noting that only about 20% of one ransomware group's victims reported to law enforcement.",
+      currentAssessment:
+        "The 2024 report records fewer complaints than 2023 and a larger loss total. Its p. 4 graphic labels the loss figure '33% Increase in Losses from 2023'.",
+      change:
+        "The complaint count falls by 20,886* and the reported loss total rises by about $4.1 billion*. The 2024 introduction presents the loss figure as a record and notes that fraud represented the bulk of reported losses. * Our calculation from the printed figures; the report does not state it.",
+      significance:
+        "The two headline numbers a reader takes from this report move in opposite directions, so the year-over-year story depends on which one is read.",
+      numericNote:
+        "Unit: complaints filed with IC3 and losses as reported in the complaint. Denominator: none; both are totals for the calendar year. Window: 2023 against 2024. Definition: complaint-based, self-reported by victims; the 2023 figure is described as potential losses and the 2024 figure as losses. IC3 states the figures are conservative and not a count of real-world crime.",
+      reviewerNote:
+        "The 2024 introduction on p. 3 gives the loss figure and the record framing; the complaint and loss totals are on p. 4. The 33 percent is printed on p. 4 in a graphic labelled 'Increase in Losses from 2023' and again in the footnote under it, which says 'a 33 percent increase from 2023'. The graphic text is an image, so the quote check cannot read it; it was checked by eye on the rendered page. Our check*: $16.6 billion against $12.5 billion is +32.8%*, consistent with 33 percent, but the 2023 figure is described as potential losses and the 2024 figure as losses. Both editions warn that complaints can be duplicates and that counts do not equal the number of people filing. * Our calculation from the printed figures; the report does not state it.",
+      findingStatus: "draft",
+      quoteLayout: "rows",
     },
     {
       id: "changed-2",
       block: "changed",
-      title: "Investment-fraud reported losses increase",
-      summary: "The 2024 report lists $6,570,639,864 in investment-fraud losses. The 2023 report describes investment-fraud losses of $4.57 billion.",
+      title: "Investment fraud reported losses and complaints increase",
+      summary:
+        "The 2024 report lists 47,919 investment-fraud complaints and $6,570,639,864 in losses. The 2023 report lists 39,570 complaints and $4,570,275,683 in losses.",
       category: "numbers",
       quotes: [
-        evidence(
-          "previous",
-          "The past year, investment fraud was once again the costliest type of crime tracked by IC3. Losses to investment scams rose from $3.31 billion in 2022 to $4.57 billion in 2023.",
-          12,
-        ),
-        evidence("current", "Investment               $6,570,639,864", 10),
+        tableEvidence("previous", "Investment 39,570", 20, "2023 complaint table"),
+        tableEvidence("current", "Investment 47,919", 18, "2024 column, three-year complaint table"),
+        tableEvidence("previous", "Investment $4,570,275,683", 21, "2023 loss table"),
+        tableEvidence("current", "Investment $6,570,639,864", 19, "2024 column, three-year loss table"),
       ],
       terms: [],
-      question: "What does the increase mean for the share of overall reported losses attributed to investment fraud?",
+      question:
+        "Should the page carry the share of total reported losses that investment fraud accounts for, or keep the comparison to the category totals the reports publish?",
       placeholder: false,
+      classification: "substantive",
+      topic: "Investment fraud",
+      dimensions: ["scale"],
+      previousAssessment:
+        "The 2023 introduction states that investment fraud was once again the costliest type of crime tracked by IC3, and the 2023 loss table records $4,570,275,683 across 39,570 complaints.",
+      currentAssessment:
+        "The 2024 loss table records $6,570,639,864 across 47,919 complaints, the largest loss total in the 2024 table.",
+      change:
+        "Both the complaint count and the loss total for investment fraud rise. The category holds its place as the largest reported loss category in both editions.",
+      significance:
+        "Investment fraud is the largest line in the loss table, so its movement sets the shape of the year-over-year loss total.",
+      numericNote:
+        "Unit: complaints and adjusted losses in US dollars as recorded in the crime-type loss table. Denominator: none; category totals. Window: 2023 against 2024. Sources: the 2023 extracts are from the 2023 crime-type tables (pp. 20 and 21); the 2024 extracts are the 2024 column of the 2024 three-year tables (pp. 18 and 19). Definition: the crime type as assigned by IC3 analysts during complaint review. The 2023 narrative rounds the same figure to $4.57 billion.",
+      reviewerNote:
+        "The 2024 three-year table repeats the 2023 figure, and the same 2023 value was checked against the 2023 edition's own table on p. 21. The 2023 narrative on p. 12 gives the rounded form of the figure.",
+      findingStatus: "draft",
+      quoteLayout: "rows",
     },
     {
       id: "changed-3",
       block: "changed",
-      title: "Ransomware complaints and reported-loss measures change",
-      summary: "The 2024 report lists 2,705 ransomware complaints and $12,473,156 in adjusted losses. The 2023 report reports more than 2,825 ransomware complaints and $59.6 million in reported losses.",
+      title: "Cryptocurrency-related investment fraud losses increase",
+      summary:
+        "The 2023 report says investment fraud with a reference to cryptocurrency reached $3.96 billion. The 2024 report's cryptocurrency-investment panel reports $5.8 billion in losses across 41,557 complaints.",
       category: "numbers",
       quotes: [
         evidence(
           "previous",
-          "In 2023, ransomware incidents continued to be impactful and costly. After a brief downturn in 2022, ransomware incidents were again on the rise with over 2,825 complaints. Reported losses rose 74%, from $34.3 million to $59.6 million.",
-          13,
+          "investment fraud with a reference to cryptocurrency rose from $2.57 billion in 2022 to $3.96 billion in 2023, an increase of 53%",
+          12,
         ),
-        evidence("current", "Ransomware                          2,705     4,144     6,183", 18),
-        evidence("current", "Ransomware *                                    $12,473,156", 10),
+        chartEvidence(
+          "current",
+          "41,557 Complaints; $5.8 Billion in Losses",
+          36,
+          "2024 cryptocurrency investment panel",
+        ),
+        chartEvidence(
+          "current",
+          "29% Increase in Complaints from 2023",
+          36,
+          "2024 cryptocurrency investment panel",
+        ),
+        chartEvidence(
+          "current",
+          "47% Increase in Losses from 2023",
+          36,
+          "2024 cryptocurrency investment panel",
+        ),
       ],
       terms: [],
-      question: "Can the 2023 and 2024 loss figures be compared directly when the reports use related but different loss measures?",
+      question:
+        "Do the two editions count cryptocurrency-related investment fraud on the same basis, given that the 2023 report describes investment fraud with a reference to cryptocurrency and the 2024 report labels a Cryptocurrency Investment panel?",
       placeholder: false,
+      classification: "substantive",
+      topic: "Cryptocurrency investment fraud",
+      dimensions: ["scale"],
+      previousAssessment:
+        "The 2023 investment section describes investment fraud with a reference to cryptocurrency as rising from $2.57 billion in 2022 to $3.96 billion in 2023, a 53 percent increase.",
+      currentAssessment:
+        "The 2024 report gives cryptocurrency investment fraud its own section with a panel reporting 41,557 complaints and $5.8 billion in losses, a stated 47 percent increase in losses from 2023.",
+      change:
+        "The reported loss total for cryptocurrency-related investment fraud is larger in the 2024 edition: $3.96 billion in the 2023 report and $5.8 billion in the 2024 report. That is a 46.5 percent* rise, which rounds to the 47 percent the 2024 panel states. * Our calculation from the printed figures; the report does not state it. The two editions describe the category in different words, so their inclusion rules are not shown to be identical.",
+      significance:
+        "Cryptocurrency fraud is one of the two areas the 2024 report gives a dedicated section to, and it is a large share of the total loss figure.",
+      numericNote:
+        "Unit: complaints and losses in US dollars. Denominator: none; panel totals. Window: 2023 against 2024. Definition: the 2023 report describes investment fraud with a reference to cryptocurrency; the 2024 report labels a Cryptocurrency Investment panel. The inclusion rules are not shown to be identical. The 2024 report's stated 47 percent matches the arithmetic on the two published totals: $5.8 billion divided by $3.96 billion is 1.465*, a rise of 46.5 percent*. * Our calculation from the printed figures; the report does not state it.",
+      reviewerNote:
+        "The 2024 panel states '47% Increase in Losses from 2023' and '29% Increase in Complaints from 2023' on p. 36, both quoted above. The 47 percent was checked against the two published loss totals and is consistent with them. The 2023 report states a loss total for this category on p. 12 but no complaint count was found for it by text match, so the 29 percent is not compared. The separate cryptocurrency descriptor totals are handled separately and are not the same measure.",
+      findingStatus: "draft",
+      quoteLayout: "rows",
+    },
+    {
+      id: "changed-4",
+      block: "changed",
+      title: "Extortion complaints and reported losses rise",
+      summary:
+        "The 2024 report lists 86,415 extortion complaints and $143,185,736 in losses. The 2023 report lists 48,223 complaints and $74,821,835 in losses.",
+      category: "numbers",
+      quotes: [
+        tableEvidence("previous", "Extortion 48,223", 20, "2023 complaint table"),
+        tableEvidence("current", "Extortion 86,415", 18, "2024 column, three-year complaint table"),
+        tableEvidence("previous", "Extortion $74,821,835", 21, "2023 loss table"),
+        tableEvidence("current", "Extortion $143,185,736", 19, "2024 column, three-year loss table"),
+      ],
+      terms: [],
+      question:
+        "Are any extortion subtypes, or any reporting-practice change, material to reading this category's movement?",
+      placeholder: false,
+      classification: "substantive",
+      topic: "Extortion",
+      dimensions: ["scale"],
+      previousAssessment:
+        "The 2023 crime-type tables record 48,223 extortion complaints and $74,821,835 in losses.",
+      currentAssessment:
+        "The 2024 crime-type tables record 86,415 extortion complaints and $143,185,736 in losses.",
+      change:
+        "Complaints and reported losses for extortion both rise. The figures alone do not show what drove the movement.",
+      significance:
+        "Extortion is one of the larger categories in both tables, and the 2024 complaint count (86,415) is about 1.79 times* the 2023 count (48,223). * Our calculation from the printed figures; the report does not state it.",
+      numericNote:
+        "Unit: complaints and adjusted losses in US dollars from the crime-type tables. Denominator: none; category totals. Window: 2023 against 2024. Sources: the 2023 extracts are from the 2023 crime-type tables (pp. 20 and 21); the 2024 extracts are the 2024 column of the 2024 three-year tables (pp. 18 and 19). Definition: the crime type as assigned by IC3 analysts. The 2024 report discusses extortion and sextortion separately in its cryptocurrency section, so category boundaries differ in detail between the table and the body text.",
+      reviewerNote:
+        "No cause is inferred from the totals. The 2024 report's complaint total for this category is also listed on p. 9.",
+      findingStatus: "draft",
+      quoteLayout: "rows",
+    },
+    {
+      id: "changed-5",
+      block: "changed",
+      title: "Personal data breach complaints and reported losses rise",
+      summary:
+        "The 2024 report lists 64,882 personal-data-breach complaints and $1,453,296,303 in losses. The 2023 report lists 55,851 complaints and $744,219,879 in losses.",
+      category: "numbers",
+      quotes: [
+        tableEvidence("previous", "Personal Data Breach 55,851", 20, "2023 complaint table"),
+        tableEvidence(
+          "current",
+          "Personal Data Breach 64,882",
+          18,
+          "2024 column, three-year complaint table",
+        ),
+        tableEvidence("previous", "Personal Data Breach $744,219,879", 21, "2023 loss table"),
+        tableEvidence(
+          "current",
+          "Personal Data Breach $1,453,296,303",
+          19,
+          "2024 column, three-year loss table",
+        ),
+      ],
+      terms: [],
+      question:
+        "Should the page keep personal data breach distinct from the separate Data Breach category the reports also publish?",
+      placeholder: false,
+      classification: "substantive",
+      topic: "Personal data breach",
+      dimensions: ["scale"],
+      previousAssessment:
+        "The 2023 crime-type tables record 55,851 personal data breach complaints and $744,219,879 in losses, and publish a separate Data Breach line alongside it.",
+      currentAssessment:
+        "The 2024 crime-type tables record 64,882 personal data breach complaints and $1,453,296,303 in losses, with Data Breach still published as its own line.",
+      change:
+        "Both the complaint count and the loss total for personal data breach rise. The separate Data Breach category falls over the same period and is a different measure.",
+      significance:
+        "Personal data breach is among the largest loss categories in both editions, and its loss total roughly doubles.",
+      numericNote:
+        "Unit: complaints and adjusted losses in US dollars from the crime-type tables. Denominator: none; category totals. Window: 2023 against 2024. Sources: the 2023 extracts are from the 2023 crime-type tables (pp. 20 and 21); the 2024 extracts are the 2024 column of the 2024 three-year tables (pp. 18 and 19). Definition: Personal Data Breach and Data Breach are separate crime types in both editions and are not added together or compared with each other.",
+      reviewerNote:
+        "The two categories are kept apart on purpose. The 2024 cyber-threat aggregate on p. 12 groups data breaches with ransomware and other attack vectors, which is a different scope again.",
+      findingStatus: "draft",
+      quoteLayout: "rows",
+    },
+    {
+      id: "changed-6",
+      block: "changed",
+      title: "Phishing and spoofing complaints fall while reported losses rise",
+      summary:
+        "The 2024 report lists 193,407 phishing and spoofing complaints and $70,013,036 in losses. The 2023 report lists 298,878 complaints and $18,728,550 in losses.",
+      category: "numbers",
+      quotes: [
+        tableEvidence("previous", "Phishing/Spoofing 298,878", 20, "2023 complaint table"),
+        tableEvidence("current", "Phishing/Spoofing 193,407", 18, "2024 column, three-year complaint table"),
+        tableEvidence("previous", "Phishing/Spoofing $18,728,550", 21, "2023 loss table"),
+        tableEvidence("current", "Phishing/Spoofing $70,013,036", 19, "2024 column, three-year loss table"),
+      ],
+      terms: [],
+      question:
+        "How should a fall in complaint count and a rise in reported losses be presented without implying more or fewer phishing incidents outside IC3's complaint data?",
+      placeholder: false,
+      classification: "substantive",
+      topic: "Phishing and spoofing",
+      dimensions: ["scale"],
+      previousAssessment:
+        "The 2023 crime-type tables record 298,878 phishing and spoofing complaints and $18,728,550 in losses, the largest complaint count in the table.",
+      currentAssessment:
+        "The 2024 crime-type tables record 193,407 phishing and spoofing complaints and $70,013,036 in losses.",
+      change:
+        "The complaint count falls and the reported loss total rises over the same period.",
+      significance:
+        "Phishing and spoofing is the largest category by complaint count in both editions, so the direction of the count is the first thing a reader sees in the table.",
+      numericNote:
+        "Unit: complaints and adjusted losses in US dollars from the crime-type tables. Denominator: none; category totals. Window: 2023 against 2024. Sources: the 2023 extracts are from the 2023 crime-type tables (pp. 20 and 21); the 2024 extracts are the 2024 column of the 2024 three-year tables (pp. 18 and 19). Definition: the crime type as assigned by IC3 analysts. These are complaint counts, not an estimate of phishing activity.",
+      reviewerNote:
+        "The page does not treat the complaint count as a measure of incidence.",
+      findingStatus: "draft",
+      quoteLayout: "rows",
+    },
+    {
+      id: "changed-7",
+      block: "changed",
+      title: "Employment fraud complaints and reported losses rise",
+      summary:
+        "The 2024 report lists 20,044 employment-fraud complaints and $264,223,271 in losses. The 2023 report lists 15,443 complaints and $70,234,079 in losses.",
+      category: "numbers",
+      quotes: [
+        tableEvidence("previous", "Employment 15,443", 20, "2023 complaint table"),
+        tableEvidence("current", "Employment 20,044", 18, "2024 column, three-year complaint table"),
+        tableEvidence("previous", "Employment $70,234,079", 21, "2023 loss table"),
+        tableEvidence("current", "Employment $264,223,271", 19, "2024 column, three-year loss table"),
+      ],
+      terms: [],
+      question:
+        "Are the category definition and any loss adjustments the same in both editions, so that the two totals can be compared at all?",
+      placeholder: false,
+      classification: "substantive",
+      topic: "Employment fraud",
+      dimensions: ["scale"],
+      previousAssessment:
+        "The 2023 crime-type tables record 15,443 employment complaints and $70,234,079 in losses.",
+      currentAssessment:
+        "The 2024 crime-type tables record 20,044 employment complaints and $264,223,271 in losses.",
+      change:
+        "Both the complaint count and the loss total for employment fraud rise, with the loss total rising by a larger multiple than the complaint count.",
+      significance:
+        "The loss figure moves more than the complaint figure, so a reader who only reads complaint counts will not see the size of the change.",
+      numericNote:
+        "Unit: complaints and adjusted losses in US dollars from the crime-type tables. Denominator: none; category totals. Window: 2023 against 2024. Sources: the 2023 extracts are from the 2023 crime-type tables (pp. 20 and 21); the 2024 extracts are the 2024 column of the 2024 three-year tables (pp. 18 and 19). Definition: the crime type as assigned by IC3 analysts, not a survey of employment scam activity.",
+      reviewerNote:
+        "The loss figure is a total across complaints, so a change in it reflects the mix of complaints as well as their count.",
+      findingStatus: "draft",
+      quoteLayout: "rows",
+    },
+    {
+      id: "changed-8",
+      block: "changed",
+      title: "Tech support complaints fall while reported losses rise",
+      summary:
+        "The 2024 report lists 36,002 tech-support complaints and $1,464,755,976 in losses. The 2023 report lists 37,560 complaints and $924,512,658 in losses.",
+      category: "numbers",
+      quotes: [
+        tableEvidence("previous", "Tech Support 37,560", 20, "2023 complaint table"),
+        tableEvidence("current", "Tech Support 36,002", 18, "2024 column, three-year complaint table"),
+        tableEvidence("previous", "Tech Support $924,512,658", 21, "2023 loss table"),
+        tableEvidence("current", "Tech Support $1,464,755,976", 19, "2024 column, three-year loss table"),
+      ],
+      terms: [],
+      question:
+        "How should a category with fewer complaints and a much larger loss total be described without drawing a conclusion about severity per victim?",
+      placeholder: false,
+      classification: "substantive",
+      topic: "Tech support fraud",
+      dimensions: ["scale"],
+      previousAssessment:
+        "The 2023 crime-type tables record 37,560 tech-support complaints and $924,512,658 in losses, and the 2023 introduction names tech support scams the third-costliest type of crime tracked by IC3.",
+      currentAssessment:
+        "The 2024 crime-type tables record 36,002 tech-support complaints and $1,464,755,976 in losses, and the 2024 report describes a rise in tech-support scams targeting older adults.",
+      change:
+        "The complaint count falls slightly while the reported loss total rises by more than half.",
+      significance:
+        "Tech support fraud is the third-largest loss category in the 2024 table and the movement runs against the direction of the overall complaint count.",
+      numericNote:
+        "Unit: complaints and adjusted losses in US dollars from the crime-type tables. Denominator: none; category totals. Window: 2023 against 2024. Sources: the 2023 extracts are from the 2023 crime-type tables (pp. 20 and 21); the 2024 extracts are the 2024 column of the 2024 three-year tables (pp. 18 and 19). Definition: the crime type as assigned by IC3 analysts. The total is not divided by the complaint count here, because the two move in opposite directions.",
+      reviewerNote:
+        "The 2024 report also records a rise in tech-support scams aimed at older adults in its cyber-enabled fraud section on p. 11.",
+      findingStatus: "draft",
+      quoteLayout: "rows",
+    },
+    {
+      id: "changed-9",
+      block: "changed",
+      title: "Non-payment and non-delivery complaints edge down while reported losses rise",
+      summary:
+        "The 2024 report lists 49,572 non-payment and non-delivery complaints and $785,436,888 in losses. The 2023 report lists 50,523 complaints and $309,648,416 in losses.",
+      category: "numbers",
+      quotes: [
+        tableEvidence("previous", "Non-payment/Non-Delivery 50,523", 20, "2023 complaint table"),
+        tableEvidence(
+          "current",
+          "Non-Payment/Non-Delivery 49,572",
+          18,
+          "2024 column, three-year complaint table",
+        ),
+        tableEvidence("previous", "Non-payment/Non-Delivery $309,648,416", 21, "2023 loss table"),
+        tableEvidence(
+          "current",
+          "Non-Payment/Non-Delivery $785,436,888",
+          19,
+          "2024 column, three-year loss table",
+        ),
+      ],
+      terms: [],
+      question:
+        "Should the change in how this category is labelled in the two editions be recorded as vocabulary only, with no category change implied?",
+      placeholder: false,
+      classification: "substantive",
+      topic: "Non-payment and non-delivery",
+      dimensions: ["scale"],
+      previousAssessment:
+        "The 2023 crime-type tables record 50,523 non-payment and non-delivery complaints and $309,648,416 in losses.",
+      currentAssessment:
+        "The 2024 crime-type tables record 49,572 non-payment and non-delivery complaints and $785,436,888 in losses.",
+      change:
+        "The complaint count is close to flat and slightly lower, and the reported loss total rises. The 2024 table capitalises the label differently.",
+      significance:
+        "A category whose complaint count barely moves can still add a substantial amount to the reported loss total.",
+      numericNote:
+        "Unit: complaints and adjusted losses in US dollars from the crime-type tables. Denominator: none; category totals. Window: 2023 against 2024. Sources: the 2023 extracts are from the 2023 crime-type tables (pp. 20 and 21); the 2024 extracts are the 2024 column of the 2024 three-year tables (pp. 18 and 19). Definition: the same crime type in both editions; the 2023 edition prints Non-payment/Non-Delivery and the 2024 edition prints Non-Payment/Non-Delivery.",
+      reviewerNote:
+        "The label difference is treated as vocabulary. No category boundary change is inferred.",
+      findingStatus: "draft",
+      quoteLayout: "rows",
+    },
+    {
+      id: "changed-10",
+      block: "changed",
+      title: "Business email compromise complaints stay level while reported losses fall",
+      summary:
+        "The 2024 report lists 21,442 business email compromise complaints and $2,770,151,146 in losses. The 2023 report lists 21,489 complaints and $2,946,830,270 in losses.",
+      category: "numbers",
+      quotes: [
+        evidence(
+          "previous",
+          "The second-costliest type of crime was business e-mail compromise (BEC), with 21,489 complaints amounting to $2.9 billion in reported losses.",
+          3,
+        ),
+        evidence(
+          "previous",
+          "In 2023, the IC3 received 21,489 BEC complaints with adjusted losses over 2.9 billion.",
+          11,
+        ),
+        tableEvidence("previous", "BEC 21,489", 20, "2023 complaint table"),
+        tableEvidence(
+          "current",
+          "Business Email Compromise 21,442",
+          18,
+          "2024 column, three-year complaint table",
+        ),
+        tableEvidence("previous", "BEC $2,946,830,270", 21, "2023 loss table"),
+        tableEvidence(
+          "current",
+          "Business Email Compromise $2,770,151,146",
+          19,
+          "2024 column, three-year loss table",
+        ),
+      ],
+      terms: [],
+      question:
+        "Is a near-flat complaint count with a smaller loss total a change worth publishing on its own, or a line that belongs in the wider fraud picture?",
+      placeholder: false,
+      classification: "substantive",
+      topic: "Business email compromise",
+      dimensions: ["scale"],
+      previousAssessment:
+        "The 2023 overview states that the IC3 received 21,489 BEC complaints with adjusted losses over 2.9 billion, and the 2023 loss table records $2,946,830,270. The 2023 introduction calls it the second-costliest type of crime tracked by IC3.",
+      currentAssessment:
+        "The 2024 loss table records $2,770,151,146 across 21,442 complaints, and the 2024 table names the category Business Email Compromise.",
+      change:
+        "The complaint count is close to level (21,489 to 21,442) and the reported loss total is lower ($2,946,830,270 to $2,770,151,146). The category is the second-largest line in the loss table in both editions, behind investment fraud.",
+      significance:
+        "It is the largest loss category after investment fraud in both editions, so the lower total changes its figure but not its place in the table.",
+      numericNote:
+        "Unit: complaints and adjusted losses in US dollars. Denominator: none; category totals. Window: 2023 against 2024. Sources: the 2023 extracts are from the 2023 crime-type tables (pp. 20 and 21); the 2024 extracts are the 2024 column of the 2024 three-year tables (pp. 18 and 19). Definition: the 2023 overview's prose rounds the loss figure to 2.9 billion; the table value $2,946,830,270 is used for the comparison, and the 2024 edition's table carries the same 2023 value.",
+      reviewerNote:
+        "The 2024 edition spells the category out in full where the 2023 table used BEC. The 2023 narrative's rounded figure is not used for the numeric comparison.",
+      findingStatus: "draft",
+      quoteLayout: "rows",
+    },
+    {
+      id: "changed-11",
+      block: "changed",
+      title: "Confidence and romance fraud complaints and reported losses rise slightly",
+      summary:
+        "The 2024 report lists 17,910 confidence and romance fraud complaints and $672,009,052 in losses. The 2023 report lists 17,823 complaints and $652,544,805 in losses.",
+      category: "numbers",
+      quotes: [
+        tableEvidence("previous", "Confidence/Romance 17,823", 20, "2023 complaint table"),
+        tableEvidence(
+          "current",
+          "Confidence Fraud/Romance 17,910",
+          18,
+          "2024 column, three-year complaint table",
+        ),
+        tableEvidence("previous", "Confidence/Romance $652,544,805", 21, "2023 loss table"),
+        tableEvidence(
+          "current",
+          "Confidence Fraud/Romance $672,009,052",
+          19,
+          "2024 column, three-year loss table",
+        ),
+      ],
+      terms: [],
+      question:
+        "Is the addition of Fraud to this category's name in the 2024 table a vocabulary change only, with no change to what the category covers?",
+      placeholder: false,
+      classification: "substantive",
+      topic: "Confidence and romance fraud",
+      dimensions: ["scale"],
+      previousAssessment:
+        "The 2023 crime-type tables record 17,823 confidence and romance fraud complaints and $652,544,805 in losses.",
+      currentAssessment:
+        "The 2024 crime-type tables record 17,910 confidence and romance fraud complaints and $672,009,052 in losses, under a label that now includes the word Fraud.",
+      change:
+        "Both totals move by a small amount. The label in the 2024 table reads Confidence Fraud/Romance where the 2023 table reads Confidence/Romance.",
+      significance:
+        "A reader comparing the two tables has to match the labels before reading the numbers, and the change is small enough that the label matters more than the movement.",
+      numericNote:
+        "Unit: complaints and adjusted losses in US dollars from the crime-type tables. Denominator: none; category totals. Window: 2023 against 2024. Sources: the 2023 extracts are from the 2023 crime-type tables (pp. 20 and 21); the 2024 extracts are the 2024 column of the 2024 three-year tables (pp. 18 and 19). Definition: the same crime type in both editions.",
+      reviewerNote:
+        "The label difference is treated as vocabulary. No substantive change to the category's scope is inferred from it.",
+      findingStatus: "draft",
+      quoteLayout: "rows",
+    },
+    {
+      id: "changed-12",
+      block: "changed",
+      title: "Credit card and check fraud complaints fall while reported losses rise",
+      summary:
+        "The 2024 report lists 12,876 credit card and check fraud complaints and $199,889,841 in losses. The 2023 report lists 13,718 complaints and $173,627,614 in losses.",
+      category: "numbers",
+      quotes: [
+        tableEvidence("previous", "Credit Card/Check Fraud 13,718", 20, "2023 complaint table"),
+        tableEvidence(
+          "current",
+          "Credit Card/Check Fraud 12,876",
+          18,
+          "2024 column, three-year complaint table",
+        ),
+        tableEvidence("previous", "Credit Card/Check Fraud $173,627,614", 21, "2023 loss table"),
+        tableEvidence(
+          "current",
+          "Credit Card/Check Fraud $199,889,841",
+          19,
+          "2024 column, three-year loss table",
+        ),
+      ],
+      terms: [],
+      question:
+        "How should a category with fewer complaints and a larger loss total be shown without turning the two figures into a per-victim measure?",
+      placeholder: false,
+      classification: "substantive",
+      topic: "Credit card and check fraud",
+      dimensions: ["scale"],
+      previousAssessment:
+        "The 2023 crime-type tables record 13,718 credit card and check fraud complaints and $173,627,614 in losses.",
+      currentAssessment:
+        "The 2024 crime-type tables record 12,876 credit card and check fraud complaints and $199,889,841 in losses.",
+      change:
+        "The complaint count falls and the reported loss total rises.",
+      significance:
+        "The two measures move in opposite directions, so quoting one without the other would leave out part of the year's change.",
+      numericNote:
+        "Unit: complaints and adjusted losses in US dollars from the crime-type tables. Denominator: none; category totals. Window: 2023 against 2024. Sources: the 2023 extracts are from the 2023 crime-type tables (pp. 20 and 21); the 2024 extracts are the 2024 column of the 2024 three-year tables (pp. 18 and 19). Definition: the crime type as assigned by IC3 analysts.",
+      reviewerNote:
+        "The 2024 extracts on this card show only the 2024 column of the three-year tables.",
+      findingStatus: "draft",
+      quoteLayout: "rows",
+    },
+    {
+      id: "changed-13",
+      block: "changed",
+      title: "Ransomware complaints rise while reported losses fall",
+      summary:
+        "The 2024 report lists 3,156 ransomware complaints and $12,473,156 in adjusted losses. The 2023 report lists 2,825 complaints and $59,641,384 in losses.",
+      category: "numbers",
+      quotes: [
+        evidence(
+          "previous",
+          "After a brief downturn in 2022, ransomware incidents were again on the rise with over 2,825 complaints. This represents an increase of 18% from 2022. Reported losses rose 74%, from $34.3 million to $59.6 million.",
+          3,
+        ),
+        evidence(
+          "current",
+          "ransomware was again the most pervasive threat to critical infrastructure, with complaints rising 9% from 2023.",
+          3,
+        ),
+        tableEvidence("previous", "Ransomware 2,825", 20, "2023 complaint table"),
+        tableEvidence("current", "Ransomware 3,156", 18, "2024 column, three-year complaint table"),
+        tableEvidence("previous", "Ransomware* $59,641,384", 21, "2023 loss table"),
+        tableEvidence("current", "Ransomware $12,473,156", 19, "2024 column, three-year loss table"),
+      ],
+      terms: [],
+      question:
+        "Which complaints does the 2024 introduction's 9 percent describe, all ransomware complaints or only those from critical-infrastructure organisations, and how does it relate to the 11.7 percent that the three-year table's totals give?",
+      placeholder: false,
+      classification: "substantive",
+      topic: "Ransomware",
+      dimensions: ["scale"],
+      previousAssessment:
+        "The 2023 introduction states that ransomware incidents were on the rise with over 2,825 complaints and that reported losses rose 74 percent, from $34.3 million to $59.6 million. The 2023 crime-type tables record 2,825 complaints and $59,641,384 in losses.",
+      currentAssessment:
+        "The 2024 crime-type tables record 3,156 complaints and $12,473,156 in losses, and the 2024 introduction states that ransomware was again the most pervasive threat to critical infrastructure, with complaints rising 9 percent from 2023.",
+      change:
+        "The complaint count rises from 2,825 to 3,156 and the reported loss total falls from $59,641,384 to $12,473,156. The 2024 three-year table's totals work out to an 11.7 percent* rise in complaints. The 2024 introduction states complaints rising 9 percent from 2023 in a sentence about critical infrastructure, without saying which complaints it counts, so the two percentages are not shown to measure the same thing. * Our calculation from the printed figures; the report does not state it.",
+      significance:
+        "Ransomware is the category the 2024 introduction singles out for critical infrastructure, and the loss measure in both editions is flagged by the reports as incomplete.",
+      numericNote:
+        "Unit: complaints and adjusted losses in US dollars from the crime-type tables. Denominator: none; category totals. Window: 2023 against 2024. Sources: the 2023 extracts are from the 2023 crime-type tables (pp. 20 and 21); the 2024 extracts are the 2024 column of the 2024 three-year tables (pp. 18 and 19). Definition: both editions footnote that ransomware adjusted losses exclude lost business, time, wages, files and equipment and third-party remediation, and that entities which report no loss create an artificially low rate. The 3,156 count is also shown on p. 9 of the 2024 report.",
+      reviewerNote:
+        "The 9 percent in the 2024 introduction on p. 3 sits in a sentence about critical infrastructure and does not say which complaints it counts. The 11.7 percent* is our calculation from the table's totals (3,156 against 2,825), not a figure the report states. The table figures are used here and the question of which complaints the 9 percent covers is left open for a person. A figure of 2,705 that an earlier draft used for this category belongs to the Overpayment row on the same page. The loss footnote in the 2024 report is on p. 10 and in the table itself.",
+      findingStatus: "draft",
+      quoteLayout: "rows",
+    },
+    {
+      id: "changed-14",
+      block: "changed",
+      title: "Complainants aged 60 and older account for more complaints and more reported losses",
+      summary:
+        "The 2024 report lists 147,127 complaints and $4.8 billion in losses for complainants aged 60 and older. The 2023 report lists 101,068 complaints and $3.4 billion in losses.",
+      category: "numbers",
+      quotes: [
+        chartEvidence(
+          "previous",
+          "60+ 101,068 Complaints, $3.4 Billion losses",
+          17,
+          "2023 age-group chart description",
+        ),
+        chartEvidence(
+          "current",
+          "60+: 147,127 complaints, $4.8 billion in losses.",
+          8,
+          "2024 age-group chart description",
+        ),
+        evidence("previous", "the elderly accounted for well over half of losses to tech support scams", 3),
+        evidence(
+          "current",
+          "As a group, those over the age of 60 suffered the most losses and submitted the most complaints.",
+          3,
+        ),
+      ],
+      terms: [],
+      question:
+        "Should the finding use the 60 and older cohort totals on p. 8, or the elder-fraud section's figures on p. 27, which carry the same complaint count and a more precise loss figure?",
+      placeholder: false,
+      classification: "substantive",
+      topic: "Complainants aged 60 and older",
+      dimensions: ["scale"],
+      previousAssessment:
+        "The 2023 age-group table lists 101,068 complaints and $3.4 billion in losses for the 60 and older group. The 2023 introduction notes that the elderly accounted for well over half of losses to tech support scams.",
+      currentAssessment:
+        "The 2024 age-group table lists 147,127 complaints and $4.8 billion in losses for the 60 and older group, and the 2024 introduction states that this group suffered the most losses and submitted the most complaints.",
+      change:
+        "Both the complaint count and the reported loss total for the 60 and older group rise, and the 2024 report gives the group a dedicated section.",
+      significance:
+        "The 2024 report's own introduction includes this group among its headline judgements, saying it suffered the most losses and submitted the most complaints, so the movement is part of how the report frames the year.",
+      numericNote:
+        "Unit: complaints and losses in US dollars from the age-group tables. Denominator: none; cohort totals. Window: 2023 against 2024. Definition: complaints that carry an associated age range. Both editions state that complaints without an age range are excluded from these tables, so the cohort totals do not cover every complaint.",
+      reviewerNote:
+        "The 2024 elder-fraud section on pp. 26 to 33 repeats the 60 and older headline on p. 27: 147,127 complaints, the same count as the p. 8 age-group table, and $4.885 billion in losses (the p. 8 table prints $4.8 billion), with 46% more complaints and 43% more losses than 2023. The section's other panels, such as complainants who lost more than $100,000 and the average loss, are different measures and are not compared here. The 2023 age-group table is on p. 17 and its footnote is on the same page.",
+      findingStatus: "draft",
+      quoteLayout: "rows",
+    },
+    {
+      id: "changed-15",
+      block: "changed",
+      title: "The 2024 report publishes a cyber-enabled fraud total that was not found by text match in the 2023 report",
+      summary:
+        "The 2023 report names the costliest crime types one by one. The 2024 report publishes a Cyber-Enabled Fraud total covering 333,981 complaints and $13.7 billion in losses.",
+      category: "scope",
+      quotes: [
+        evidence(
+          "previous",
+          "The past year, investment fraud was once again the costliest type of crime tracked by IC3.",
+          3,
+        ),
+        evidence(
+          "current",
+          "Chart describes totals for crime types generally considered to be cyber-enabled fraud: 333,981 complaints; $13.7 billion in losses; 38% of 2024 complaints received; 83% of 2024 losses.",
+          11,
+        ),
+        tableEvidence(
+          "previous",
+          "2023 CRIME TYPES By Complaint Count",
+          20,
+          "Heading of the 2023 table, which lists each crime type on its own row",
+        ),
+      ],
+      terms: [],
+      question:
+        "Which crime types are inside the cyber-enabled fraud basket, and can the same basket be built from the 2023 edition for a like-for-like comparison?",
+      placeholder: false,
+      classification: "structural",
+      topic: "Cyber-enabled fraud aggregate",
+      dimensions: ["framing"],
+      previousAssessment:
+        "The 2023 report presents the year by naming the costliest crime types one at a time, starting with investment fraud. No fraud-wide total was found in it by text match.",
+      currentAssessment:
+        "The 2024 report publishes a Cyber-Enabled Fraud section with a total of 333,981 complaints and $13.7 billion in losses, described as 83 percent of reported losses.",
+      change:
+        "The 2024 edition groups a set of crime types under a single fraud label and publishes an aggregate for it. The 2023 edition publishes the component crime types separately.",
+      significance:
+        "A reader of the 2024 report gets a fraud-wide total in one place. A fraud-wide total of this kind was not found by text match in the 2023 report.",
+      numericNote:
+        "Unit: complaints and losses in US dollars from the accessibility description of the 2024 chart. Denominator: 38% of 2024 complaints received and 83% of 2024 losses, as stated by the report. Window: 2024 only. Definition: the crime types the report says are generally considered to be cyber-enabled fraud. An equivalent aggregate was not found by text match in the 2023 edition (all 34 pages searched; see the reviewer note), so no year-over-year figure is computed here.",
+      reviewerNote:
+        "Absence check: searched all 34 pages of the 2023 report for cyber-enabled, a fraud-wide total and similar phrases. All 34 pages of the 2023 report returned text (p. 1 is a cover image whose only text is the running footer), so the search covered the whole document. Not found by text match: an aggregate of this kind. Terms searched: cyber-enabled, cyber-enabled fraud and fraud-wide, also with spaces removed. The two hits for cyber-enabled are on p. 4 (the IC3 mission sentence, 'suspected cyber- enabled criminal activity') and p. 15 (a sentence about law-enforcement operations in India, 'cyber-enabled financial crimes'). Neither is an aggregate. The 2024 report's own list of included crime types is on p. 11. Confirm the basket before any year-over-year comparison is published.",
+      findingStatus: "draft",
+      quoteLayout: "rows",
+    },
+    {
+      id: "changed-16",
+      block: "changed",
+      title:
+        "The 2024 report's cyber-threat language reaches beyond ransomware",
+      summary:
+        "The 2024 report defines cyber threats as ransomware, viruses and malware, data breaches, Denial of Service (DoS) attacks and other attack vectors, and counts 4,878 critical-infrastructure complaints across them. The 2023 report's critical-infrastructure count, 1,193 complaints, is stated for ransomware attacks only.",
+      category: "scope",
+      quotes: [
+        evidence(
+          "previous",
+          "The IC3 received 1,193 complaints from organizations belonging to a critical infrastructure sector that were affected by a ransomware attack.",
+          13,
+        ),
+        evidence(
+          "current",
+          "IC3 received more than 4,800 complaints from organizations belonging to a critical infrastructure sector that were affected by a cyber threat.",
+          12,
+        ),
+        evidence(
+          "current",
+          "Cyber threats include ransomware, viruses and malware, data breaches, Denial of Service (DoS) attacks, and other attack vectors.",
+          12,
+        ),
+        chartEvidence(
+          "current",
+          "CYBER THREATS in 2024 263,455 Complaints $1.571 billion in Losses Critical Infrastructure 4,878 Complaints",
+          12,
+          "2024 cyber-threats chart",
+        ),
+      ],
+      terms: [],
+      question:
+        "Is the wider 2024 list of cyber threats a change in what IC3 counts, or a change in how the report presents counts it already collected?",
+      placeholder: false,
+      classification: "structural",
+      topic: "Cyber threats aggregate",
+      dimensions: ["framing"],
+      previousAssessment:
+        "The 2023 report states one critical-infrastructure count, for ransomware only: 1,193 complaints from organizations belonging to a critical infrastructure sector that were affected by a ransomware attack.",
+      currentAssessment:
+        "The 2024 report has a Cyber Threats section. It defines a cyber threat as a malicious act that seeks to damage data, steal data, or disrupt digital life in general, lists ransomware, viruses and malware, data breaches, Denial of Service (DoS) attacks and other attack vectors, and reports 263,455 complaints, $1.571 billion in losses and 4,878 critical-infrastructure complaints.",
+      change:
+        "The wording behind the critical-infrastructure count widens. In 2023 the count is for ransomware attacks. In 2024 it is for cyber threats, a list in which ransomware is one item. The 2024 report also names data breaches, with ransomware, as the most reported cyber threats among critical-infrastructure organizations (see impacts-1). A critical-infrastructure count for any cyber threat other than ransomware was not found by text match in the 2023 report.",
+      significance:
+        "The 2024 language covers more kinds of cyber crime than the 2023 count did, so the two critical-infrastructure counts, 1,193 and 4,878, describe different scopes. The two are not read against each other on this page.",
+      numericNote:
+        "Unit: complaints and losses in US dollars. Denominator: none; totals for the defined scope. Window: 2023 against 2024, but the scopes differ. Definition: the 2024 cyber-threat scope includes several attack vectors and covers all sectors; the 2023 figure covers ransomware only and only critical-infrastructure organisations.",
+      reviewerNote:
+        "These two figures are not compared as a year-over-year pair. The 2024 critical-infrastructure count of 4,878 covers cyber threats as a group; the 2023 figure of 1,193 covers ransomware only. The page records the difference in what each count covers and does not conclude that IC3 changed what it counts. Absence check: searched all 34 pages of the 2023 report for Cyber Threats and for a critical-infrastructure aggregate. All 34 pages of the 2023 report returned text (p. 1 is a cover image whose only text is the running footer), so the search covered the whole document. Not found by text match: a Cyber Threats aggregate. The phrase cyber threat appears only in generic sentences on p. 3, and the only critical-infrastructure complaint count found is the ransomware figure on p. 13. Critical infrastructure also appears on p. 10 (a recovery example) and p. 14 (the ransomware variant list), with no count for other cyber threats.",
+      findingStatus: "draft",
+      quoteLayout: "rows",
+    },
+    {
+      id: "changed-18",
+      block: "changed",
+      title: "The ransomware variant ranking covers a different population in each edition",
+      summary:
+        "The 2023 report ranks the ransomware variants that affected critical-infrastructure members. The 2024 report ranks the variants by IC3 complaints.",
+      category: "scope",
+      quotes: [
+        evidence(
+          "previous",
+          "The five top ransomware variants reported to the IC3 that affected a member of a critical infrastructure sector were Lockbit, ALPHV/Blackcat, Akira, Royal, and Black Basta",
+          14,
+        ),
+        chartEvidence(
+          "current",
+          "Top Five Ransomware Variants by IC3 Complaints 1. Akira 2. LockBit 3. RansomHub 4. FOG 5. PLAY",
+          12,
+          "2024 ranking chart",
+        ),
+      ],
+      terms: [],
+      question:
+        "Is the change in the ranking a change in which variants matter most, or only a change in what the ranking counts?",
+      placeholder: false,
+      classification: "structural",
+      topic: "Ransomware variant rankings",
+      dimensions: ["framing"],
+      previousAssessment:
+        "The 2023 report's ranking is titled Top Ransomware Variants Affecting Critical Infrastructure 2023 and covers the five variants reported that affected a critical-infrastructure sector.",
+      currentAssessment:
+        "The 2024 report's ranking is titled Top Five Ransomware Variants by IC3 Complaints and covers Akira, LockBit, RansomHub, FOG and PLAY.",
+      change:
+        "The label and the population behind the ranking change. The two rankings are not on the same footing.",
+      significance:
+        "Three of the variants in the 2024 ranking (RansomHub, FOG and PLAY) do not appear in the 2023 list, which reads as a shift in threat until the different scope is taken into account.",
+      numericNote:
+        "Unit: variant names in a top-five ranking. Denominator: none; the ranking covers a named population. Window: 2023 against 2024. Definition: the 2023 ranking is limited to critical-infrastructure sectors and the 2024 ranking counts IC3 complaints, so the two populations differ.",
+      reviewerNote:
+        "The underlying chart populations should be checked before this is described as a change in which variants lead. The 2024 accessibility description on p. 12 gives the same five variants. Absence check: searched all 34 pages of the 2023 report for RansomHub and FOG and found neither on any page, and found PLAY only as part of 'Play-to-Earn Games' in a public service announcement title on p. 34. The 2023 variant list on p. 14 does not name RansomHub, FOG or PLAY. Not found by text match.",
+      findingStatus: "draft",
+      quoteLayout: "rows",
+    },
+    {
+      id: "changed-19",
+      block: "changed",
+      title: "Both editions warn that crime types and losses can change as cases are worked",
+      summary:
+        "The 2023 appendix states that crime types and losses can be variable and can evolve. The 2024 appendix carries the same warning in a different wording.",
+      category: "structure",
+      quotes: [
+        evidence(
+          "previous",
+          "Crime Types and losses can be variable and can evolve based upon investigative or analytical proceedings. Statistics are an assessment taken at a point in time, which can change.",
+          33,
+        ),
+        evidence(
+          "current",
+          "Descriptive data for complaints, such as crime type or loss, is variable and can evolve based upon investigative or analytical proceedings. Statistics are an assessment taken at a point in time, which may change.",
+          44,
+        ),
+        evidence(
+          "previous",
+          "Some complainants may have filed more than once, creating a possible duplicate complaint.",
+          33,
+        ),
+        evidence(
+          "current",
+          "Some complainants may have filed more than once, creating a possible duplicate complaint.",
+          44,
+        ),
+      ],
+      terms: [],
+      question:
+        "How should the page carry IC3's own caveats next to every number it shows?",
+      placeholder: false,
+      classification: "structural",
+      topic: "Data and methodology caveats",
+      dimensions: ["confidence"],
+      previousAssessment:
+        "The 2023 appendix states that complaints are reviewed by IC3 analysts, who apply a crime type and adjust the total loss, and that crime types and losses can be variable and can evolve based on investigations and analysis. It also warns about duplicate complaints and about complaint counts not equalling the number of people filing.",
+      currentAssessment:
+        "The 2024 appendix carries the same cautions in the same place in the document, with the wording changed and the appendix renumbered.",
+      change:
+        "The caveats are continuous across the two editions. What changes is the wording and the appendix lettering: the 2023 edition's Appendix A is Definitions, while the 2024 edition's Appendix A is About IC3 and Definitions becomes Appendix B.",
+      significance:
+        "The caveats decide how much weight each number on the page can carry, so they need to travel with the figures.",
+      numericNote:
+        "No figure is compared here. The quotes are the caveat sentences themselves; the 2023 caveat is on p. 33 and the 2024 caveat on p. 44.",
+      reviewerNote:
+        "The appendix renumbering is structural and is recorded here rather than as a separate finding. Both appendices carry the duplicate-complaint and complaint-count caveats.",
+      findingStatus: "draft",
+      quoteLayout: "rows",
+    },
+    {
+      id: "changed-20",
+      block: "changed",
+      title:
+        "The 2023 tables list two cryptocurrency descriptors and the 2024 tables list one; a wallet descriptor was not found by text match in the 2024 report",
+      summary:
+        "The 2023 crime-type tables end with a descriptor block listing Cryptocurrency and Cryptocurrency Wallet. The 2024 crime-type tables list a Cryptocurrency descriptor, and a wallet descriptor was not found by text match in the 2024 report.",
+      category: "structure",
+      quotes: [
+        tableEvidence(
+          "previous",
+          "Descriptors* Cryptocurrency 43,653 Cryptocurrency Wallet 25,815",
+          20,
+          "2023 complaint table",
+        ),
+        tableEvidence("current", "Descriptor** Cryptocurrency 149,686", 9, "2024 complaint table"),
+        tableEvidence(
+          "previous",
+          "Descriptors** Cryptocurrency $3,809,090,856 Cryptocurrency Wallet $1,778,399,729",
+          21,
+          "2023 loss table",
+        ),
+        tableEvidence("current", "Descriptor** Cryptocurrency $9,322,335,911", 10, "2024 loss table"),
+        evidence(
+          "previous",
+          "These descriptors relate to the medium or tool used to facilitate the crime and are used by the IC3 for tracking purposes only.",
+          20,
+        ),
+        evidence(
+          "current",
+          "This descriptor relates to the medium or tool used to facilitate the crime and used by IC3 for tracking purposes only.",
+          9,
+        ),
+        chartEvidence(
+          "current",
+          "149,686 Complaints $9.3 Billion in Losses 66% Increase in Losses",
+          35,
+          "2024 cryptocurrency chart",
+        ),
+      ],
+      terms: [],
+      question:
+        "Is the 2024 Cryptocurrency descriptor counted on the same basis as the 2023 one, and does the 2024 report print the wallet descriptor under another name?",
+      placeholder: false,
+      classification: "structural",
+      topic: "Crime-type table descriptors",
+      dimensions: ["framing"],
+      previousAssessment:
+        "The 2023 crime-type tables on pp. 20 and 21 end with a descriptor block listing two descriptors: Cryptocurrency (43,653 complaints; $3,809,090,856 in losses) and Cryptocurrency Wallet (25,815 complaints; $1,778,399,729 in losses). A footnote says descriptors relate to the medium or tool used to facilitate the crime and are available only after another crime type has been selected.",
+      currentAssessment:
+        "The 2024 crime-type tables on pp. 9 and 10 list one descriptor, Cryptocurrency (149,686 complaints; $9,322,335,911 in losses), with a footnote to the same effect. The three-year tables on pp. 18 and 19 of the 2024 report carry no descriptor rows, and neither do the three-year tables on pp. 22 and 23 of the 2023 report.",
+      change:
+        "Both editions describe descriptors in the same terms and print them under the crime-type tables. The 2023 tables list two descriptors, Cryptocurrency and Cryptocurrency Wallet. The 2024 tables list one, Cryptocurrency, and a wallet descriptor was not found by text match anywhere in the 2024 report. The report does not say whether the 2024 Cryptocurrency descriptor includes what the 2023 Wallet descriptor counted.",
+      significance:
+        "A reader who used the 2023 tables to find wallet figures will not find them in the 2024 tables.",
+      numericNote:
+        "Unit: complaints and losses in US dollars from the descriptor rows. Denominator: none; descriptor totals, which sit on top of the crime types rather than replacing them. Window: 2023 against 2024. Definition: IC3's footnotes (2023 p. 20, 2024 p. 9) say a descriptor relates to the medium or tool used to facilitate the crime and is available only after a crime type has been selected. Printed Cryptocurrency loss totals: $3,809,090,856 (2023 p. 21) and $9,322,335,911 (2024 p. 10). Their ratio is 2.447*, a rise of 144.7 percent*. The 2024 cryptocurrency chart prints '66% Increase in Losses' on p. 35 and does not name a baseline. * Our calculation from the printed figures; the report does not state it.",
+      reviewerNote:
+        "Absence check: searched all 47 pages of the 2024 report for Cryptocurrency Wallet and for wallet on its own. Every page returned text (p. 1 is a cover image whose only text is the running footer), so the search covered the whole document. Not found by text match: wallet on any page. The three-year tables were searched separately for descriptor, cryptocurrency and wallet: none on 2024 pp. 18 and 19 and none on 2023 pp. 22 and 23. The word descriptor occurs on pp. 9, 10, 28, 29, 37 and 38, each time for the Cryptocurrency descriptor. This is recorded as not found, not as a removal, and a person should confirm it before it is read as one.",
+      findingStatus: "draft",
+      quoteLayout: "rows",
     },
   ],
   stated: [
     {
       id: "impacts-1",
       kind: "risk",
-      title: "Ransomware remains a critical-infrastructure threat",
+      title: "Ransomware and data breaches are the most reported cyber threats to critical infrastructure",
       quote: evidence(
         "current",
         "The most reported cyber threats among critical infrastructure organizations were ransomware and data breaches.",
@@ -1621,6 +2830,49 @@ const ic3_2024DraftPage: ChangePage = {
       reading: null,
       placeholder: false,
     },
+  ],
+  coverage: [
+    { topic: "Overall complaints and reported losses", previousPages: [3, 7, 16], currentPages: [3, 4, 7], result: "changed", itemId: "changed-1", reviewed: false, note: "Quote and page match both PDFs by a machine text check; not yet checked by a person. The p. 4 graphic label '33% Increase in Losses from 2023' is image text and was checked by eye. A person should check the framing of the loss increase before the page is marked reviewed." },
+    { topic: "Investment fraud", previousPages: [3, 12, 20, 21], currentPages: [9, 10, 18, 19], result: "changed", itemId: "changed-2", reviewed: false, note: "Table values match both PDFs by a machine text check; not yet checked by a person. Category definitions still open." },
+    { topic: "Cryptocurrency investment fraud", previousPages: [12], currentPages: [35, 36, 37, 38], result: "changed", itemId: "changed-3", reviewed: false, note: "Inclusion rules across the two editions are not shown to be identical. The 2024 report's 47 percent matches the arithmetic on the two published loss totals: $3.96 billion to $5.8 billion is 46.5 percent*. * Our calculation from the printed figures; the report does not state it." },
+    { topic: "Extortion", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", itemId: "changed-4", reviewed: false, note: "Table values match both PDFs by a machine text check; not yet checked by a person." },
+    { topic: "Personal data breach", previousPages: [20, 21], currentPages: [9, 10, 12, 18, 19], result: "changed", itemId: "changed-5", reviewed: false, note: "Kept separate from the Data Breach category. Table values match both PDFs by a machine text check; not yet checked by a person." },
+    { topic: "Phishing and spoofing", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", itemId: "changed-6", reviewed: false, note: "Table values match both PDFs by a machine text check; not yet checked by a person." },
+    { topic: "Employment fraud", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", itemId: "changed-7", reviewed: false, note: "Table values match both PDFs by a machine text check; not yet checked by a person." },
+    { topic: "Tech support fraud", previousPages: [3, 15, 20, 21], currentPages: [9, 10, 11, 18, 19], result: "changed", itemId: "changed-8", reviewed: false, note: "Table values match both PDFs by a machine text check; not yet checked by a person." },
+    { topic: "Non-payment and non-delivery", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", itemId: "changed-9", reviewed: false, note: "Label capitalisation treated as vocabulary only." },
+    { topic: "Business email compromise", previousPages: [3, 11, 20, 21], currentPages: [9, 10, 15, 18, 19], result: "changed", itemId: "changed-10", reviewed: false, note: "Table values used for the comparison; the 2023 narrative rounds the same figure. A person should decide whether a near-flat complaint count is worth a finding of its own." },
+    { topic: "Confidence and romance fraud", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", itemId: "changed-11", reviewed: false, note: "Label change treated as vocabulary only." },
+    { topic: "Credit card and check fraud", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", itemId: "changed-12", reviewed: false, note: "Table values match both PDFs by a machine text check; not yet checked by a person." },
+    { topic: "Ransomware", previousPages: [3, 13, 14, 20, 21], currentPages: [3, 9, 10, 12, 15, 18, 19], result: "changed", itemId: "changed-13", reviewed: false, note: "The 2024 introduction's 9 percent on p. 3 sits in a sentence about critical infrastructure and does not say which complaints it counts; the table's 3,156 and 2,825 give 11.7 percent*. The table figures are used; a person should decide which complaints the 9 percent covers. * Our calculation from the printed figures; the report does not state it." },
+    { topic: "Complainants aged 60 and older", previousPages: [3, 17], currentPages: [3, 8, 26, 27, 28, 29, 30, 31, 32, 33], result: "changed", itemId: "changed-14", reviewed: false, note: "Both editions exclude complaints without an associated age range. The 2024 elder-fraud section repeats the 147,127 complaint count from the age-group table and prints $4.885 billion in losses (p. 27) where the table prints $4.8 billion; its other panels are different measures and are not compared." },
+    { topic: "Cyber-enabled fraud aggregate", previousPages: [], currentPages: [11], result: "structural", itemId: "changed-15", reviewed: false, note: "An equivalent aggregate was not found by text match in the 2023 report; all 34 pages returned text. The category basket needs to be confirmed before any year-over-year comparison. The two hits for cyber-enabled in the 2023 report are on pp. 4 and 15; neither is an aggregate." },
+    { topic: "Cyber threats aggregate", previousPages: [13, 14], currentPages: [12, 15], result: "structural", itemId: "changed-16", reviewed: false, note: "The 2024 report's cyber-threat language covers ransomware, viruses and malware, data breaches, Denial of Service attacks and other attack vectors. The 2023 critical-infrastructure count is for ransomware only. The two counts are not the same scope and are not compared." },
+    { topic: "Dedicated report sections", previousPages: [12, 17], currentPages: [26, 34], result: "structural", reviewed: false, note: "The 2024 report gives elder fraud (pp. 26 to 33) and cryptocurrency fraud (pp. 34 to 40) their own sections. Absence check: searched all 34 pages of the 2023 report. Not found by text match: the phrase elder fraud on any page, the phrase cryptocurrency fraud on any page, or either heading in the 2023 contents on p. 2. Elder occurs once, on p. 3; older adults on pp. 15 and 34; cryptocurrency on pp. 11, 12, 20, 21 and 34. The 2023 report carries figures for both topics in other sections (age-group table p. 17, investment section p. 12, descriptor tables pp. 20 and 21), so this is recorded as a change in how the report is organised with no new measure. No finding is written. A person should confirm." },
+    { topic: "Ransomware variant rankings", previousPages: [14], currentPages: [12], result: "structural", itemId: "changed-18", reviewed: false, note: "The stated populations differ. The underlying chart populations should be checked before this is read as a change in which variants lead." },
+    { topic: "Data and methodology caveats", previousPages: [30, 31, 32, 33], currentPages: [41, 42, 43, 44], result: "structural", itemId: "changed-19", reviewed: false, note: "The caveats are continuous; the appendix lettering changes between the editions." },
+    { topic: "Crime-type table descriptors", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "structural", itemId: "changed-20", reviewed: false, note: "Both editions print descriptors under the crime-type tables. 2023 pp. 20 and 21 list Cryptocurrency and Cryptocurrency Wallet; 2024 pp. 9 and 10 list Cryptocurrency only. Neither edition's three-year tables carry descriptor rows. A wallet descriptor was not found by text match in the 2024 report. Not published as a removal; a person should confirm." },
+    { topic: "Identity theft", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", reviewed: false, note: "Both editions' tables give different complaint and loss figures: 19,778 to 21,403 complaints and $126,203,809 to $174,354,745 in losses. Not written up as a finding." },
+    { topic: "Government impersonation", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", reviewed: false, note: "14,190 to 17,367 complaints and $394,050,518 to $405,624,084 in losses. Not written up as a finding." },
+    { topic: "Harassment and stalking", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", reviewed: false, note: "9,587 to 11,672 complaints and $9,677,332 to $10,611,223 in losses. Not written up as a finding." },
+    { topic: "Real estate fraud", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", reviewed: false, note: "9,521 to 9,359 complaints and $145,243,348 to $173,586,820 in losses. Not written up as a finding." },
+    { topic: "Other crime types", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", reviewed: false, note: "8,808 to 12,318 complaints and $240,053,059 to $280,278,325 in losses. Not written up as a finding." },
+    { topic: "Advanced fee fraud", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", reviewed: false, note: "8,045 to 7,097 complaints and $134,516,577 to $102,074,512 in losses. Not written up as a finding." },
+    { topic: "Lottery, sweepstakes and inheritance", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", reviewed: false, note: "4,168 to 3,690 complaints and $94,502,836 to $102,212,250 in losses. Not written up as a finding." },
+    { topic: "Overpayment", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", reviewed: false, note: "4,144 to 2,705 complaints and $27,955,195 to $21,452,521 in losses. The 2,705 figure belongs to this category and not to ransomware." },
+    { topic: "Data breach", previousPages: [20, 21], currentPages: [9, 10, 12, 18, 19], result: "changed", reviewed: false, note: "3,727 to 3,204 complaints and $534,397,222 to $364,855,818 in losses. Published as a separate category from personal data breach and not written up as a finding." },
+    { topic: "Crimes against children", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", reviewed: false, note: "2,361 to 4,472 complaints and $2,031,485 to $519,424 in losses. Not written up as a finding." },
+    { topic: "Threats of violence", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", reviewed: false, note: "1,697 to 1,360 complaints and $13,531,178 to $1,842,186 in losses. Not written up as a finding." },
+    { topic: "Intellectual property, copyright and counterfeit", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", reviewed: false, note: "1,498 to 1,583 complaints and $7,555,329 to $8,715,512 in losses. Not written up as a finding." },
+    { topic: "SIM swap", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", reviewed: false, note: "1,075 to 982 complaints and $48,798,103 to $25,983,946 in losses. Not written up as a finding." },
+    { topic: "Malware", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", reviewed: false, note: "659 to 441 complaints and $1,213,317 to $1,365,945 in losses. Not written up as a finding." },
+    { topic: "Botnet", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", reviewed: false, note: "540 to 587 complaints and $22,422,708 to $8,860,202 in losses. Not written up as a finding." },
+    { topic: "Cryptocurrency descriptor", previousPages: [20, 21], currentPages: [9, 10, 35], result: "changed", reviewed: false, note: "Printed figures, quoted in changed-20: 2023 p. 20 'Descriptors* Cryptocurrency 43,653' and p. 21 'Descriptors** Cryptocurrency $3,809,090,856'; 2024 p. 9 'Descriptor** Cryptocurrency 149,686', p. 10 'Descriptor** Cryptocurrency $9,322,335,911' and p. 35 '66% Increase in Losses', with no baseline named for the 66 percent. The ratio of the two printed loss totals is 2.447*, a rise of 144.7 percent*. * Our calculation from the printed figures; the report does not state it. The basis of the 66 percent is open." },
+    { topic: "Cryptocurrency wallet descriptor", previousPages: [20, 21], currentPages: [], result: "not-found", reviewed: false, note: "Present in the 2023 tables on pp. 20 and 21. All 47 pages of the 2024 report were searched and the phrase does not appear. Recorded as not found by text match rather than dropped; a person should confirm before it is read as a removal." },
+    { topic: "Recovery Asset Team", previousPages: [3, 9, 10], currentPages: [13, 15, 17], result: "changed", reviewed: false, note: "Both editions report Financial Fraud Kill Chain outcomes on different measures: the 2023 edition gives 3,008 incidents, $758.05 million in potential losses, a $538.39 million monetary hold and a 71 percent success rate; the 2024 report gives 3,020 complaints, $848.4 million attempted theft, $469.1 million frozen domestically and $92.5 million internationally, and a 66 percent success rate. The two sets are not the same measure, so no comparison is published." },
+    { topic: "State and international complaint geography", previousPages: [18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29], currentPages: [16, 17, 18, 19, 20, 21, 22, 23, 32, 33, 39, 40], result: "changed", reviewed: false, note: "Both editions publish international complaint country tables and state complaint tables. The 2024 report also gives state loss tables. Rankings and denominators were not compared entry by entry in this pass." },
+    { topic: "Definitions", previousPages: [30, 31, 32], currentPages: [42, 43], result: "changed", reviewed: false, note: "Both editions publish a definitions appendix. The wording was not compared term by term in this pass." },
+    { topic: "Public service announcements and educational material", previousPages: [34], currentPages: [45, 46, 47], result: "changed", reviewed: false, note: "The 2023 edition lists published announcements in Appendix C on p. 34. The 2024 report lists them in Appendix D on pp. 45 and 46 and adds an educational-materials appendix on p. 47. Individual entries were not compared." },
   ],
   reviewStatus: "draft",
 };
@@ -1647,7 +2899,7 @@ const ic3DraftPage: ChangePage = {
     {
       kind: "changed",
       title: "Ransomware complaint and loss figures change",
-      text: "The 2025 report lists 3,611 ransomware complaints and more than $32 million in losses; the 2024 report lists 2,705 complaints and $12.473 million in adjusted losses.",
+      text: "The 2025 report lists 3,611 ransomware complaints and more than $32 million in losses; the 2024 report lists 3,156 complaints and $12.473 million in adjusted losses.",
       anchor: "changed-2",
       placeholder: false,
     },
@@ -1696,13 +2948,13 @@ const ic3DraftPage: ChangePage = {
       id: "changed-2",
       block: "changed",
       title: "Ransomware complaint and adjusted-loss counts change",
-      summary: "The 2025 report lists 3,611 ransomware complaints and more than $32 million in losses. The 2024 report lists 2,705 complaints and $12,473,156 in adjusted losses.",
+      summary: "The 2025 report lists 3,611 ransomware complaints and more than $32 million in losses. The 2024 report lists 3,156 complaints and $12,473,156 in adjusted losses.",
       category: "numbers",
       quotes: [
-        evidence("previous", "Ransomware                          2,705     4,144     6,183", 18),
-        evidence("previous", "Ransomware *                                    $12,473,156", 9),
-        evidence("current", "Ransomware               3,611", 7),
-        evidence("current", "Ransomware                       $32,320,105 $12,473,156 $59,641,384", 26),
+        evidence("previous", "Ransomware 3,156 2,825 2,385", 18),
+        evidence("previous", "Ransomware * $12,473,156", 10),
+        evidence("current", "Ransomware 3,611", 7),
+        evidence("current", "Ransomware $32,320,105 $12,473,156 $59,641,384", 26),
       ],
       terms: [],
       question: "How do the 2025 and 2024 ransomware counts compare with the reports' notes about adjusted-loss limitations?",

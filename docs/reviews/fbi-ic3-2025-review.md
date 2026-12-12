@@ -37,8 +37,8 @@ Multi-column crime-type tables in both IC3 PDFs produce vertically shifted rows 
 `pdftotext` extraction (for example, `Lottery/Sweepstakes/Inheritance` wraps onto two lines on 2024
 p. 9, and the columns after `Other` shift vertically on 2024 p. 18 and 2025 p. 25). All table counts
 cited below were checked against the PDF row alignment rather than raw horizontal text proximity.
-This also resolves an error in the existing `origin/main` draft (`src/content/sample.ts`, `ic3DraftPage`
-`changed-2`), which currently cites the shifted `Overpayment` row (`2,705`) as 2024 ransomware.
+This also matches the PR #18 correction in `origin/main` (`src/content/sample.ts`, `ic3DraftPage`
+`changed-2`), which now uses `3,156` (2024 p. 18) and `$12,473,156` (2024 p. 10).
 
 ## Candidate executive highlights
 
@@ -300,9 +300,8 @@ similarly shifts columns after `Other` on 2024 p. 18 and 2025 p. 25.
 
 The **only** remaining discrepancy is between the 2024 introduction's prose statement that
 ransomware complaints were “rising 9% from 2023” (2024 p. 3) and the table ratio `3,156 / 2,825`
-(+11.7%). In addition, the existing `origin/main` draft (`src/content/sample.ts`, `ic3DraftPage`
-`changed-2`) erroneously quotes `2,705` as 2024 ransomware and must be corrected to `3,156` in the
-content PR.
+(+11.7%). The existing `origin/main` draft (`src/content/sample.ts`, `ic3DraftPage` `changed-2`)
+already uses the aligned `3,156` count as of PR #18 (`5fce254`).
 
 ### C-02 — 2025 elder-fraud table inconsistencies (verified)
 
@@ -360,9 +359,9 @@ does not mean the underlying statement has human approval.
 
 ## Questions and handoff
 
-1. Fix `src/content/sample.ts` (`ic3DraftPage`, `changed-2`) to use the aligned 2024 ransomware count
-   (`3,156`), not the shifted `Overpayment` row (`2,705`), and note the 2024 p. 3 prose (9%) vs. table
-   (+11.7%) discrepancy.
+1. Keep the aligned 2024 ransomware count (`3,156`, already fixed in PR #18) when rebuilding
+   `ic3DraftPage` in `src/content/sample.ts`, and note the 2024 p. 3 prose (9%) vs. table (+11.7%)
+   discrepancy.
 2. Resolve the 2025 elder-fraud `Tech/Customer Support` / `Threats of Violence` single-complaint
    ($149,200) shift between pp. 45–46 and pp. 47–48 (C-02).
 3. Confirm whether the 2024 and 2025 Tech Support / Tech/Customer Support table labels use the same

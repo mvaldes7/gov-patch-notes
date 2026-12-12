@@ -28,7 +28,7 @@ These rules apply to everyone who works in this repo: Builder, Architect, Produc
 ## Content rules
 
 1. **Never invent findings, numbers or quotes.** A change or statement item without an exact quote and a page number must be marked `placeholder: true`. `pnpm content:check` enforces this.
-2. **Two-part impacts and risks.** "Stated by the source" is quoted from the report. "Tracker's reading" is the tracker's own interpretation and renders only when `reading.approved` is true with `approvedBy` and `approvedOn`. Mike approves readings. Unapproved reading text must never reach the static export (a Playwright test greps `out/`).
+2. **Two-part impacts and risks.** "Stated by the source" is quoted from the report. "Our Take" (the user-facing label for the tracker's reading, stored in the reading field) is the tracker's own interpretation and renders only when `reading.approved` is true with `approvedBy` and `approvedOn`. Mike approves readings. Unapproved reading text must never reach the static export (a Playwright test greps `out/`).
 3. **Link out to official PDFs. Do not host them.** Use only official URLs that have been fetched and confirmed to load. Leave a `TODO` in the edition's `todos` wherever a URL is unconfirmed.
 4. **Plain topic names** for themes (for example Ransomware, China, Critical infrastructure). Do not use NIST CSF functions (Govern, Identify, Protect, Detect, Respond, Recover).
 5. **Differences are questions, not conclusions.** A topic missing from a newer edition is "not found by text match" and is asked about, not explained. Use neutral labels (structure, scope, vocabulary, numbers), not adjectives like "weakened".

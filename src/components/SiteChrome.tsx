@@ -7,7 +7,7 @@ export function NoticeStrip() {
     <div className="notice-strip">
       <div className="wrap">
         <strong>Review in progress</strong>
-        <span>Draft and example pages are labeled. Example items and unapproved readings are not findings or published readings.</span>
+        <span>Draft and example pages are labeled. Example items and unapproved Our Takes are not findings or published Our Takes.</span>
       </div>
     </div>
   );
@@ -82,7 +82,7 @@ export function SiteFooter() {
           </div>
         </div>
         <p className="fine">
-          Reports are works of the U.S. government and are linked, not hosted. Summaries and readings are this site&rsquo;s own and
+          Reports are works of the U.S. government and are linked, not hosted. Summaries and Our Takes are this site&rsquo;s own and
           are not official statements. Differences between editions are shown as questions, not conclusions. The site uses no agency
           seals or logos. Draft and example content is labeled page by page.
         </p>

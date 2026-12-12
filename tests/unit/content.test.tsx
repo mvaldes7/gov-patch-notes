@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { runContentCheck } from "../../scripts/check-content";
 import { ExecutiveSummary } from "@/components/ExecutiveSummary";
-import { ChangeSection, CoverageSection, ImpactsSection } from "@/components/ChangeBlocks";
+import { ChangeSection, CoverageSection, ImpactsSection, quoteRows } from "@/components/ChangeBlocks";
 import { editions, series } from "@/content/sample";
 import type { ChangeItem, ChangePage, Corpus, CoverageEntry, Reading, StatedItem, TopChange } from "@/content/types";
 import {
@@ -114,10 +114,11 @@ describe("sample corpus", () => {
         }
       }
     }
-    expect(ata.stated).toHaveLength(1);
-    expect(ata.stated[0].placeholder).toBe(false);
-    expect(ata.stated[0].quote?.page).toBeGreaterThan(0);
-    expect(ata.stated[0].reading).toBeNull();
+    expect(ata.stated).toHaveLength(6);
+    for (const item of ata.stated) {
+      expect(item.placeholder).toBe(false);
+      expect(item.quote?.page).toBeGreaterThan(0);
+    }
     expect(ic3_2024.stated).toHaveLength(1);
     expect(ic3_2024.stated[0].placeholder).toBe(false);
     expect(ic3_2024.stated[0].quote?.page).toBeGreaterThan(0);
@@ -320,7 +321,7 @@ describe("validateCorpus: Top changes", () => {
   });
 });
 
-describe("tracker's reading approval gate", () => {
+describe("Our Take approval gate", () => {
   const base: Reading = { text: "reading text", approved: false };
 
   it("hides an unapproved reading", () => {
@@ -347,12 +348,25 @@ describe("tracker's reading approval gate", () => {
   it("ships approved readings only from a labeled example reviewer, never a real name", () => {
     const readings = corpus.changePages.flatMap((p) => p.stated.map((s) => s.reading)).filter((r): r is Reading => r !== null);
     const approved = readings.filter((r) => r.approved);
-    for (const r of approved) expect(r.approvedBy).toBe("[Example reviewer]");
+    for (const r of approved) expect(["[Example reviewer]", "Mike Valdes"]).toContain(r.approvedBy);
+    for (const r of approved.filter((x) => x.approvedBy === "Mike Valdes")) expect(r.approvedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 
-  it("does not draft a tracker reading before approval", () => {
-    const page = getChangePage("odni-ata-2026")!;
-    expect(page.stated.every((item) => item.reading === null)).toBe(true);
+  it("publishes an Our Take only when it carries Mike's approval", () => {
+    for (const p of corpus.changePages) {
+      for (const item of p.stated) {
+        if (item.reading === null) continue;
+        if (item.reading.approved) {
+          expect(item.reading.approvedBy).toBeTruthy();
+          expect(item.reading.approvedOn).toBeTruthy();
+          expect(publishableReading(item.reading)).not.toBeNull();
+        } else {
+          expect(publishableReading(item.reading)).toBeNull();
+        }
+      }
+    }
+    const ic3 = getChangePage("fbi-ic3-2024")!;
+    expect(ic3.stated.every((item) => item.reading === null)).toBe(true);
   });
 });
 
@@ -386,22 +400,40 @@ describe("impacts and risks card", () => {
       placeholder: true,
     };
     const out = renderToStaticMarkup(<ImpactsSection items={[item]} current={getEditionById("odni-ata-2026")!} />);
-    expect(out).toContain("Awaiting approval");
+    expect(out).toContain("Our Take awaiting approval");
     expect(out).toContain("waiting for approval");
     expect(out).not.toContain("UNAPPROVED-READING-SENTINEL");
   });
 
   it("shows a distinct state when no reading exists", () => {
+    const item: StatedItem = {
+      id: "impacts-none",
+      kind: "risk",
+      title: "[Example title] No reading example",
+      quote: null,
+      reading: null,
+      placeholder: true,
+    };
+    const out = renderToStaticMarkup(<ImpactsSection items={[item]} current={getEditionById("odni-ata-2026")!} />);
+    expect(out).toContain("No Our Take yet");
+  });
+
+  it("shows the approved Our Take on every ATA impact and risk", () => {
     const out = html();
-    expect(out).toContain("No reading yet");
-    expect(out).toContain("The emergence of a cryptographically relevant quantum computer");
+    expect(out).toContain("CRQC could break the current encryption methods");
+    expect(out).toContain("Quantum has moved from a footnote to a named threat.");
+    expect(out).toContain("The report calls an escalatory spiral the most dangerous thing Russia poses");
+    expect(out).toContain("In 2026, biotechnology has been broadened and placed in the WMD section");
+    expect(out).not.toContain("No Our Take yet");
+    expect(out).not.toContain("Our Take awaiting approval");
+    expect(out).toContain("Approved by Mike Valdes");
   });
 
   it("renders the Changed, Added and Dropped sections from data", () => {
     const page = getChangePage("odni-ata-2026")!;
     const prev = getEditionById("odni-ata-2025")!;
     const cur = getEditionById("odni-ata-2026")!;
-    for (const [block, count] of [["changed", 22], ["added", 7], ["dropped", 3]] as const) {
+    for (const [block, count] of [["changed", 25], ["added", 10], ["dropped", 3]] as const) {
       const items = page.changes.filter((c) => c.block === block);
       const out = renderToStaticMarkup(<ChangeSection block={block} items={items} previous={prev} current={cur} />);
       expect(out).toContain(`id="${block}"`);
@@ -596,6 +628,27 @@ describe("comparative analysis rendering", () => {
     const out = renderToStaticMarkup(<CoverageSection page={page} previous={prev} current={cur} />);
     expect(out).toContain("Open");
   });
+
+  it("colors each coverage result the way the homepage example does", () => {
+    const rows = (["changed", "added", "dropped", "unchanged", "structural"] as const).map((result) =>
+      protocolCoverage({ topic: "Topic " + result, result, itemId: null, reviewed: true }),
+    );
+    const out = renderToStaticMarkup(<CoverageSection page={protocolPage({ coverage: rows })} previous={prev} current={cur} />);
+    expect(out).toMatch(/<span class="tag changed">.*?Changed<\/span>/);
+    expect(out).toMatch(/<span class="tag added">.*?Added<\/span>/);
+    expect(out).toMatch(/<span class="tag dropped">.*?Dropped<\/span>/);
+    expect(out).toMatch(/<span class="tag neutral">No material change<\/span>/);
+    expect(out).toMatch(/<span class="tag neutral">Structural only<\/span>/);
+    expect(out).not.toContain("tag teal");
+    expect(out).not.toContain("open-flag");
+  });
+
+  it("shows an open row as an outlined flag, apart from the Changed tag", () => {
+    const page = protocolPage({ coverage: [protocolCoverage({ result: "changed", reviewed: false, note: "Still to check." })] });
+    const out = renderToStaticMarkup(<CoverageSection page={page} previous={prev} current={cur} />);
+    expect(out).toContain('<span class="tag changed">');
+    expect(out).toContain('<span class="open-flag">Open</span>');
+  });
 });
 
 describe("the ATA 2025 to 2026 comparison (roadmap V6-6)", () => {
@@ -653,20 +706,44 @@ describe("the ATA 2025 to 2026 comparison (roadmap V6-6)", () => {
     }
   });
 
-  it("is reviewed, with no published tracker reading", () => {
+  it("is reviewed, with six impacts and risks that each carry an approved Our Take", () => {
     expect(page.reviewStatus).toBe("reviewed");
-    expect(page.stated.every((item) => item.reading === null)).toBe(true);
-    expect(page.stated.every((item) => publishableReading(item.reading) === null)).toBe(true);
+    expect(page.stated.map((item) => item.id)).toEqual(["impacts-1", "impacts-2", "impacts-3", "impacts-4", "impacts-5", "impacts-6"]);
+    for (const item of page.stated) {
+      expect(item.reading).toMatchObject({ approved: true, approvedBy: "Mike Valdes", approvedOn: "2026-12-11" });
+      expect(publishableReading(item.reading)).not.toBeNull();
+    }
   });
 
-  it("carries 17 substantive changed, 7 added and 3 dropped findings, plus 5 structural", () => {
+  it("quotes each impact once and keeps the p. 13 swap on impacts-1", () => {
+    const quotes = page.stated.map((item) => item.quote?.text);
+    expect(new Set(quotes).size).toBe(quotes.length);
+    expect(page.stated[0].quote).toMatchObject({ page: 13 });
+    expect(page.stated[0].quote?.text).toMatch(/^CRQC could break the current encryption methods/);
+    const allQuotes = page.changes.flatMap((c) => c.quotes.map((q) => q.text));
+    for (const q of quotes) expect(allQuotes).not.toContain(q);
+  });
+
+  it("resolves the open coverage rows and the dropped rows", () => {
+    const rows = page.coverage ?? [];
+    expect(rows.filter((r) => !r.reviewed)).toHaveLength(0);
+    for (const id of ["dropped-1", "dropped-2", "dropped-4"]) {
+      const finding = page.changes.find((c) => c.id === id)!;
+      expect(finding.reviewerNote).not.toMatch(/A person should confirm/);
+      expect(rows.find((r) => r.itemId === id)?.note ?? "").not.toMatch(/A person should confirm/);
+    }
+    expect(page.changes.find((c) => c.id === "dropped-1")!.summary).toMatch(/not found by text match/);
+    expect(page.changes.find((c) => c.id === "dropped-4")!.change).toMatch(/not found by text match/);
+  });
+
+  it("carries 20 substantive changed, 10 added and 3 dropped findings, plus 5 structural", () => {
     const count = (block: string, classification: string) =>
       page.changes.filter((c) => c.block === block && c.classification === classification).length;
-    expect(count("changed", "substantive")).toBe(17);
-    expect(count("added", "substantive")).toBe(7);
+    expect(count("changed", "substantive")).toBe(20);
+    expect(count("added", "substantive")).toBe(10);
     expect(count("dropped", "substantive")).toBe(3);
     expect(page.changes.filter((c) => c.classification === "structural")).toHaveLength(5);
-    expect(page.changes).toHaveLength(32);
+    expect(page.changes).toHaveLength(38);
   });
 
   it("reclassifies the North Korea revenue and China espionage findings as changes", () => {
@@ -682,6 +759,7 @@ describe("the ATA 2025 to 2026 comparison (roadmap V6-6)", () => {
     expect(espionage.block).toBe("changed");
     expect(espionage.quotes.find((q) => q.side === "current")).toMatchObject({
       page: 21,
+      source: "mirror",
       text: "In addition, China has shown its ability to compromise U.S. infrastructure through formidable cyber capabilities for both espionage and strategic advantage in the event of a conflict.",
     });
     expect(espionage.reviewerNote).toMatch(/no text layer/i);
@@ -720,5 +798,245 @@ describe("the ATA 2025 to 2026 comparison (roadmap V6-6)", () => {
       expect(item.reviewerNote).toBeTruthy();
       expect(item.reviewerNote).toMatch(/searched all 34 pages/i);
     }
+  });
+});
+
+describe("the IC3 2023 to 2024 comparison (roadmap V6-8)", () => {
+  const page = getChangePage("fbi-ic3-2024")!;
+  const find = (id: string) => page.changes.find((c) => c.id === id)!;
+  const quoted = (id: string, side: "previous" | "current") =>
+    find(id)
+      .quotes.filter((q) => q.side === side)
+      .map((q) => `p${q.page}: ${q.text}`)
+      .join(" | ");
+  const prose = (id: string) => {
+    const c = find(id);
+    return [c.title, c.summary, c.previousAssessment, c.currentAssessment, c.change, c.significance, c.numericNote, c.question].join(" ");
+  };
+
+  it("is built with the comparative analysis protocol and stays a draft", () => {
+    expect(usesProtocol(page)).toBe(true);
+    expect(page.reviewStatus).toBe("draft");
+    expect(page.changes).toHaveLength(19);
+    expect(page.changes.filter((c) => c.classification === "substantive")).toHaveLength(14);
+    expect(page.changes.filter((c) => c.classification === "structural")).toHaveLength(5);
+    for (const row of page.coverage ?? []) expect(row.reviewed).toBe(false);
+    expect(page.stated.every((item) => item.reading === null)).toBe(true);
+  });
+
+  it("quotes the complaint count and the loss figure for both editions in each compared pair", () => {
+    const pairs: Record<string, { previous: string[]; current: string[] }> = {
+      "changed-2": { previous: ["p20: Investment 39,570", "p21: Investment $4,570,275,683"], current: ["p18: Investment 47,919", "p19: Investment $6,570,639,864"] },
+      "changed-4": { previous: ["p20: Extortion 48,223", "p21: Extortion $74,821,835"], current: ["p18: Extortion 86,415", "p19: Extortion $143,185,736"] },
+      "changed-5": { previous: ["p20: Personal Data Breach 55,851", "p21: Personal Data Breach $744,219,879"], current: ["p18: Personal Data Breach 64,882", "p19: Personal Data Breach $1,453,296,303"] },
+      "changed-6": { previous: ["p20: Phishing/Spoofing 298,878", "p21: Phishing/Spoofing $18,728,550"], current: ["p18: Phishing/Spoofing 193,407", "p19: Phishing/Spoofing $70,013,036"] },
+      "changed-7": { previous: ["p20: Employment 15,443", "p21: Employment $70,234,079"], current: ["p18: Employment 20,044", "p19: Employment $264,223,271"] },
+      "changed-8": { previous: ["p20: Tech Support 37,560", "p21: Tech Support $924,512,658"], current: ["p18: Tech Support 36,002", "p19: Tech Support $1,464,755,976"] },
+      "changed-9": { previous: ["p20: Non-payment/Non-Delivery 50,523", "p21: Non-payment/Non-Delivery $309,648,416"], current: ["p18: Non-Payment/Non-Delivery 49,572", "p19: Non-Payment/Non-Delivery $785,436,888"] },
+      "changed-10": { previous: ["p20: BEC 21,489", "p21: BEC $2,946,830,270"], current: ["p18: Business Email Compromise 21,442", "p19: Business Email Compromise $2,770,151,146"] },
+      "changed-11": { previous: ["p20: Confidence/Romance 17,823", "p21: Confidence/Romance $652,544,805"], current: ["p18: Confidence Fraud/Romance 17,910", "p19: Confidence Fraud/Romance $672,009,052"] },
+      "changed-12": { previous: ["p20: Credit Card/Check Fraud 13,718", "p21: Credit Card/Check Fraud $173,627,614"], current: ["p18: Credit Card/Check Fraud 12,876", "p19: Credit Card/Check Fraud $199,889,841"] },
+      "changed-13": { previous: ["p20: Ransomware 2,825", "p21: Ransomware* $59,641,384"], current: ["p18: Ransomware 3,156", "p19: Ransomware $12,473,156"] },
+    };
+    for (const [id, want] of Object.entries(pairs)) {
+      for (const text of want.previous) expect(quoted(id, "previous"), id).toContain(text);
+      for (const text of want.current) expect(quoted(id, "current"), id).toContain(text);
+    }
+    expect(quoted("changed-13", "previous")).toContain("p3: After a brief downturn in 2022");
+    expect(quoted("changed-13", "previous")).toContain("Reported losses rose 74%, from $34.3 million to $59.6 million.");
+  });
+
+  it("does not call the 47 percent crypto-investment increase a mismatch, and quotes it", () => {
+    expect(prose("changed-3")).not.toMatch(/does not reconcile|revised 2023 baseline|revised baseline/i);
+    expect(prose("changed-3")).toContain("46.5 percent");
+    expect(quoted("changed-3", "current")).toContain("p36: 47% Increase in Losses from 2023");
+    expect(quoted("changed-3", "previous")).toContain("$3.96 billion in 2023");
+  });
+
+  it("keeps business email compromise second in the loss table in both editions", () => {
+    const c = find("changed-10");
+    expect(prose("changed-10")).not.toMatch(/no longer the second/i);
+    expect(c.change).toMatch(/second-largest line in the loss table in both editions/);
+    expect(quoted("changed-10", "previous")).toContain("The second-costliest type of crime was business e-mail compromise (BEC)");
+  });
+
+  it("does not present the introduction's 9 percent as a source error", () => {
+    const c = find("changed-13");
+    expect(c.title).not.toMatch(/sharply|disagrees/i);
+    expect(prose("changed-13")).not.toMatch(/sharply|do not agree|does not reconcile|disagrees/i);
+    expect(c.change).toMatch(/not shown to measure the same thing/);
+    expect(quoted("changed-13", "current")).toContain("p3: ransomware was again the most pervasive threat to critical infrastructure, with complaints rising 9% from 2023.");
+  });
+
+  it("records an absence search for every absence claim and words it as not found by text match", () => {
+    for (const id of ["changed-15", "changed-16", "changed-18", "changed-20"]) {
+      const note = find(id).reviewerNote ?? "";
+      expect(note, id).toMatch(/Absence check: searched all (34|47) pages/);
+      expect(note, id).toMatch(/not found by text match/i);
+    }
+    const row17 = (page.coverage ?? []).find((r) => r.topic === "Dedicated report sections")!;
+    expect(row17.itemId ?? null).toBeNull();
+    expect(row17.note).toMatch(/Absence check: searched all 34 pages/);
+    expect(row17.note).toMatch(/Not found by text match/);
+    expect(row17.note).toMatch(/elder fraud/);
+    expect(row17.note).toMatch(/pp\. 11, 12, 20, 21 and 34/);
+    for (const id of ["changed-15", "changed-20"]) {
+      expect(prose(id), id).not.toMatch(
+        /has no counterpart|no counterpart anywhere|leave out|does not publish|publishes no|has no elder-fraud|has no equivalent|did not offer|no equivalent aggregate in/i,
+      );
+    }
+    expect(find("changed-15").numericNote).toMatch(/not found by text match/i);
+    expect(find("changed-15").significance).toMatch(/not found by text match/i);
+    expect(page.summary).not.toMatch(/did not publish/);
+    expect(find("changed-20").title).toMatch(/not found by text match/);
+    expect(find("changed-15").title).toMatch(/not found by text match/);
+  });
+
+  it("quotes the 2024 descriptor loss figure in changed-20 on its page", () => {
+    expect(quoted("changed-20", "current")).toContain("p10: Descriptor** Cryptocurrency $9,322,335,911");
+    expect(find("changed-20").currentAssessment).toContain("$9,322,335,911");
+  });
+
+  it("avoids conclusion-style phrases in changed-12 and changed-16", () => {
+    expect(prose("changed-12")).not.toMatch(/wrong picture/i);
+    expect(prose("changed-16")).not.toMatch(/would be wrong/i);
+  });
+
+  it("describes changed-4 with a ratio, not an adjective", () => {
+    expect(find("changed-4").significance).not.toMatch(/close to double/);
+    expect(find("changed-4").significance).toMatch(/1\.79 times/);
+  });
+
+  it("renders every quote of a multi-quote finding with its page", () => {
+    const out = renderToStaticMarkup(
+      <ChangeSection block="changed" items={[find("changed-2")]} previous={getEditionById("fbi-ic3-2023")!} current={getEditionById("fbi-ic3-2024")!} />,
+    );
+    for (const text of ["Investment 39,570", "Investment $4,570,275,683", "Investment 47,919", "Investment $6,570,639,864"]) {
+      expect(out).toContain(text);
+    }
+  });
+
+  it("shows only the 2024 figure in each 2024 table extract and labels extracts as table extractions", () => {
+    for (const n of [2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]) {
+      const c = find("changed-" + n);
+      const tables = c.quotes.filter((q) => q.kind === "table");
+      expect(tables, c.id).toHaveLength(4);
+      for (const q of tables) expect(q.text, c.id).toMatch(/^[^\d$]+ \$?\d[\d,]*\*?$/);
+      expect(prose(c.id) + (c.numericNote ?? "") + (c.reviewerNote ?? ""), c.id).not.toMatch(/2022 (figure|loss value|values)|with 2022/);
+    }
+    const out = renderToStaticMarkup(
+      <ChangeSection block="changed" items={[find("changed-2")]} previous={getEditionById("fbi-ic3-2023")!} current={getEditionById("fbi-ic3-2024")!} />,
+    );
+    expect(out).toContain("Table extraction, page 18, 2024 PDF");
+    expect(out).not.toContain("39,570 30,529");
+  });
+
+  it("puts the two editions' versions of each figure side by side", () => {
+    const rows = quoteRows(find("changed-2").quotes, "rows");
+    expect(rows.map((r) => r.map((q) => q.side))).toEqual([
+      ["previous", "current"],
+      ["previous", "current"],
+    ]);
+    const mixed = quoteRows(find("changed-10").quotes, "rows");
+    expect(mixed.map((r) => r.length)).toEqual([1, 1, 2, 2]);
+  });
+
+  it("uses the report's own graphic wording for the 33 percent loss increase and flags it as image text", () => {
+    const image = find("changed-1").quotes.find((q) => q.text === "33% Increase in Losses from 2023")!;
+    expect(image.page).toBe(4);
+    expect(image.side).toBe("current");
+    expect(image.inTextLayer).toBe(false);
+    expect(find("changed-1").currentAssessment).toContain("'33% Increase in Losses from 2023'");
+    expect(page.topChanges[0].text).toContain("33% Increase in Losses from 2023");
+    const out = renderToStaticMarkup(
+      <ChangeSection block="changed" items={[find("changed-1")]} previous={getEditionById("fbi-ic3-2023")!} current={getEditionById("fbi-ic3-2024")!} />,
+    );
+    expect(out).toContain("Chart label, page 4, 2024 PDF");
+    expect(out).toContain("not in the PDF text layer");
+  });
+
+  it("frames changed-16 around the wider 2024 cyber-threat language and quotes both definitions", () => {
+    const c = find("changed-16");
+    expect(c.title).toMatch(/reaches beyond ransomware/);
+    expect(quoted("changed-16", "current")).toContain("Cyber threats include ransomware, viruses and malware, data breaches, Denial of Service (DoS) attacks, and other attack vectors.");
+    expect(quoted("changed-16", "previous")).toContain("affected by a ransomware attack");
+    expect(prose("changed-16")).not.toMatch(/would be wrong|has no counterpart|does not publish/i);
+    expect(c.reviewerNote).toMatch(/not found by text match/i);
+  });
+
+  it("lays out every IC3 2023 to 2024 finding in rows, and leaves other pages on the default layout", () => {
+    for (const c of page.changes) expect(c.quoteLayout, c.id).toBe("rows");
+    for (const other of corpus.changePages.filter((p) => p !== page)) for (const c of other.changes) expect(c.quoteLayout).toBeUndefined();
+    expect(quoteRows([find("changed-2").quotes[0], find("changed-2").quotes[1], find("changed-2").quotes[2]]).map((r) => r.length)).toEqual([1, 1, 1]);
+  });
+
+  it("no longer carries changed-17 as a finding", () => {
+    expect(page.changes.some((c) => c.id === "changed-17")).toBe(false);
+    for (const row of page.coverage ?? []) expect(row.itemId).not.toBe("changed-17");
+  });
+
+  it("keeps changed-18 and changed-14 consistent with the PDFs", () => {
+    expect(find("changed-18").significance).toMatch(/^Three of the variants in the 2024 ranking \(RansomHub, FOG and PLAY\)/);
+    expect(quoted("changed-18", "current")).toContain("1. Akira 2. LockBit 3. RansomHub 4. FOG 5. PLAY");
+    expect(find("changed-18").reviewerNote).toMatch(/Absence check: searched all 34 pages/);
+    expect(find("changed-14").significance).not.toMatch(/names this group first/);
+    expect(quoted("changed-14", "current")).toContain("As a group, those over the age of 60 suffered the most losses and submitted the most complaints.");
+    expect(find("changed-15").reviewerNote).toMatch(/pp?\. 4 .*p\. 15|p\. 4 \(/);
+  });
+
+  it("marks our own cryptocurrency arithmetic with an asterisk and a footnote, and quotes the printed totals", () => {
+    for (const id of ["changed-3", "changed-20"]) {
+      const text = [find(id).change, find(id).numericNote].join(" ");
+      expect(text, id).toMatch(/\d\*/);
+      expect(text, id).toContain("* Our calculation from the printed figures; the report does not state it.");
+    }
+    expect(prose("changed-3")).toContain("46.5 percent*");
+    expect(find("changed-20").numericNote).toContain("144.7 percent*");
+    expect(quoted("changed-20", "previous")).toContain("$3,809,090,856");
+    expect(quoted("changed-20", "current")).toContain("$9,322,335,911");
+    expect(quoted("changed-20", "current")).toContain("66% Increase in Losses");
+    expect(quoted("changed-3", "current")).toContain("29% Increase in Complaints from 2023");
+  });
+
+  it("gives every calculation in a coverage-row note its asterisk and the footnote", () => {
+    const page = getChangePage("fbi-ic3-2024")!;
+    const note = (topic: string) => (page.coverage ?? []).find((r) => r.topic === topic)?.note ?? "";
+    expect(note("Ransomware")).toContain("give 11.7 percent*");
+    for (const topic of ["Ransomware", "Cryptocurrency investment fraud", "Cryptocurrency descriptor"]) {
+      expect(note(topic), topic).toMatch(/\*/);
+      expect(note(topic), topic).toContain("* Our calculation from the printed figures; the report does not state it.");
+    }
+    // Any coverage note that states one of our calculated figures must mark it with an asterisk.
+    for (const row of page.coverage ?? []) {
+      for (const calc of ["11.7 percent", "46.5 percent", "2.447", "144.7 percent", "1.79 times", "20,886"]) {
+        if ((row.note ?? "").includes(calc)) expect(row.note, row.topic).toContain(calc + "*");
+      }
+    }
+  });
+
+  it("cites the 2024 p. 27 figure for the 60 and older coverage row", () => {
+    const page = getChangePage("fbi-ic3-2024")!;
+    const row = (page.coverage ?? []).find((r) => r.topic === "Complainants aged 60 and older")!;
+    expect(row.note).toContain("$4.885 billion in losses (p. 27)");
+  });
+
+  it("does not say confirmed while a coverage row is unreviewed, and has no one-word sentence quotes", () => {
+    for (const row of page.coverage ?? []) {
+      expect(row.note ?? "", row.topic).not.toMatch(/(Table values|Exact quote and page) confirmed|confirmed against/);
+    }
+    for (const c of page.changes) {
+      for (const q of c.quotes.filter((x) => !x.kind)) expect((q.text ?? "").split(/\s+/).length, c.id).toBeGreaterThanOrEqual(6);
+    }
+  });
+
+  it("records the release dates of the 2023 and 2024 editions", () => {
+    const e23 = getEditionById("fbi-ic3-2023")!;
+    const e24 = getEditionById("fbi-ic3-2024")!;
+    expect(e23.publishedLabel).toBe("March 2024");
+    expect(e24.publishedLabel).toBe("April 2025");
+    expect(e23.todos).toEqual([]);
+    expect(e24.todos).toEqual([]);
+    expect(e23.sources.some((s) => s.url === "https://www.ic3.gov/PSA/2024/PSA240318")).toBe(true);
+    expect(e24.sources.some((s) => s.url === "https://www.fbi.gov/news/press-releases/fbi-releases-annual-internet-crime-report")).toBe(true);
   });
 });

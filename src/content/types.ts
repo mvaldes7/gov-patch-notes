@@ -4,7 +4,7 @@
 // All sample content is a placeholder until a person has checked it against the source PDF.
 // Rules the schema encodes:
 //   - Never invent findings, numbers or quotes. A change item without a quote and page is a placeholder.
-//   - "Stated by the source" and "Tracker's reading" are separate. A reading never renders
+//   - "Stated by the source" and "Our Take" are separate. A reading never renders
 //     unless `reading.approved` is true (Mike's approval); see `publishableReading` in src/lib/content.ts.
 //   - PDFs are linked out to the official source, never hosted here.
 
@@ -162,6 +162,15 @@ export interface Quote {
    * edition's mirror copy, for example when the official PDF page is a scanned image with no text layer.
    */
   source?: SourceKind;
+  /**
+   * How the text appears on the page. Omitted means a sentence quoted from the report. "table" means cells copied
+   * from a printed table, shown as a table extraction. "chart" means text printed on a chart or panel, shown as a chart label.
+   */
+  kind?: "table" | "chart";
+  /** Short note shown beside the page, for example which column of a table the extract is from. */
+  note?: string;
+  /** False when the text is printed inside an image. A text search of the PDF cannot find it, so a person checks it on the page. */
+  inTextLayer?: false;
 }
 
 export interface ChangeItem {
@@ -202,12 +211,17 @@ export interface ChangeItem {
   reviewerNote?: string | null;
   /** Review status of this finding. */
   findingStatus?: "draft" | "reviewed";
+  /**
+   * How the quotes are laid out. "rows" puts each previous-edition quote that is followed by a current-edition quote
+   * beside it, so the two editions' versions of a figure sit side by side. Omitted keeps the default: a pair for two quotes, otherwise stacked.
+   */
+  quoteLayout?: "rows";
 }
 
 export type StatementKind = "impact" | "risk";
 
 /**
- * One impact or risk, in two parts: what the source says (`quote`) and the tracker's reading (`reading`).
+ * One impact or risk, in two parts: what the source says (`quote`) and Our Take (`reading`).
  * The reading renders only after it is approved.
  */
 export interface StatedItem {
@@ -249,7 +263,7 @@ export interface ChangePage {
   /** Executive summary blocks, capped at three (checked by `pnpm content:check`). */
   topChanges: TopChange[];
   changes: ChangeItem[];
-  /** Impacts and risks, each with the source's words and the tracker's reading. */
+  /** Impacts and risks, each with the source's words and Our Take. */
   stated: StatedItem[];
   /** Topic coverage audit (roadmap V6-3): every topic considered, and what the comparison found. */
   coverage?: CoverageEntry[];
