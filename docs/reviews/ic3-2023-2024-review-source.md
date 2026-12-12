@@ -26,7 +26,7 @@ critical infrastructure and does not say which complaints the 9% counts.
 
 Internal review output for the IC3 2024 change page (roadmap M2-2).
 
-**Status: Draft.** The source PDFs and cited text have been checked in this agent pass. Mike's page-by-page quote and interpretation review remains open. No tracker reading is drafted or approved, and no absence claim is classified as a dropped finding.
+**Status: Draft.** The source PDFs and cited text have been checked in this agent pass. Mike's page-by-page quote and interpretation review remains open. No Our Take is drafted or approved, and no absence claim is classified as a dropped finding.
 
 ## What was reviewed
 
@@ -218,7 +218,7 @@ This pass contains **14 candidate substantive, report-statistic findings**, exce
 3. Confirm that the crypto-investment categories in F-03 use comparable inclusion rules across reports.
 4. Decide whether to retain F-10's near-stable BEC totals as a detailed finding; its change is primarily in reported losses, not complaint volume.
 5. Complete a row-by-row review of geographic tables, Recovery Asset Team measures, and PSA/educational material if they are in scope for the change page.
-6. Mike to verify every quote and page against the PDFs, confirm the structural classifications and the three provisional highlights, and decide whether any tracker reading is warranted. No tracker reading is included here.
+6. Mike to verify every quote and page against the PDFs, confirm the structural classifications and the three provisional highlights, and decide whether any Our Take is warranted. No Our Take is included here.
 
 ## Repository follow-up
 

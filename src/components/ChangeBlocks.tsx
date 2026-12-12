@@ -1,4 +1,4 @@
-import type { ChangeBlock, ChangeDimension, ChangeItem, ChangePage, CoverageResult, Edition, StatedItem } from "@/content/types";
+import type { ChangeBlock, ChangeDimension, ChangeItem, ChangePage, CoverageResult, Edition, Quote, StatedItem } from "@/content/types";
 import { hasPendingReading, publishableReading } from "@/lib/content";
 import { QuoteBlock } from "./QuoteBlock";
 import { BlockTag, ExampleTag, Tag } from "./Tags";
@@ -30,9 +30,30 @@ const DIMENSION_LABELS: Record<ChangeDimension, string> = {
   confidence: "Confidence and sourcing",
 };
 
+/**
+ * Groups a changed finding's quotes into rows. With layout "rows", a previous-edition quote that is followed by a current-edition quote
+ * becomes one side-by-side row, so the two editions' versions of the same figure sit next to each other.
+ * Any other quote stands alone, in data order.
+ */
+export function quoteRows(quotes: Quote[], layout?: ChangeItem["quoteLayout"]): Quote[][] {
+  // Without the "rows" layout a finding shows a side-by-side pair when it has exactly two quotes and stacks anything else.
+  if (layout !== "rows") return quotes.length === 2 ? [quotes] : quotes.map((q) => [q]);
+  const rows: Quote[][] = [];
+  for (let i = 0; i < quotes.length; i++) {
+    const q = quotes[i];
+    const next = quotes[i + 1];
+    if (q.side === "previous" && next?.side === "current") {
+      rows.push([q, next]);
+      i++;
+    } else {
+      rows.push([q]);
+    }
+  }
+  return rows;
+}
+
 function ChangeItemView({ item, previous, current }: { item: ChangeItem; previous: Edition; current: Edition }) {
   const byEdition = (side: "previous" | "current") => (side === "previous" ? previous : current);
-  const pair = item.block === "changed" && item.quotes.length === 2;
   const structural = item.classification === "structural";
   return (
     <article className="item" id={item.id}>
@@ -84,12 +105,20 @@ function ChangeItemView({ item, previous, current }: { item: ChangeItem; previou
           ))}
         </ul>
       ) : null}
-      {pair ? (
-        <div className="pair">
-          {item.quotes.map((q, i) => (
-            <QuoteBlock key={`${q.side}-${i}`} quote={q} edition={byEdition(q.side)} />
-          ))}
-        </div>
+      {item.block === "changed" ? (
+        quoteRows(item.quotes, item.quoteLayout).map((row, r) =>
+          row.length === 2 ? (
+            <div className="pair" key={r}>
+              {row.map((q, i) => (
+                <QuoteBlock key={`${q.side}-${i}`} quote={q} edition={byEdition(q.side)} />
+              ))}
+            </div>
+          ) : (
+            <div key={r} style={{ marginTop: 16 }}>
+              <QuoteBlock quote={row[0]} edition={byEdition(row[0].side)} />
+            </div>
+          ),
+        )
       ) : (
         item.quotes.map((q, i) => (
           <div key={`${q.side}-${i}`} style={{ marginTop: 16 }}>
@@ -230,9 +259,11 @@ export function CoverageSection({ page, previous, current }: { page: ChangePage;
                 <td data-label={previous.label}>{pagesLabel(row.previousPages)}</td>
                 <td data-label={current.label}>{pagesLabel(row.currentPages)}</td>
                 <td data-label="Result">
-                  <Tag tone={row.result === "changed" || row.result === "added" || row.result === "dropped" ? "teal" : "neutral"}>
-                    {COVERAGE_LABELS[row.result]}
-                  </Tag>
+                  {row.result === "changed" || row.result === "added" || row.result === "dropped" ? (
+                    <BlockTag block={row.result}>{COVERAGE_LABELS[row.result]}</BlockTag>
+                  ) : (
+                    <Tag tone="neutral">{COVERAGE_LABELS[row.result]}</Tag>
+                  )}
                   {row.reviewed ? null : <span className="open-flag">Open</span>}
                 </td>
               </tr>
@@ -273,7 +304,7 @@ function ImpactItem({ item, current }: { item: StatedItem; current: Edition }) {
           {item.quote ? <QuoteBlock quote={item.quote} edition={current} showSide={false} /> : <p className="pending-note">Nothing entered yet.</p>}
         </div>
         <div className="ir-part">
-          <h4>Tracker&rsquo;s reading</h4>
+          <h4>Our Take</h4>
           {reading ? (
             <>
               <p className="reading">{reading.text}</p>
@@ -289,11 +320,11 @@ function ImpactItem({ item, current }: { item: StatedItem; current: Edition }) {
             <>
               <p className="pending-note">
                 {pending
-                  ? "A reading is drafted and waiting for approval. It is not shown until it is approved. The report\u2019s own words stay visible."
-                  : "No reading is published for this item yet. The report\u2019s own words stay visible."}
+                  ? "An Our Take is drafted and waiting for approval. It is not shown until it is approved. The report\u2019s own words stay visible."
+                  : "No Our Take is published for this item yet. The report\u2019s own words stay visible."}
               </p>
               <div className="approved">
-                <span className="badge wait">{pending ? "Awaiting approval" : "No reading yet"}</span>
+                <span className="badge wait">{pending ? "Our Take awaiting approval" : "No Our Take yet"}</span>
               </div>
             </>
           )}
@@ -312,7 +343,7 @@ export function ImpactsSection({ items, current }: { items: StatedItem[]; curren
         </span>
         <h2 id="impacts-h">Impacts and risks</h2>
         <p className="sub">
-          Each item has two parts. The left side is the report&rsquo;s own words. The right side is the tracker&rsquo;s reading, which
+          Each item has two parts. The left side is the report&rsquo;s own words. The right side is Our Take, which
           only appears after a named reviewer approves it.
         </p>
       </div>

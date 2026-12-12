@@ -21,6 +21,8 @@ export function QuoteBlock({
   tone?: "dropped" | "added";
 }) {
   const real = quote.text !== null && (quote.page !== null || !!quote.section);
+  // A table extraction or a chart label is not a sentence, so it is labelled as what it is and shown without quotation marks.
+  const kindLabel = quote.kind === "table" ? "Table extraction" : quote.kind === "chart" ? "Chart label" : null;
   // A quote can cite the edition's mirror copy, for example when the official PDF page has no text layer.
   const mirror = quote.source === "mirror" ? edition.sources.find((s) => s.kind === "mirror") : undefined;
   const source = mirror ?? primarySource(edition);
@@ -36,7 +38,9 @@ export function QuoteBlock({
           {edition.label} edition
         </span>
       ) : null}
-      {real ? (
+      {real && kindLabel ? (
+        <blockquote className="extract">{quote.text}</blockquote>
+      ) : real ? (
         <blockquote>&ldquo;{quote.text}&rdquo;</blockquote>
       ) : (
         <blockquote className="ph">[Example quote, page X] An exact sentence from the report will go here, with its page number.</blockquote>
@@ -45,7 +49,7 @@ export function QuoteBlock({
         {real && href ? (
           <a href={href} target="_blank" rel="noopener noreferrer">
             {quote.page !== null
-              ? `Page ${quote.page}, ${edition.label} PDF${mirror ? " (mirror copy)" : ""}`
+              ? `${kindLabel ? `${kindLabel}, page` : "Page"} ${quote.page}, ${edition.label} PDF${mirror ? " (mirror copy)" : ""}`
               : `${quote.section}, ${edition.label} page`}
             {" "}
             <ExternalArrow />
@@ -59,6 +63,7 @@ export function QuoteBlock({
             <ExampleTag>Quote is a placeholder</ExampleTag>
           </>
         )}
+        {real && quote.note ? <span className="quote-note">{quote.note}</span> : null}
       </figcaption>
     </figure>
   );
