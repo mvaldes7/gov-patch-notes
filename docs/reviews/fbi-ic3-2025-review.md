@@ -207,11 +207,12 @@ into F-04 to avoid duplicate topic coverage).
 - **Classification:** Substantive (`changed`).
 - **Canonical topic / dimension:** Personal data breach / `scale`.
 - **Finding:** Personal Data Breach complaints rise from 64,882 in 2024 to 67,456 in 2025, while
-  losses fall from $1,453,296,303 to $512,146,819. The reports separately list “Data Breach”; keep
-  these crime types distinct.
+  reported losses fall modestly from $1,453,296,303 to **$1,314,923,988**. _(Correction: an earlier
+  draft misread the adjacent `Other` row of `$512,146,819` from `pdftotext` as Personal Data Breach.)_
+  The reports separately list “Data Breach” (`$435,240,992` in 2025); keep these crime types distinct.
 - **Evidence:** 2024 p. 9: “Personal Data Breach 64,882”; p. 10: “Personal Data Breach
-  $1,453,296,303”; 2025 p. 7: “Personal Data Breach 67,456”; p. 8: “Personal Data Breach
-  $512,146,819”.
+  $1,453,296,303”; 2025 p. 7: “Personal Data Breach 67,456”; p. 8 (verified via `pypdf`):
+  “Personal Data Breach $1,314,923,988”.
 - **Question:** Verify category definitions and any adjustment changes before treating the loss
   movement as a direct change in impact.
 
