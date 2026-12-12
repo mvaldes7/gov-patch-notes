@@ -58,7 +58,7 @@ test("ATA page shows its approved Our Takes, and the IC3 page shows none before 
   await expect(page.getByText("UNAPPROVED-READING-SENTINEL")).toHaveCount(0);
   await expect(page.getByText("Tracker\u2019s reading")).toHaveCount(0);
   await page.goto("/series/fbi-ic3/2024/");
-  await expect(page.getByText("No reading yet").first()).toBeVisible();
+  await expect(page.getByText("No Our Take yet").first()).toBeVisible();
   await expect(page.getByText("Approved by Mike Valdes")).toHaveCount(0);
 });
 
@@ -215,7 +215,7 @@ test.describe("change page layout", () => {
     await expect(items.first().getByText("CRQC could break the current encryption methods")).toBeVisible();
     await expect(items.first().getByRole("heading", { name: "Our Take" })).toBeVisible();
     await expect(items.first().getByText("Approved by Mike Valdes")).toBeVisible();
-    await expect(items.first().getByText("No reading yet")).toHaveCount(0);
+    await expect(items.first().getByText("No Our Take yet")).toHaveCount(0);
     await expect(items.first().getByText("UNAPPROVED-READING-SENTINEL")).toHaveCount(0);
   });
 

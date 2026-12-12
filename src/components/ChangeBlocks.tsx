@@ -320,11 +320,11 @@ function ImpactItem({ item, current }: { item: StatedItem; current: Edition }) {
             <>
               <p className="pending-note">
                 {pending
-                  ? "A reading is drafted and waiting for approval. It is not shown until it is approved. The report\u2019s own words stay visible."
-                  : "No reading is published for this item yet. The report\u2019s own words stay visible."}
+                  ? "An Our Take is drafted and waiting for approval. It is not shown until it is approved. The report\u2019s own words stay visible."
+                  : "No Our Take is published for this item yet. The report\u2019s own words stay visible."}
               </p>
               <div className="approved">
-                <span className="badge wait">{pending ? "Awaiting approval" : "No reading yet"}</span>
+                <span className="badge wait">{pending ? "Our Take awaiting approval" : "No Our Take yet"}</span>
               </div>
             </>
           )}

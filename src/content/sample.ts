@@ -1388,7 +1388,7 @@ const ataDraftPage: ChangePage = {
       significance:
         "This is one of the most specific judgments in either edition, and a reader comparing the two would look for it specifically.",
       numericNote:
-        "The 2025 figure is more than one million American deaths, and multiples more worldwide. The 2026 report carries no comparable figure.",
+        "The 2025 figure is more than one million American deaths, and multiples more worldwide. A comparable figure was not found by text match in the 2026 report.",
       reviewerNote:
         "Searched all 34 pages of the 2026 report for COVID, coronavirus, pandemic, vaccine, Wuhan, biosecurity, laboratory, disease, pathogen and origin. The only occurrence of COVID is on page 26, describing Europe's COVID-era fiscal policies, and the WMD section on page 19 keeps a general point about dual-use biotechnology. Re-checked on Dec 11, 2026 against the Senate Select Committee copy, which has a text layer on pages 2 to 33 (the dni.gov copy has pages with no text layer, which the first search skipped). No new matches. Not found in the material reviewed.",
       findingStatus: "draft",
@@ -1460,7 +1460,7 @@ const ataDraftPage: ChangePage = {
       change:
         "The 2026 report mentions biotechnology once, in its WMD section, as a dual-use technology that could lead to novel biological threats or raise the potential for biological safety events. An assessment of China's biotechnology or genetic data posture was not found by text match in the 2026 report.",
       significance:
-        "The 2025 assessment treats health and genetic data as a national strategic resource; the 2026 report does not say that.",
+        "The 2025 assessment treats health and genetic data as a national strategic resource; a statement that health and genetic data are a national strategic resource was not found by text match in the 2026 report.",
       reviewerNote:
         "Searched all 34 pages of the 2026 report for biotechnology, biotech, genetic data, gene bank, health data, biomanufacturing and genetic sequencing. The only occurrence is on page 19, in the WMD section, about dual-use biotechnology risks. Re-checked on Dec 11, 2026 against the Senate Select Committee copy, which has a text layer on pages 2 to 33 (the dni.gov copy has pages with no text layer, which the first search skipped). No new matches. Not found in the material reviewed.",
       findingStatus: "draft",

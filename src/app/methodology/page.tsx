@@ -28,7 +28,7 @@ export default function MethodologyPage() {
             </li>
             <li>
               <strong>Our Take.</strong> The tracker&rsquo;s own interpretation, labeled as such. Our Take is shown
-              only after a named reviewer has approved it. Until then the page shows only that a reading is awaiting approval.
+              only after a named reviewer has approved it. Until then the page shows only that Our Take is awaiting approval.
             </li>
           </ul>
 

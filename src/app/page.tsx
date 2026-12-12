@@ -165,7 +165,7 @@ export default function HomePage() {
               <p>Every claim carries an exact quote and a page number that opens the PDF. No quote, no claim.</p>
             </li>
             <li>
-              <h3>A person approves the reading</h3>
+              <h3>A person approves Our Take</h3>
               <p>
                 Impacts and risks have two parts: what the report says, and Our Take. Our Take is hidden until a
                 named reviewer approves it.

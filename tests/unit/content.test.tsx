@@ -400,7 +400,7 @@ describe("impacts and risks card", () => {
       placeholder: true,
     };
     const out = renderToStaticMarkup(<ImpactsSection items={[item]} current={getEditionById("odni-ata-2026")!} />);
-    expect(out).toContain("Awaiting approval");
+    expect(out).toContain("Our Take awaiting approval");
     expect(out).toContain("waiting for approval");
     expect(out).not.toContain("UNAPPROVED-READING-SENTINEL");
   });
@@ -415,7 +415,7 @@ describe("impacts and risks card", () => {
       placeholder: true,
     };
     const out = renderToStaticMarkup(<ImpactsSection items={[item]} current={getEditionById("odni-ata-2026")!} />);
-    expect(out).toContain("No reading yet");
+    expect(out).toContain("No Our Take yet");
   });
 
   it("shows the approved Our Take on every ATA impact and risk", () => {
@@ -424,8 +424,8 @@ describe("impacts and risks card", () => {
     expect(out).toContain("Quantum has moved from a footnote to a named threat.");
     expect(out).toContain("The report calls an escalatory spiral the most dangerous thing Russia poses");
     expect(out).toContain("In 2026, biotechnology has been broadened and placed in the WMD section");
-    expect(out).not.toContain("No reading yet");
-    expect(out).not.toContain("Awaiting approval");
+    expect(out).not.toContain("No Our Take yet");
+    expect(out).not.toContain("Our Take awaiting approval");
     expect(out).toContain("Approved by Mike Valdes");
   });
 
