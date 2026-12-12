@@ -30,6 +30,12 @@ committed: `AGENTS.md` says to link out to the official PDFs and not host them.
 
 Exit code is 0 when every quote matches and 1 when any quote does not.
 
+## Quotes that are not in the text layer
+
+Text printed inside an image, such as the '33% Increase in Losses from 2023' graphic on 2024 p. 4, is not in the PDF text layer, so no text search can match it. Those quotes use `imageEvidence()` in `src/content/sample.ts`. The script lists them and does not match them. A person checks each one on the rendered page and records that in the finding's reviewer note.
+
+Table extractions (`tableEvidence()`) and chart labels (`chartEvidence()`) are in the text layer and are matched like any other quote.
+
 ## What it covers
 
 Only the IC3 change pages, because those are the ones whose sources are PDFs with page

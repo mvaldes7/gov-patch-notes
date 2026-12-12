@@ -35,8 +35,9 @@ test("series to edition to change page", async ({ page }) => {
     await expect(page.getByRole("heading", { level: 2, name, exact: true })).toBeVisible();
   }
   await expect(page.getByRole("heading", { name: "What the report says" }).first()).toBeVisible();
-  await expect(page.getByRole("heading", { name: /Tracker.s reading/ }).first()).toBeVisible();
-  await expect(page.getByText("No reading yet")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Our Take" }).first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Tracker.s reading/ })).toHaveCount(0);
+  await expect(page.getByText("Approved by Mike Valdes").first()).toBeVisible();
 });
 
 test("baseline edition has no comparison", async ({ page }) => {
@@ -50,13 +51,15 @@ test("baseline edition has no comparison", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Top changes" })).toHaveCount(0);
 });
 
-test("draft ATA page shows no tracker reading before approval", async ({ page }) => {
+test("ATA page shows its approved Our Takes, and the IC3 page shows none before approval", async ({ page }) => {
   await page.goto("/series/odni-ata/2026/");
-  await expect(page.getByText("No reading yet")).toBeVisible();
-  await expect(
-    page.locator("#impacts").getByText("The emergence of a cryptographically relevant quantum computer"),
-  ).toBeVisible();
+  await expect(page.locator("#impacts").getByText("CRQC could break the current encryption methods")).toBeVisible();
+  await expect(page.locator("#impacts").getByText("Quantum has moved from a footnote to a named threat.")).toBeVisible();
   await expect(page.getByText("UNAPPROVED-READING-SENTINEL")).toHaveCount(0);
+  await expect(page.getByText("Tracker\u2019s reading")).toHaveCount(0);
+  await page.goto("/series/fbi-ic3/2024/");
+  await expect(page.getByText("No reading yet").first()).toBeVisible();
+  await expect(page.getByText("Approved by Mike Valdes")).toHaveCount(0);
 });
 
 test("unapproved reading text is absent from the static export", () => {
@@ -204,20 +207,22 @@ test.describe("change page layout", () => {
     }
   });
 
-  test("shows the source-stated risk without an unapproved tracker reading", async ({ page }) => {
+  test("shows each source-stated risk with its approved Our Take", async ({ page }) => {
     await page.goto("/series/odni-ata/2026/");
     const items = page.locator("#impacts .item");
-    await expect(items).toHaveCount(1);
+    await expect(items).toHaveCount(6);
     await expect(items.first().getByText("What the report says")).toBeVisible();
-    await expect(items.first().getByText("The emergence of a cryptographically relevant quantum computer")).toBeVisible();
-    await expect(items.first().getByText("No reading yet")).toBeVisible();
+    await expect(items.first().getByText("CRQC could break the current encryption methods")).toBeVisible();
+    await expect(items.first().getByRole("heading", { name: "Our Take" })).toBeVisible();
+    await expect(items.first().getByText("Approved by Mike Valdes")).toBeVisible();
+    await expect(items.first().getByText("No reading yet")).toHaveCount(0);
     await expect(items.first().getByText("UNAPPROVED-READING-SENTINEL")).toHaveCount(0);
   });
 
   test("Changed, Added and Dropped each render their items", async ({ page }) => {
     await page.goto("/series/odni-ata/2026/");
-    await expect(page.locator("#changed .item")).toHaveCount(22);
-    await expect(page.locator("#added .item")).toHaveCount(7);
+    await expect(page.locator("#changed .item")).toHaveCount(25);
+    await expect(page.locator("#added .item")).toHaveCount(10);
     await expect(page.locator("#dropped .item")).toHaveCount(3);
     await expect(page.locator("#changed .pair").first().locator("figure")).toHaveCount(2);
     await expect(page.locator("#changed .question").first()).toContainText("Question for the reader");
@@ -245,7 +250,27 @@ test.describe("change page layout", () => {
     await expect(page.getByRole("heading", { name: "Topic coverage" })).toBeVisible();
     await expect(table.locator("tbody tr")).not.toHaveCount(0);
     await expect(table).toContainText("Changed");
-    await expect(table).toContainText("Open");
+    await expect(table.locator(".tag.changed").first()).toBeVisible();
+    await expect(table.locator(".tag.added").first()).toBeVisible();
+    await expect(table.locator(".tag.dropped").first()).toBeVisible();
+    await expect(table.locator(".tag.neutral", { hasText: "No material change" }).first()).toBeVisible();
+    await expect(table.locator(".open-flag")).toHaveCount(0);
+  });
+
+  test("an open coverage row is an outlined flag on the IC3 page", async ({ page }) => {
+    await page.goto("/series/fbi-ic3/2024/");
+    const flag = page.locator("#coverage .open-flag").first();
+    await expect(flag).toHaveText("Open");
+    await expect(flag).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  });
+
+  test("long topic tags wrap instead of overflowing at 360px", async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto("/series/odni-ata/2026/");
+    const tag = page.locator("#added-9 .item-top .tag", { hasText: "Europe: migration" });
+    await expect(tag).toBeVisible();
+    const box = await tag.boundingBox();
+    expect(box!.x + box!.width).toBeLessThanOrEqual(360);
   });
 
   test("shows evidence-backed comparison quotes on the draft page", async ({ page }) => {
@@ -258,13 +283,13 @@ test.describe("change page layout", () => {
 
   test("the IC3 2023 to 2024 draft quotes both halves of each pair and words absences as not found by text match", async ({ page }) => {
     await page.goto("/series/fbi-ic3/2024/");
-    await expect(page.locator("#changed .item")).toHaveCount(20);
+    await expect(page.locator("#changed .item")).toHaveCount(19);
     const text = await page.locator("main").innerText();
     for (const quote of [
       "Investment 39,570",
-      "Investment 47,919 39,570 30,529",
+      "Investment 47,919",
       "Investment $4,570,275,683",
-      "Ransomware 3,156 2,825 2,385",
+      "Ransomware 3,156",
       "Reported losses rose 74%, from $34.3 million to $59.6 million.",
       "47% Increase in Losses from 2023",
     ]) {

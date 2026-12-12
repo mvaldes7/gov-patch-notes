@@ -45,8 +45,15 @@ PAGE_EDITIONS = {
     "fbi-ic3-2025": ("2024", "2025"),
 }
 
+# evidence(), tableEvidence() and chartEvidence() quotes are text in the PDF text layer and must match their page.
 EVIDENCE_RE = re.compile(
-    r'evidence\(\s*"(previous|current)"\s*,\s*("(?:[^"\\]|\\.)*")\s*,\s*(\d+)',
+    r'(?:evidence|tableEvidence|chartEvidence)\(\s*"(previous|current)"\s*,\s*("(?:[^"\\]|\\.)*")\s*,\s*(\d+)',
+    re.S,
+)
+# imageEvidence() quotes are printed inside an image, so no text search can find them. They are listed, not matched,
+# and a person checks each one on the rendered page.
+IMAGE_EVIDENCE_RE = re.compile(
+    r'imageEvidence\(\s*"(previous|current)"\s*,\s*("(?:[^"\\]|\\.)*")\s*,\s*(\d+)',
     re.S,
 )
 PAGE_BLOCK_RE = re.compile(r"const (\w+): ChangePage = \{(.*?)\n\};\n", re.S)
@@ -116,6 +123,7 @@ def main() -> int:
     checked = 0
     failures: list[tuple] = []
     skipped: list[str] = []
+    image_quotes: list[tuple] = []
 
     print("\nChecking quotes")
     for name, body in blocks.items():
@@ -125,6 +133,8 @@ def main() -> int:
             skipped.append(edition_id or name)
             continue
         previous, current = PAGE_EDITIONS[edition_id]
+        for side, raw_text, page in IMAGE_EVIDENCE_RE.findall(body):
+            image_quotes.append((edition_id, side, previous if side == "previous" else current, int(page), json.loads(raw_text)))
         for side, raw_text, page in EVIDENCE_RE.findall(body):
             text = json.loads(raw_text)
             if not text:
@@ -140,6 +150,10 @@ def main() -> int:
                 failures.append((edition_id, side, edition, page_number, text, elsewhere))
 
     print(f"  quotes checked: {checked}")
+    if image_quotes:
+        print(f"  image-text quotes NOT machine-checked ({len(image_quotes)}): a person checks each on the rendered page")
+        for edition_id, side, edition, page, text in image_quotes:
+            print(f"    {edition_id} [{side}] {edition} p.{page}: {text!r}")
     if skipped:
         print(f"  pages skipped (not an IC3 edition pair): {sorted(set(skipped))}")
 
