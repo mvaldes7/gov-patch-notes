@@ -1,0 +1,376 @@
+# Review: FBI IC3 Internet Crime Reports 2024 to 2025
+
+Internal review output for the IC3 2025 change page at `/series/fbi-ic3/2025/` (roadmap V1-2, M2-2).
+The published page carries the findings; this file carries the work behind them.
+
+**Status: Draft.** Both official PDFs (2024: 47 PDF pages; 2025: 66 PDF pages) have full text layers with
+zero empty pages. Findings, quotes, and numbers below were verified against the extracted PDF text
+for this review pass, including corrections to the `pdftotext` table-row alignment trap described in
+C-01. Findings remain provisional until Mike completes card-by-card review against the PDFs. No
+tracker reading is drafted or approved, and no topic is classified as dropped.
+
+## Sources and review limits
+
+| Edition | Official source | Length | Text layer check |
+|---|---|---:|---|
+| 2024 | [2024 IC3 Annual Report](https://www.ic3.gov/AnnualReport/Reports/2024_IC3Report.pdf) | 47 PDF pages | 47 of 47 pages returned text (0 empty) |
+| 2025 | [2025 IC3 Annual Report](https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf) | 66 PDF pages | 66 of 66 pages returned text (0 empty) |
+
+Both PDFs loaded from the official IC3 report URLs. The comparison covers introductions, summary
+statistics, crime-type and loss tables, cyber-enabled fraud and cyber-threat sections, recovery and
+positive-impact reporting, age-group and elder-fraud material, AI, cryptocurrency, definitions, data
+notes, and the publication lists.
+
+This is a topic-level comparison, not a row-by-row re-audit of every state and country, every
+crime-type-by-age cell, every success story, or every PSA and industry alert. Those items are marked
+open in the coverage audit rather than presumed unchanged. The source URLs are confirmed, but the
+publication dates remain unconfirmed (roadmap L-2).
+
+IC3 describes these statistics as complaint-based data. Its 2025 appendix says descriptive data can
+evolve with investigation or analysis, some complainants may file more than once, and age-range
+tables exclude complaints without reported age information (2025 p. 62; 2024 p. 44). The figures below
+are reported IC3 complaints and losses, not a census of crime or a measure of real-world prevalence.
+
+## Verification note on `pdftotext` table alignment
+
+Multi-column crime-type tables in both IC3 PDFs produce vertically shifted rows under plain
+`pdftotext` extraction (for example, `Lottery/Sweepstakes/Inheritance` wraps onto two lines on 2024
+p. 9, and the columns after `Other` shift vertically on 2024 p. 18 and 2025 p. 25). All table counts
+cited below were checked against the PDF row alignment rather than raw horizontal text proximity.
+This also matches the PR #18 correction in `origin/main` (`src/content/sample.ts`, `ic3DraftPage`
+`changed-2`), which now uses `3,156` (2024 p. 18) and `$12,473,156` (2024 p. 10).
+
+## Candidate executive highlights
+
+1. **Reported complaints and losses both rise in 2025:** IC3 reports 1,008,597 complaints and $20.877
+   billion in losses, following 859,532 complaints and $16.6 billion in 2024 (F-01).
+2. **Cryptocurrency-related reports grow, including the investment-fraud subset:** the 2025 report
+   states 21% more cryptocurrency-reference complaints and 22% more losses overall, and 48% more
+   cryptocurrency-investment complaints and 25% more losses (F-07, F-08).
+3. **The 60+ group reports substantially more complaints and losses:** the elder-fraud section gives
+   201,266 complaints and $7.748 billion in losses for 2025, with reported increases of 37% and 59%
+   (F-06).
+
+These are provisional significance rankings, not claims about actual crime rates or causation. The
+candidate highlights need Mike's review.
+
+## Detailed findings
+
+Summary counts: **14 substantive findings** (F-01 to F-13, F-15), **1 structural/operational reporting
+comparison** (F-14), and **5 distinct structural/scope observations** (S-01 to S-05; prior S-06 merged
+into F-04 to avoid duplicate topic coverage).
+
+### F-01 — Overall complaints and reported losses
+
+- **Classification:** Substantive (`changed`).
+- **Canonical topic / dimension:** Overall reported crime / `scale`.
+- **Finding:** The 2024 report records 859,532 complaints and $16.6 billion in losses. The 2025 report
+  records 1,008,597 complaints and $20.877 billion in losses, and states losses increased 26% from
+  2024. The complaint count and reported losses are IC3 report totals; they do not establish the
+  prevalence or severity of crime outside the reporting system.
+- **Evidence:** 2024 p. 4: “complaints totaled 859,532, with losses of $16.6 billion”; 2025 p. 6:
+  “1,008,597 complaints; $20.877 billion in losses; 26% increase in losses from 2024”.
+- **Numeric note:** Unit = IC3 complaints and nominal USD reported losses; time window = calendar year;
+  self-reported, complaint-based data.
+- **Question:** How should the page distinguish report totals from changes in underlying criminal
+  activity, given IC3's data limitations?
+
+### F-02 — Investment fraud
+
+- **Classification:** Substantive (`changed`).
+- **Canonical topic / dimension:** Investment fraud / `scale`.
+- **Finding:** Investment-fraud losses rise from $6,570,639,864 in 2024 to $8,648,617,756 in 2025;
+  complaints rise from 47,919 to 72,984. The 2025 report says investment-related fraud was again the
+  largest component of reported losses. The 2024 table also ranks Investment first by reported losses.
+- **Evidence:** 2024 p. 9: “Investment 47,919”; p. 10: “Investment $6,570,639,864”; 2025 p. 7:
+  “Investment 72,984”; p. 8: “Investment $8,648,617,756”; 2025 p. 3: “Investment-related fraud was
+  once again the largest component of these losses”.
+- **Numeric note:** Unit = IC3 complaints and nominal USD adjusted losses; single crime-type
+  classification (each complaint has one crime type). Keep distinct from the cryptocurrency-investment
+  subset (F-08).
+- **Question:** Should the page include the complaint count as well as losses?
+
+### F-03 — Business email compromise
+
+- **Classification:** Substantive (`changed`).
+- **Canonical topic / dimension:** Business email compromise / `scale`.
+- **Finding:** BEC complaints rise from 21,442 in 2024 to 24,768 in 2025; reported losses rise from
+  $2,770,151,146 to $3,046,598,558. The 2025 report continues to identify BEC among the largest
+  reported loss categories.
+- **Evidence:** 2024 p. 9: “Business Email Compromise 21,442”; p. 10: “Business Email Compromise
+  $2,770,151,146”; 2025 p. 7: “Business Email Compromise 24,768”; p. 8: “Business Email Compromise
+  $3,046,598,558”.
+- **Numeric note:** Unit = IC3 complaints and nominal USD adjusted losses; not a per-victim measure.
+  The 2025 appendix notes BEC counts may include complaints filed by someone aged 60+ on behalf of a
+  business (p. 62).
+
+### F-04 — Tech/customer support fraud
+
+- **Classification:** Substantive (`changed`) — also records the table-label expansion (prior S-06
+  merged here to avoid duplicate topic entries).
+- **Canonical topic / dimension:** Tech/customer support fraud / `scale` (with vocabulary note).
+- **Finding:** The 2025 report's Tech/Customer Support category has 47,794 complaints and
+  $2,134,675,818 in reported losses, compared with 36,002 complaints and $1,464,755,976 in the 2024
+  report's Tech Support table row. The table label is expanded in 2025, though 2024 prose already uses
+  “Tech/Customer Support” on p. 14 (call-center fraud), and both editions' definitions refer to a
+  subject posing as technical or customer support/service.
+- **Evidence:** 2024 p. 9: “Tech Support 36,002”; p. 10: “Tech Support $1,464,755,976”; p. 14: “Two
+  categories of call center fraud reported to the IC3 are Tech/Customer Support and Government
+  Impersonation”; 2025 p. 7: “Tech/Customer Support 47,794”; p. 8: “Tech/Customer Support
+  $2,134,675,818”; definitions 2024 p. 43 and 2025 p. 60.
+- **Numeric note:** Unit = IC3 complaints and nominal USD adjusted losses; calendar year.
+- **Question:** Confirm the table-label expansion does not reflect a revised coding rule before
+  presenting it as a directly comparable series.
+
+### F-05 — Call-center fraud
+
+- **Classification:** Substantive (`changed`).
+- **Canonical topic / dimension:** Call-center fraud / `scale`.
+- **Finding:** The 2024 report describes call-center fraud through the Tech/Customer Support and
+  Government Impersonation categories and reports 53,369 complaints and $1.9 billion in losses. The
+  2025 report says those two categories received more than 80,000 complaints and more than $2.9
+  billion in losses. Both reports identify the same two categories as call-center fraud.
+- **Evidence:** 2024 p. 11: “53,369 complaints; $1.9 billion in losses”; p. 14: “Two categories of
+  call center fraud reported to the IC3 are Tech/Customer Support and Government Impersonation”;
+  2025 p. 21: “In 2025, the number of complaints totaled more than 80,000, with losses exceeding
+  $2.9 billion” and names the same categories.
+- **Numeric note:** 2025 values are rounded and phrased as “more than” / “exceeding”; do not replace
+  them with derived sums from individual category tables.
+
+### F-06 — Complainants aged 60+
+
+- **Classification:** Substantive (`changed`).
+- **Canonical topic / dimension:** Complainants aged 60+ / `scale`.
+- **Finding:** The 2024 elder-fraud section reports 147,127 complaints and $4.885 billion in losses
+  for complainants aged 60+. The 2025 report reports 201,266 complaints and $7.748 billion, and states
+  increases of 37% and 59%, respectively. This group was covered in both editions; the 2025 report
+  retains a dedicated section.
+- **Evidence:** 2024 p. 27: “147,127 Complaints” and “$4.885 Billion in Losses”; 2025 p. 44: “201,266
+  Complaints”, “$7.748 Billion in Losses”, “37% FROM 2024”, and “59% FROM 2024”.
+- **Numeric note:** Age-range tables exclude complaints without reported age information (2025 p. 62).
+  Keep the 60+ cohort distinct from all-complainant age bands and from the narrower FFKC elder-fraud
+  subset.
+
+### F-07 — Complaints involving cryptocurrency
+
+- **Classification:** Substantive (`changed`).
+- **Canonical topic / dimension:** Cryptocurrency descriptor / `scale`.
+- **Finding:** The broad cryptocurrency-reference measure rises from 149,686 complaints and
+  $9,322,335,911 in 2024 to 181,565 complaints and $11.366 billion in 2025. The 2025 report states
+  the increases as 21% in complaints and 22% in losses. Both reports describe cryptocurrency as a
+  descriptor/reference attached to complaints, not a mutually exclusive crime type.
+- **Evidence:** 2024 pp. 9–10: “Cryptocurrency 149,686” and “Cryptocurrency $9,322,335,911”; 2025
+  p. 52: “181,565 Complaints”, “$11.366 Billion in Losses”, “21% FROM 2024”, and “22% FROM 2024”;
+  2025 p. 61 defines the descriptor as information containing “some reference to virtual currency”.
+- **Numeric note:** Descriptor total overlaps crime-type rows; do not add to crime-type totals or
+  combine with F-08.
+
+### F-08 — Cryptocurrency investment fraud
+
+- **Classification:** Substantive (`changed`).
+- **Canonical topic / dimension:** Cryptocurrency investment fraud / `scale`.
+- **Finding:** The dedicated cryptocurrency-investment figures rise from 41,557 complaints and $5.8
+  billion in reported losses in 2024 to 61,559 complaints and $7.228 billion in 2025. The 2025 report
+  states increases of 48% and 25%, respectively.
+- **Evidence:** 2024 p. 36: “41,557 Complaints; $5.8 Billion in Losses”; 2025 p. 53: “61,559
+  Complaints; $7.228 billion”, “48% Increase in Complaints from 2024”, and “25% Increase in Losses
+  from 2024”.
+- **Numeric note:** Subset of cryptocurrency-referencing complaints; keep separate from F-07.
+
+### F-09 — Ransomware
+
+- **Classification:** Substantive (`changed`).
+- **Canonical topic / dimension:** Ransomware / `scale`.
+- **Finding:** The 2025 report lists 3,611 ransomware complaints and $32,320,105 in reported losses,
+  compared with 3,156 complaints and $12,473,156 in 2024 (consistent across 2024 p. 9, 2024 p. 18,
+  and 2025 p. 25 once table rows are properly aligned; see C-01). Both reports caution that ransomware
+  loss figures omit indirect costs and may be artificially low.
+- **Evidence:** 2024 p. 9 and p. 18: Ransomware row = `3,156`; p. 10: “Ransomware * $12,473,156”;
+  2025 p. 7: “Ransomware 3,611”; p. 8: “Ransomware $32,320,105”; 2025 p. 14: “more than 3,600
+  complaints” and “losses exceeding $32 million”.
+- **Numeric note:** Adjusted losses exclude indirect costs (lost business, time, wages, files,
+  equipment, third-party remediation) and direct FBI field-office reporting (2024 p. 10; 2025 p. 62).
+
+### F-10 — Extortion
+
+- **Classification:** Substantive (`changed`).
+- **Canonical topic / dimension:** Extortion / `scale`.
+- **Finding:** Extortion complaints rise from 86,415 in 2024 to 89,129 in 2025, while reported losses
+  fall from $143,185,736 to $122,499,133.
+- **Evidence:** 2024 p. 9: “Extortion 86,415”; p. 10: “Extortion $143,185,736”; 2025 p. 7:
+  “Extortion 89,129”; p. 8: “Extortion $122,499,133”.
+- **Numeric note:** Present count and loss movements separately; do not infer changes in typical loss
+  or underlying incidence.
+
+### F-11 — Personal data breach
+
+- **Classification:** Substantive (`changed`).
+- **Canonical topic / dimension:** Personal data breach / `scale`.
+- **Finding:** Personal Data Breach complaints rise from 64,882 in 2024 to 67,456 in 2025, while
+  reported losses fall modestly from $1,453,296,303 to **$1,314,923,988**. _(Correction: an earlier
+  draft misread the adjacent `Other` row of `$512,146,819` from `pdftotext` as Personal Data Breach.)_
+  The reports separately list “Data Breach” (`$435,240,992` in 2025); keep these crime types distinct.
+- **Evidence:** 2024 p. 9: “Personal Data Breach 64,882”; p. 10: “Personal Data Breach
+  $1,453,296,303”; 2025 p. 7: “Personal Data Breach 67,456”; p. 8 (verified via `pypdf`):
+  “Personal Data Breach $1,314,923,988”.
+- **Question:** Verify category definitions and any adjustment changes before treating the loss
+  movement as a direct change in impact.
+
+### F-12 — Phishing and spoofing
+
+- **Classification:** Substantive (`changed`).
+- **Canonical topic / dimension:** Phishing and spoofing / `scale`.
+- **Finding:** Phishing/Spoofing complaints are close in count: 193,407 in 2024 and 191,561 in 2025.
+  Reported losses rise from $70,013,036 to $215,843,126.
+- **Evidence:** 2024 p. 9: “Phishing/Spoofing 193,407”; p. 10: “Phishing/Spoofing $70,013,036”; 2025
+  p. 7: “Phishing/Spoofing 191,561”; p. 8: “Phishing/Spoofing $215,843,126”.
+- **Question:** How should this count/loss divergence be described without implying a change in
+  phishing prevalence or average victim loss?
+
+### F-13 — Non-payment / non-delivery
+
+- **Classification:** Substantive (`changed`).
+- **Canonical topic / dimension:** Non-payment / non-delivery / `scale`.
+- **Finding:** Non-Payment/Non-Delivery complaints rise from 49,572 in 2024 to 56,478 in 2025, while
+  reported losses fall from $785,436,888 to $503,373,587.
+- **Evidence:** 2024 p. 9: “Non-Payment/Non-Delivery 49,572”; p. 10: “Non-Payment/Non-Delivery
+  $785,436,888”; 2025 p. 7: “Non-Payment/Non-Delivery 56,478”; p. 8: “Non-Payment/Non-Delivery
+  $503,373,587”.
+- **Question:** Confirm the category's coding and loss methodology remained comparable before drawing
+  a conclusion from the opposite movement.
+
+### F-14 — Financial Fraud Kill Chain activity
+
+- **Classification:** Structural / operational reporting change (`structural`, `category: "scope"`);
+  some measures are not directly comparable.
+- **Canonical topic / dimension:** Recovery Asset Team / FFKC / `policy`, `scale`.
+- **Finding:** The 2024 report describes 3,020 FFKC complaints, $848.4 million in attempted theft,
+  domestic and international frozen amounts of $469.1 million and $92.5 million, and a 66% success
+  rate. The 2025 report describes 3,900 incidents, $1,163,919,846 attempted theft, $679,013,183 frozen,
+  and a 58% success rate. It also describes extending domestic requests beyond the initial recipient
+  bank to “second hop” transactions, and a rise in Tech Support and Account Takeover initiations.
+- **Evidence:** 2024 p. 13: “3,020 Complaints”, “$848.4 Million”, “66% Success Rate”; 2025 p. 17:
+  “3,900 Incidents”, “$1,163,919,846 Attempted Theft”, “$679,013,183 Frozen”, “58% Success Rate”, and
+  description of “second hop” transactions.
+- **Reviewer note:** The report changes the count label from “complaints” to “incidents” and describes
+  a process expansion. Do not present the rate or volume as a clean like-for-like performance trend
+  without confirming definitions and denominators.
+
+### F-15 — Operation Level Up
+
+- **Classification:** Substantive (`changed`).
+- **Canonical topic / dimension:** Operation Level Up / `policy`, `scale`.
+- **Finding:** The 2024 report says Operation Level Up notified 4,323 cryptocurrency-investment-fraud
+  victims, 76% of whom were unaware they were being scammed, with estimated savings of $285,639,989
+  and 42 referrals for suicide intervention. The 2025 report lists 3,780 victims notified, 78%
+  unaware, estimated savings of $225,871,319, and 38 referrals. It separately reports cumulative
+  totals since launch (January 2024) of more than 8,000 victims notified and $500 million in savings.
+- **Evidence:** 2024 p. 14: “4,323 victims”, “76%”, “$285,639,989”, and “42 victims”; 2025 p. 20:
+  “3,780 victims”, “78%”, “$225,871,319”, and “38 victims”; same page says “Since its launch” the
+  operation surpassed 8,000 victims and $500 million in savings.
+- **Question:** Clearly distinguish annual figures from 2025 cumulative figures. Keep the report's
+  “estimated” savings label and do not infer that a lower annual figure means the operation became
+  less effective.
+
+## Structural and scope findings
+
+| ID | Classification | Observation and evidence | Reviewer note |
+|---|---|---|---|
+| S-01 | Structural / reporting scope (`structure`) | The 2025 report adds a dedicated **Artificial Intelligence (AI) Used in Cybercrime** section and an “AI Related” descriptor, reporting 22,364 complaints and $893,346,472 in losses (2025 pp. 39–42). The 2024 report already discussed generative AI in public-service announcements (2024 pp. 45–46). | The standalone section and descriptor are new reporting structure, not proof that AI-enabled crime began in 2025. The existing `origin/main` draft (`ic3DraftPage`, `added-1`) currently labels this as `added`; reclassify as `structural` before finalizing. |
+| S-02 | Structural / population scope (`scope`) | The 2025 report adds a standalone section for complainants 17 or younger, with 13,168 complaints and $12,988,892 losses (2025 pp. 34–38). The 2024 report already has an Under 20 age band and a Crimes Against Children crime type (2024 pp. 8–9). | The 2025 17-and-younger cohort is not directly comparable with the 2024 Under 20 age band. Do not call this population or harm newly present. |
+| S-03 | Structural / metric scope (`scope`) | The 2024 report presents a cyber-threat aggregate of 263,455 complaints, $1.571 billion in losses, and 4,878 critical-infrastructure complaints (p. 12). The 2025 report presents a cyber-threat distribution and more ransomware/critical-infrastructure analysis, including 63 new variants identified (pp. 13–16). | Do not compare the 2024 aggregate with 2025 chart percentages or variant counts as if they were the same measure. |
+| S-04 | Structural / scope (`structure`) | The 2024 report lists its “Top Five Ransomware Variants by IC3 Complaints” on p. 12. The 2025 report lists the “Top 10 Reported Variants” and the sectors most impacted on p. 14. | Ranking size and sector framing differ. A change in the listed variants does not by itself establish a change in the threat to critical infrastructure. |
+| S-05 | Structural / publication format (`structure`) | The 2024 report lists PSAs and educational materials (pp. 45–47); the 2025 report lists PSAs and adds a distinct Industry Alerts appendix (pp. 63–66). | This is a change in report contents. The individual publication entries were not compared and should not be summarized as a change in threat assessment. |
+
+_(Prior observation S-06 on the Tech Support → Tech/Customer Support label change was merged into
+F-04 to avoid duplicate topic entries under `validateProtocolPage`.)_
+
+## Source callouts and questions
+
+### C-01 — Resolved: 2024 ransomware table alignment (no 3,156 vs. 2,705 conflict)
+
+An earlier pass flagged a conflict between 2024 p. 9 (`2,705`) and the three-year tables (`3,156`).
+Direct inspection shows **no conflict between the tables**: `pdftotext` shifts the right-hand table
+column vertically because `Lottery/Sweepstakes/Inheritance` wraps onto two lines on 2024 p. 9, and
+similarly shifts columns after `Other` on 2024 p. 18 and 2025 p. 25.
+
+| Crime type (aligned) | 2024 p. 9 | 2024 p. 18 (2024 / 2023 / 2022) | 2025 p. 25 (2025 / 2024 / 2023) |
+|---|---:|---|---|
+| Overpayment | 2,705 | 2,705 / 4,144 / 6,183 | 2,194 / 2,705 / 4,144 |
+| Ransomware | 3,156 | 3,156 / 2,825 / 2,385 | 3,611 / 3,156 / 2,825 |
+
+The **only** remaining discrepancy is between the 2024 introduction's prose statement that
+ransomware complaints were “rising 9% from 2023” (2024 p. 3) and the table ratio `3,156 / 2,825`
+(+11.7%). The existing `origin/main` draft (`src/content/sample.ts`, `ic3DraftPage` `changed-2`)
+already uses the aligned `3,156` count as of PR #18 (`5fce254`).
+
+### C-02 — 2025 elder-fraud table inconsistencies (verified)
+
+Two 2025 60+ tables disagree by **one complaint and $149,200** shifted between `Tech/Customer
+Support` and `Threats of Violence`:
+
+| Category | 2025 pp. 45–46 (single-year) | 2025 pp. 47–48 (three-year) | Difference |
+|---|---|---|---|
+| Tech/Customer Support | 21,333 / $1,040,730,043 | 21,334 / $1,040,879,243 | +1 / +$149,200 |
+| Threats of Violence | 349 / $394,040 | 348 / $244,840 | −1 / −$149,200 |
+
+These are genuine source-table discrepancies inside the 2025 PDF, not comparison findings.
+**Question for Mike:** which table should be the citation baseline, and should the change page omit
+this crime-specific 60+ comparison until clarified?
+
+### C-03 — 2025 cryptocurrency and crypto-investment measures
+
+The overall cryptocurrency descriptor and the cryptocurrency-investment subset are separate
+measurements. The 2025 report reports 181,565 complaints and $11.366 billion for complaints involving
+cryptocurrency (p. 52), versus 61,559 complaints and $7.228 billion for cryptocurrency investment
+(p. 53). Keep both measures separate; do not add them together.
+
+### C-04 — Publication dates
+
+The reports loaded from their official URLs, but the publication dates are not confirmed in the
+reviewed PDFs or source records. Roadmap L-2 remains open; keep the edition `todos` until those dates
+are verified.
+
+## Topic coverage audit
+
+“Reviewed by Mike?” is **No** for every row. `Present` means located in the searchable PDF text; it
+does not mean the underlying statement has human approval.
+
+| Topic | 2024 pages | 2025 pages | Agent-pass result | Reviewed by Mike? / open item |
+|---|---:|---:|---|---|
+| Overall complaints and reported losses | 3–7 | 3–6 | Changed (F-01) | No — verify quote and limits |
+| Crime-type counts and losses | 9–10, 18–19 | 7–8, 25–26 | Changed for selected categories (F-02–04, F-09–13); full row inventory open | No — confirm category definitions; note C-01 prose vs. table % |
+| Investment fraud | 9–10, 36 | 7–8, 11–12, 53 | Changed (F-02, F-08) | No — keep crypto subset distinct |
+| Business email compromise | 9–10, 13, 18–19 | 7–8, 17, 25–26 | Changed (F-03); operational role also discussed in F-14 | No — check BEC count caveat |
+| Tech/customer support | 9–10, 11, 14 | 7–8, 11–12, 17, 21, 25–26 | Changed (F-04); label expansion noted | No — confirm label/coding continuity |
+| Call-center fraud | 11, 14 | 21 | Changed (F-05) | No — 2025 totals are rounded and use “more than” |
+| Ransomware | 3, 9–10, 12, 15, 18–19 | 7–8, 13–16, 22, 25–26, 65–66 | Changed (F-09); variant presentation structural (S-04) | No — note 2024 p. 3 prose (9%) vs. table (+11.7%) |
+| Cyber threats / critical infrastructure | 12, 15 | 13–16, 18, 22, 65–66 | Structural / metric scope (S-03) | No — aggregate definitions differ |
+| Recovery Asset Team / FFKC | 13–15 | 17–18, 23 | Structural / operational metrics (F-14) | No — confirm definitions, denominator and second-hop scope |
+| Operation Level Up | 14 | 3, 20 | Changed (F-15) | No — distinguish annual and cumulative figures |
+| Call-center investigations and enforcement | 14 | 21 | Present in both; detailed comparison open | No — outcomes are not identical measures |
+| Complainants aged 60+ | 8, 26–33 | 6, 18, 44–50 | Changed (F-06); source conflict (C-02) | No — confirm age exclusions and disputed table values |
+| Complainants under 20 / 17 or younger | 8, 24–25, 42, 45 | 6, 34–38 | Structural / cohort scope (S-02) | No — Under 20 is not 17 or younger |
+| AI and AI-related fraud | 45–46 | 39–42, 61 | Structural / reporting scope (S-01) | No — 2024 has AI PSAs; revisit `added-1` classification |
+| Cryptocurrency descriptor | 9–10, 35 | 52, 54–55, 61 | Changed (F-07) | No — descriptor, not a crime type |
+| Cryptocurrency investment fraud | 12, 36–38 | 11–12, 20, 53–55 | Changed (F-08) | No — check category and loss comparability |
+| Country/state geography | 16–23, 32–33, 39–40 | 24, 27–31, 37–38, 49–50, 56–57 | Present in both; detailed comparison open | No — rankings, denominators, and tables not reconciled |
+| Definitions and data limitations | 41–44 | 58–62 | Methodology continuity with additions | No — verify all relevant language and category changes |
+| PSAs, educational materials, and industry alerts | 45–47 | 63–66 | Structural / publication scope (S-05) | No — no item-by-item comparison |
+
+## Questions and handoff
+
+1. Keep the aligned 2024 ransomware count (`3,156`, already fixed in PR #18) when rebuilding
+   `ic3DraftPage` in `src/content/sample.ts`, and note the 2024 p. 3 prose (9%) vs. table (+11.7%)
+   discrepancy.
+2. Resolve the 2025 elder-fraud `Tech/Customer Support` / `Threats of Violence` single-complaint
+   ($149,200) shift between pp. 45–46 and pp. 47–48 (C-02).
+3. Confirm whether the 2024 and 2025 Tech Support / Tech/Customer Support table labels use the same
+   coding scope.
+4. Reclassify the AI section and 17-or-younger section as structural/scope changes in
+   `src/content/sample.ts` rather than `added` findings.
+5. Complete any in-scope review of geography, full crime-type tables, PSAs, industry alerts, and
+   positive-impact case examples.
+6. Confirm the reports' publication dates (roadmap L-2).
+7. Mike to verify all quotations, page references, measurement comparability, and the three
+   provisional highlights. No tracker reading is included here.
