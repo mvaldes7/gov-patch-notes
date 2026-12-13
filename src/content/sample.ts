@@ -2943,7 +2943,6 @@ const ic3DraftPage: ChangePage = {
       numericNote: "Unit: IC3 complaints and nominal USD reported losses; time window: calendar year; self-reported, complaint-based data. Not a census of crime.",
       reviewerNote: "Publication dates remain unconfirmed (roadmap L-2). Provisional highlight #1 pending Mike's review.",
       findingStatus: "draft",
-      quoteLayout: "rows",
     },
     {
       id: "changed-2",
@@ -2971,7 +2970,6 @@ const ic3DraftPage: ChangePage = {
       numericNote: "Unit: IC3 complaints and nominal USD adjusted losses; calendar year. Excludes lost business, time, wages, files, equipment, third-party remediation, and direct FBI field-office reporting (2024 p. 10; 2025 p. 62).",
       reviewerNote: "2024 table counts are consistent at 3,156 across 2024 p. 9, 2024 p. 18, and 2025 p. 25 once column alignment is read properly (2,705 is Overpayment). The 2024 p. 3 intro states 'rising 9% from 2023', which differs from 3,156 / 2,825 (+11.7%).",
       findingStatus: "draft",
-      quoteLayout: "rows",
     },
     {
       id: "changed-3",
@@ -3000,7 +2998,6 @@ const ic3DraftPage: ChangePage = {
       numericNote: "Unit: IC3 complaints and nominal USD adjusted losses; single crime-type classification. Keep distinct from the cryptocurrency investment subset (changed-9).",
       reviewerNote: "Check with Mike whether to display both counts and losses.",
       findingStatus: "draft",
-      quoteLayout: "rows",
     },
     {
       id: "changed-4",
@@ -3028,7 +3025,6 @@ const ic3DraftPage: ChangePage = {
       numericNote: "Unit: IC3 complaints and nominal USD adjusted losses; calendar year; not a per-victim measure. 2025 p. 62 notes counts may include complaints filed by someone aged 60+ on behalf of a business.",
       reviewerNote: "Preserve full category name.",
       findingStatus: "draft",
-      quoteLayout: "rows",
     },
     {
       id: "changed-5",
@@ -3056,7 +3052,6 @@ const ic3DraftPage: ChangePage = {
       numericNote: "Unit: IC3 complaints and nominal USD adjusted losses; calendar year.",
       reviewerNote: "2024 p. 14 already writes 'Tech/Customer Support' in the call-center fraud prose. Confirm coding continuity with Mike.",
       findingStatus: "draft",
-      quoteLayout: "rows",
     },
     {
       id: "changed-6",
@@ -3086,7 +3081,6 @@ const ic3DraftPage: ChangePage = {
       numericNote: "2025 figures are rounded and phrased as 'more than' / 'exceeding'; do not replace with derived sums from separate category tables.",
       reviewerNote: "Both editions name the same two categories (2024 p. 14; 2025 p. 21).",
       findingStatus: "draft",
-      quoteLayout: "rows",
     },
     {
       id: "changed-7",
@@ -3114,7 +3108,6 @@ const ic3DraftPage: ChangePage = {
       numericNote: "Age-range tables exclude complaints without reported age information (2025 p. 62). Keep distinct from the narrower FFKC elder-fraud subset. Note C-02 internal table discrepancy for Tech/Customer Support on 2025 pp. 45–48.",
       reviewerNote: "Source conflict C-02 verified: 2025 pp. 45–46 vs. pp. 47–48 shift 1 complaint and $149,200 between Tech/Customer Support and Threats of Violence. Avoid quoting those disputed sub-table cells until Mike chooses a baseline.",
       findingStatus: "draft",
-      quoteLayout: "rows",
     },
     {
       id: "changed-8",
@@ -3142,7 +3135,6 @@ const ic3DraftPage: ChangePage = {
       numericNote: "Descriptor, not a mutually exclusive crime type (2025 p. 61). Overlaps crime-type rows and includes changed-9; do not sum together.",
       reviewerNote: "Exact single-year loss table on 2025 p. 8 prints $11,366,669,732.",
       findingStatus: "draft",
-      quoteLayout: "rows",
     },
     {
       id: "changed-9",
@@ -3168,7 +3160,6 @@ const ic3DraftPage: ChangePage = {
       numericNote: "Subset of cryptocurrency-referencing complaints (changed-8) and Investment fraud (changed-3). Do not add to either total.",
       reviewerNote: "Confirm whether the page should cite the 2025 exact single-year figure or rounded panel headline.",
       findingStatus: "draft",
-      quoteLayout: "rows",
     },
     {
       id: "changed-10",
@@ -3196,7 +3187,6 @@ const ic3DraftPage: ChangePage = {
       numericNote: "Unit: IC3 complaints and nominal USD adjusted losses; calendar year.",
       reviewerNote: "Do not compute or interpret per-victim impact from aggregate totals alone.",
       findingStatus: "draft",
-      quoteLayout: "rows",
     },
     {
       id: "changed-11",
@@ -3224,7 +3214,6 @@ const ic3DraftPage: ChangePage = {
       numericNote: "Unit: IC3 complaints and nominal USD adjusted losses; calendar year. Separate from the 'Data Breach' crime type ($435,240,992 in 2025).",
       reviewerNote: "Verified against pypdf extraction of 2025 p. 8 and p. 26: Personal Data Breach is $1,314,923,988; Other is $512,146,819.",
       findingStatus: "draft",
-      quoteLayout: "rows",
     },
     {
       id: "changed-12",
@@ -3252,7 +3241,6 @@ const ic3DraftPage: ChangePage = {
       numericNote: "Unit: IC3 complaints and nominal USD adjusted losses; calendar year.",
       reviewerNote: "Do not attribute the loss rise to a specific cause without supporting report evidence.",
       findingStatus: "draft",
-      quoteLayout: "rows",
     },
     {
       id: "changed-13",
@@ -3280,7 +3268,6 @@ const ic3DraftPage: ChangePage = {
       numericNote: "Unit: IC3 complaints and nominal USD adjusted losses; calendar year.",
       reviewerNote: "Exact PDF text wraps after the slash as 'Non-Payment/ Non-Delivery' on 2024 p. 9, 2025 p. 7, and 2025 p. 8.",
       findingStatus: "draft",
-      quoteLayout: "rows",
     },
     {
       id: "changed-14",
@@ -3308,7 +3295,6 @@ const ic3DraftPage: ChangePage = {
       numericNote: "Unit: notified victims and nominal USD estimated savings; distinguish calendar-year totals from cumulative totals since January 2024.",
       reviewerNote: "Preserve the source's 'estimated' savings qualifier.",
       findingStatus: "draft",
-      quoteLayout: "rows",
     },
     {
       id: "changed-15",
@@ -3338,7 +3324,6 @@ const ic3DraftPage: ChangePage = {
       numericNote: "Unit label changes from 'complaints' (2024) to 'incidents' (2025), and domestic scope expands to 'second hop' transactions; denominators are not confirmed identical.",
       reviewerNote: "Classified as structural/scope change; not ranked in Top changes.",
       findingStatus: "draft",
-      quoteLayout: "rows",
     },
     {
       id: "changed-16",
@@ -3368,7 +3353,6 @@ const ic3DraftPage: ChangePage = {
       numericNote: "Unit: IC3 complaints and nominal USD adjusted losses carrying the 'AI Related' descriptor; overlaps crime-type rows.",
       reviewerNote: "Reclassified from added-1 to structural changed-16 per AGENTS.md comparative analysis protocol section 4.",
       findingStatus: "draft",
-      quoteLayout: "rows",
     },
     {
       id: "changed-17",
@@ -3395,7 +3379,6 @@ const ic3DraftPage: ChangePage = {
       numericNote: "Age cutoffs differ (Under 20 vs 17 or younger); not directly comparable.",
       reviewerNote: "Not ranked in Top changes.",
       findingStatus: "draft",
-      quoteLayout: "rows",
     },
     {
       id: "changed-18",
@@ -3422,7 +3405,6 @@ const ic3DraftPage: ChangePage = {
       numericNote: "2024 aggregate complaints vs. 2025 new-variant count measure different things; do not compare directly.",
       reviewerNote: "Not ranked in Top changes.",
       findingStatus: "draft",
-      quoteLayout: "rows",
     },
     {
       id: "changed-19",
@@ -3448,7 +3430,6 @@ const ic3DraftPage: ChangePage = {
       numericNote: "Ranking size changes from 5 to 10 items; not a count of total active variants.",
       reviewerNote: "Kept separate from changed-2 (Ransomware scale) because it is a structural presentation change.",
       findingStatus: "draft",
-      quoteLayout: "rows",
     },
     {
       id: "changed-20",
@@ -3473,7 +3454,6 @@ const ic3DraftPage: ChangePage = {
       significance: "Format/publication change only; individual alert contents remain open in the coverage audit.",
       reviewerNote: "Not ranked in Top changes. Individual publication items remain open for review.",
       findingStatus: "draft",
-      quoteLayout: "rows",
     },
   ],
   stated: [
