@@ -41,7 +41,7 @@ export const series: Series[] = [
     formatNote: "PDF, with page numbers",
     purpose: "Yearly counts and losses from internet crime complaints sent to the FBI. Self-reported by victims.",
     topics: ["fraud-and-scams", "ransomware", "artificial-intelligence"],
-    topicsArePlaceholder: true,
+    topicsArePlaceholder: false,
   },
   {
     id: "cisa-yir",
@@ -147,11 +147,15 @@ export const editions: Edition[] = [
     id: "fbi-ic3-2025",
     seriesId: "fbi-ic3",
     label: "2025",
-    publishedLabel: null,
+    publishedLabel: "April 2026",
     pageCount: 66,
     previousEditionId: "fbi-ic3-2024",
-    sources: [link("PDF, FBI IC3", "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf", "official", "pdf")],
-    todos: ["TODO: confirm the release date for the 2025 report."],
+    sources: [
+      link("PDF, FBI IC3", "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf", "official", "pdf"),
+      // FBI National Press Office, April 6, 2026: "Cryptocurrency and AI Scams Bilk Americans of Billions" ("FBI releases annual internet crime complaint report").
+      { ...link("Press release, FBI (April 6, 2026)", "https://www.fbi.gov/news/press-releases/cryptocurrency-and-ai-scams-bilk-americans-of-billions", "official", "html"), verifiedOn: "2026-12-13" },
+    ],
+    todos: [],
   },
   {
     id: "cisa-yir-2024",
@@ -2941,7 +2945,7 @@ const ic3DraftPage: ChangePage = {
       change: "Both overall complaints and reported losses rise in the 2025 IC3 totals.",
       significance: "Headline scale indicators for the entire report series; both metrics move upward together in 2025.",
       numericNote: "Unit: IC3 complaints and nominal USD reported losses; time window: calendar year; self-reported, complaint-based data. Not a census of crime.",
-      reviewerNote: "Publication dates remain unconfirmed (roadmap L-2). Provisional highlight #1 pending Mike's review.",
+      reviewerNote: "Publication dates: 2024 report released April 23, 2025; 2025 report released April 6, 2026 (roadmap L-2). Provisional highlight #1 pending Mike's review.",
       findingStatus: "draft",
     },
     {
@@ -3471,7 +3475,7 @@ const ic3DraftPage: ChangePage = {
     },
   ],
   coverage: [
-    { topic: "Overall complaints and reported losses", previousPages: [3, 4, 5, 6, 7], currentPages: [3, 4, 5, 6], result: "changed", itemId: "changed-1", reviewed: false, note: "Pending Mike's verification of quote, limits, and release dates (L-2)." },
+    { topic: "Overall complaints and reported losses", previousPages: [3, 4, 5, 6, 7], currentPages: [3, 4, 5, 6], result: "changed", itemId: "changed-1", reviewed: false, note: "Pending Mike's verification of quote and limits. Release dates: 2024 report April 23, 2025; 2025 report April 6, 2026 (L-2)." },
     { topic: "Ransomware", previousPages: [3, 9, 10, 12, 15, 18, 19], currentPages: [7, 8, 13, 14, 15, 16, 22, 25, 26, 65, 66], result: "changed", itemId: "changed-2", reviewed: false, note: "Note 2024 p. 3 prose (9%) vs. aligned table ratio (+11.7%)." },
     { topic: "Investment fraud", previousPages: [9, 10, 36], currentPages: [7, 8, 11, 12, 53], result: "changed", itemId: "changed-3", reviewed: false, note: "Keep distinct from cryptocurrency investment subset (changed-9)." },
     { topic: "Business email compromise", previousPages: [9, 10, 13, 18, 19], currentPages: [7, 8, 17, 25, 26], result: "changed", itemId: "changed-4", reviewed: false, note: "Verify 60+ filing-on-behalf-of-business caveat (2025 p. 62)." },

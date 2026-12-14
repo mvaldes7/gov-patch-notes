@@ -202,7 +202,7 @@ Link status key: **Verified** means the URL was fetched on Dec 4, 2026 and loade
 | ID | Item | Status |
 |---|---|---|
 | L-1 | Official ODNI URL for the 2025 ATA | Done (PR #4, live on deploy `4a5d5d00`). Content uses `https://archive.dni.gov/files/ODNI/documents/assessments/ATA-2025-Unclassified-Report.pdf` (`kind: official`, `verifiedVia: curl`, `verifiedOn: 2026-12-04`). The 2025 edition `todos` array is empty. |
-| L-2 | Publication dates for IC3 2024 and 2025 and CISA Year in Review 2024 and 2025 (scoping doc gives dates from search snippets only) | Open (TODO) |
+| L-2 | Publication dates for IC3 2024 and 2025 and CISA Year in Review 2024 and 2025 (scoping doc gives dates from search snippets only) | Open (TODO) (IC3 part done: 2023 report March 6, 2024, 2024 report April 23, 2025, 2025 report April 6, 2026, each from an official IC3 notice or FBI press release linked on the edition; CISA 2024 and 2025 still open) |
 | L-3 | Series index pages (ODNI `intelligence.gov/annual-threat-assessment` blocks curl and was not loaded; IC3 and CISA indexes not recorded). No index URLs are on the site | Open |
 | L-4 | Wayback Machine links for every edition | Planned (V5) |
 
@@ -363,3 +363,11 @@ Branch: `review/ic3-ata-our-take`, from `main` at `5fce254`. Mike's approval, ve
 - No deploy, no merge. Nothing here is live until Mike gives his own OK for a deploy, one deploy per OK.
 - Follow-up (Dec 11, 2026, relayed by Product Lead, same branch): the deploy quote "deploy to the site" is recorded, dropped-1's numericNote and dropped-4's significance use "not found by text match" wording, and the remaining user-facing status strings say Our Take.
 - QA fixes (Dec 11, 2026; Mike: "Have Builder fix them all first, then ask me to merge", relayed by Product Lead), pushed to this branch: the IC3 Ransomware coverage row now marks "11.7 percent*" with the calculation footnote, and the asterisk unit test now covers coverage notes; the IC3 60-and-older coverage row cites 2024 p. 27 for "$4.885 billion" (checked on the official PDF); the ATA dropped-4 and dropped-2 summaries, the dropped-2 change, and the added-9 and changed-25 previousAssessments now use "not found by text match" wording backed by the recorded absence checks; and M2-2 records the 19-finding count.
+
+## IC3 2025 release date and series-page example badges (Dec 13, 2026)
+
+Branch: `content/ic3-2025-release-date`, from `main` at `3487be4`. Mike's approval, verbatim (Dec 13, 2026, 7:27 PM PT, relayed by Product Lead): "Yes, open it and also fix the stale changed-1 date note". On the IC3 "Artificial intelligence" topic tag, Mike: "Keep it".
+
+- L-2 (part): the IC3 2025 edition now records `publishedLabel: "April 2026"` and links the FBI press release "Cryptocurrency and AI Scams Bilk Americans of Billions" (April 6, 2026), matching the 2024 edition's press release source. Its `TODO: confirm the release date for the 2025 report.` is removed, so the "To be confirmed" badge no longer shows. The IC3 series page no longer shows the "Example tags" note in Topics, because `topicsArePlaceholder` is now false for IC3. Mike shared the press release link on Dec 13, 2026. In review (this PR).
+- The "Example text" badge beside "Gaps are shown, not hidden. Earlier editions are not tracked yet." is removed on the IC3 series page (Mike: "also remove the EXMPLE TAG and EXAMPLE TEXT blocks") and on the ODNI Annual Threat Assessment series page (Mike: "EXAMPLE TEXT on the ODNI page too"). The CISA Year in Review and National cyber strategy series pages keep the badge. In review (this PR).
+- Stale date wording (Mike: "Yes, open it and also fix the stale changed-1 date note", relayed by Product Lead): on the IC3 2025 page, changed-1's reviewer note no longer says "Publication dates remain unconfirmed (roadmap L-2)" and its coverage note no longer lists "release dates (L-2)" as pending; both now give the 2024 and 2025 release dates. The review doc's C-04 and the L-2 status above are updated to match. The IC3 "Artificial intelligence" topic tag is kept. In review (this PR).
