@@ -48,7 +48,8 @@ export default async function SeriesPage({ params }: Props) {
               <Tag num>{newestFirst.length} tracked</Tag>
             </div>
             <p className="gap-note">
-              Gaps are shown, not hidden. Earlier editions are not tracked yet. <ExampleTag>Example text</ExampleTag>
+              Gaps are shown, not hidden. Earlier editions are not tracked yet.{" "}
+              {s.id === "fbi-ic3" || s.id === "odni-ata" ? null : <ExampleTag>Example text</ExampleTag>}
             </p>
             <ol className="timeline">
               {newestFirst.map((e, i) => {

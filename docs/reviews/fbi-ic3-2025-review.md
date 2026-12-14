@@ -327,9 +327,11 @@ cryptocurrency (p. 52), versus 61,559 complaints and $7.228 billion for cryptocu
 
 ### C-04 — Publication dates
 
-The reports loaded from their official URLs, but the publication dates are not confirmed in the
-reviewed PDFs or source records. Roadmap L-2 remains open; keep the edition `todos` until those dates
-are verified.
+The reports loaded from their official URLs. The publication dates are recorded in the edition
+source records: the 2023 report was released March 6, 2024 (IC3 notice I-031824-PSA), the 2024 report
+April 23, 2025, and the 2025 report April 6, 2026 (FBI press releases). The IC3 edition `todos` are
+empty. The CISA Year in Review 2024 and 2025 publication dates remain unconfirmed, so roadmap L-2
+stays open for those.
 
 ## Topic coverage audit
 
