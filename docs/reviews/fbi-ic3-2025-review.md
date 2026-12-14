@@ -23,8 +23,10 @@ notes, and the publication lists.
 
 This is a topic-level comparison, not a row-by-row re-audit of every state and country, every
 crime-type-by-age cell, every success story, or every PSA and industry alert. Those items are marked
-open in the coverage audit rather than presumed unchanged. The source URLs are confirmed, but the
-publication dates remain unconfirmed (roadmap L-2).
+open in the coverage audit rather than presumed unchanged. The source URLs are confirmed, and the
+IC3 publication dates are recorded: the 2023 report was released March 6, 2024, the 2024 report
+April 23, 2025, and the 2025 report April 6, 2026 (C-04). The CISA Year in Review 2024 and 2025
+publication dates remain unconfirmed, so roadmap L-2 stays open for those.
 
 IC3 describes these statistics as complaint-based data. Its 2025 appendix says descriptive data can
 evolve with investigation or analysis, some complainants may file more than once, and age-range
@@ -373,6 +375,8 @@ does not mean the underlying statement has human approval.
    `src/content/sample.ts` rather than `added` findings.
 5. Complete any in-scope review of geography, full crime-type tables, PSAs, industry alerts, and
    positive-impact case examples.
-6. Confirm the reports' publication dates (roadmap L-2).
+6. The IC3 reports' publication dates are recorded (C-04): the 2023 report was released March 6, 2024,
+   the 2024 report April 23, 2025, and the 2025 report April 6, 2026. The CISA Year in Review 2024 and
+   2025 publication dates remain open (roadmap L-2).
 7. Mike to verify all quotations, page references, measurement comparability, and the three
    provisional highlights. No tracker reading is included here.
