@@ -1,0 +1,48 @@
+CISA Year in Review 2024-2025 quote check
+Checked Dec 16, 2026 against the main content of https://www.cisa.gov/about/2024YIR (previous) and https://www.cisa.gov/about/2025YIR (current), both fetched Dec 16, 2026.
+Method: HTML main element text, whitespace collapsed to single spaces, spaces before punctuation removed; each quote must appear as an exact substring.
+
+EXACT | changed-1 | previous | Election Security | Ensuring the security and resilience of our nation’s election infrastructure
+EXACT | changed-1 | current | Staying Ahead of the Threat | Enhancing the Threat Picture
+EXACT | changed-2 | previous | Cybersecurity | Through our Vulnerability Disclosure Platform, legitimate security researchers enabled agency remediation of over 861 vulnerabilities this year
+EXACT | changed-2 | previous | Cybersecurity | In FY24, CISA coordinated 845 CVD cases and produced 427 vulnerability advisories.
+EXACT | changed-2 | current | Hardening the Terrain | In FY 2025, federal agencies participating in CISA's Vulnerability Disclosure Policy Platform service received over 12,800 vulnerability reports from public security researchers, including over 1,200 valid reports, of which agencies remediated 1,099 (90%). CISA also supported four agencies in managing 7 bug bounty programs
+EXACT | changed-3 | previous | Cybersecurity | Through the Joint Cyber Defense Collaborative (JCDC), CISA coordinates with operational cybersecurity partners in industry
+EXACT | changed-3 | current | Staying Ahead of the Threat | In 2025, CISA scaled the deployment of Endpoint Detection and Response to more than 60 agencies with over 500,000 endpoints visible through Persistent Access Capability.
+EXACT | changed-3 | current | Staying Ahead of the Threat | CISA also expanded the CyberSentry Program to 42 voluntary critical infrastructure partners
+EXACT | changed-3 | current | Staying Ahead of the Threat | In FY 2025, CISA added 238 high-risk vulnerabilities to the KEV catalog
+EXACT | changed-4 | previous | Cybersecurity | Our Protective Domain Name System (DNS) service blocked 1.26 billion malicious connections targeting federal agencies in FY24
+EXACT | changed-4 | current | Staying Ahead of the Threat | CISA successfully blocked 2.62 billion malicious connections within the federal civilian network and 371 million malicious connections within critical infrastructure.
+EXACT | changed-6 | previous | Election Security | Overall, since January 2023, CISA has provided 200 tabletop exercises and over 500 election security related trainings, in total reaching more than 30,000 participants.
+EXACT | changed-6 | current | Introduction from CISA Acting Director Gottumukkala | CISA conducted 148 cyber and physical security exercises with more than 10,000 participants
+EXACT | changed-7 | previous | Emergency Communications | the Government Emergency Telecommunications Service (GETS) added 31,446 new subscribers and CISA worked to add the Wireless Priority Service (WPS) to all government-issued mobile devices for all federal and contractor employees, adding 247,862 new subscribers
+EXACT | changed-7 | current | Real World Response: Ready When You Need Us | CISA Priority Telecommunication Services: Connected 2+ million priority calls for authorized users of the CISA priority telecommunications capability.
+EXACT | changed-7 | current | Real World Response: Ready When You Need Us | Expanded priority communications capabilities by enrolling almost a quarter million new users.
+EXACT | changed-8 | previous | Secure by Design | More than 250 software manufacturers have committed to the Secure by Design Pledge
+EXACT | changed-8 | current | Hardening the Terrain | In December, CISA launched Cross-Sector Cybersecurity Performance Goals 2.0, giving critical infrastructure owners and operators clear, practical steps to reduce risk.
+EXACT | changed-9 | previous | Artificial Intelligence | CISA works to harness the potential of AI, manage its risks
+EXACT | changed-9 | current | Hardening the Terrain | CISA’s Coordinated Vulnerability Disclosure Program identifies, verifies, and coordinates the responsible disclosure of vulnerabilities across critical infrastructure technologies, including information technology, operational technology, industrial control systems, medical devices, Internet of Things, Artificial Intelligence systems, operating systems, and open-source software.
+EXACT | changed-10 | previous | Regional Support | CISA works year-round to understand and address unique risks inherent to different areas of the country.
+EXACT | changed-10 | current | Securing America | CISA delivered 1,057 counter-improvised explosive device and risk mitigation training courses to more than 25,000 participants
+EXACT | changed-11 | previous | Mitigating Nation-State Threats | Advanced Persistent Threat (APT) actors—particularly those backed by the governments of China, Russia, North Korea, and Iran—are well-resourced and engage in sophisticated malicious cyber activity that is targeted and aimed at prolonged network and system intrusion.
+EXACT | changed-11 | current | Real World Response: Ready When You Need Us | CISA led efforts to reduce risks of disruption and espionage to U.S. government networks during Operation THUNDERSTRUCK, a global nation-state adversary campaign targeting Cisco ASA devices.
+EXACT | changed-12 | previous | Forging Global Alliances | CISA has coordinated or contributed to 45+ capacity development engagements with more than 15 partner nations and over 150 international participants using over $400k in interagency funds.
+EXACT | changed-12 | previous | Forging Global Alliances | On October 29, we released our first International Strategic Plan to improve coordination with our partners
+EXACT | changed-12 | current | Hardening the Terrain | CISA published 42 joint products with federal partners - including 23 with both federal and international partners.
+EXACT | added-1 | current | Innovating to Fuel the Mission | While most Unmanned Aircraft System activity is harmless, undetected flights can pose security risks.
+EXACT | added-1 | current | Innovating to Fuel the Mission | CISA published the Be Air Aware™ suite of security guides in November 2025 to help organizations detect, respond to, and safely manage Unmanned Aircraft System threats.
+EXACT | added-2 | current | Innovating to Fuel the Mission | In July, CISA launched the Eviction Strategies Tool to help defenders quickly contain and evict cyber adversaries.
+EXACT | added-2 | current | Innovating to Fuel the Mission | In July, CISA launched Thorium, an automated, scalable malware and forensic analysis platform that can integrate commercial, custom and open-source analysis tools
+EXACT | added-3 | current | Innovating to Fuel the Mission | To accelerate innovation, CISA introduced the Industry Engagement Platform.
+EXACT | added-3 | current | Innovating to Fuel the Mission | Launched on December 4, 2025, in its first month CISA approved 134 access requests.
+EXACT | added-4 | current | Modernizing to Scale Security and Shrink Costs | Building on lessons learned from the 2020 SolarWinds campaign, CISA embarked on an initiative to build its own enterprise ecosystem, segmented from the rest of the federal government ecosystem.
+EXACT | added-4 | current | Modernizing to Scale Security and Shrink Costs | Through the Continuous Diagnostics and Mitigation Program, 54 agencies migrated to a Dashboard-as-a-Service model, lowering hosting costs and accelerating updates to federal end-users to improve their cyber posture awareness.
+EXACT | dropped-1 | previous | Cybersecurity | These notifications warn entities of early-stage ransomware activity so they can prevent encryption and evict ransomware gangs from their networks.
+EXACT | dropped-1 | previous | Cybersecurity | CISA has conducted 3,368 Pre-Ransomware Notifications since the inception of the initiative 2 years ago, with 2,131 conducted this year as of November 2024.
+EXACT | dropped-2 | previous | Election Security | Since the designation of election infrastructure as critical infrastructure in 2017, CISA has proudly served as the lead federal government agency for the subsector.
+EXACT | dropped-2 | previous | Election Security | Since January 2023, CISA conducted over 700 cyber assessments and nearly 1300 physical security assessments for election stakeholders across the country.
+EXACT | dropped-3 | previous | CISA Goes Live! | CISA hosted 12 CISA Live! events in 2024, offering thousands of live participants across LinkedIn, Facebook, X, and YouTube a chance to learn more about CISA's mission and ask questions of key experts and leaders
+EXACT | dropped-4 | previous | Secure Our World | As part of CISA’s enduring cybersecurity awareness program that promotes four easy steps to stay safe online, CISA unveiled We Can Secure Our World in May 2024, its second Public Service Announcement (PSA) designed to educate and empower individuals to take proactive steps to keep them safe online.
+EXACT | impacts-1 | current | Real World Response: Ready When You Need Us | 93% of more than 7,000 in-scope devices across 53 federal agencies were patched or disconnected within 54 days.
+
+Total 42 quotes, 42 exact, 0 missing.
