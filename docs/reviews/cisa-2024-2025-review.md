@@ -1,119 +1,180 @@
 # Review: CISA Year in Review 2024 to 2025
 
-Internal review output for the change page at `/series/cisa-yir/2025/` (roadmap M2-3).
+Internal review output for the change page at `/series/cisa-yir/2025/` (roadmap M2-3, V6-13).
 This file carries the work behind the draft page.
 
-Status: the page is **draft**. Every finding and coverage row is unapproved. No quote, finding,
-section match or absence claim has been checked by a person, no Our Take is drafted or approved,
-and nothing on this page is authorized for deployment by this review.
+Status: the page is **draft**. Every finding and coverage row is unapproved (`reviewed: false`).
+No quote, finding, section match or absence claim has been checked by a person, no Our Take is
+drafted or approved, and nothing on this page is authorized for deployment by this review.
 
 ## What was reviewed
 
 | Edition | Source | Format | Text check |
 |---|---|---|---|
-| 2024 | `https://www.cisa.gov/about/2024YIR` | HTML | The complete official page was fetched and extracted locally. Main sections include the Letter from the Director, Election Security, CISA Goes Live, Secure by Design, Artificial Intelligence, Cybersecurity, Emergency Communications, Secure Our World, Target Rich, Mitigating Nation-State Threats, Forging Global Alliances, Regional Support, Reducing Risk Together and Conclusion |
-| 2025 | `https://www.cisa.gov/about/2025YIR` | HTML | The complete official page was fetched and extracted locally. Main sections include the Introduction, Staying Ahead of the Threat, Hardening the Terrain, Real World Response, Securing America, Innovating to Fuel the Mission, Modernizing to Scale Security and Shrink Costs and Looking Ahead |
-| 2025 release notice | `https://www.cisa.gov/news-events/news/cisas-2025-year-review-driving-security-and-resilience-across-critical-infrastructure` | Official HTML | Confirmed: the 2025 Year in Review was released February 11, 2026 |
+| 2024 | `https://www.cisa.gov/about/2024YIR` | HTML | Fetched Dec 16, 2026 (HTTP 200). Main content extracted and searched. Main sections: Letter from the Director, Election Security, CISA Goes Live!, Secure by Design, Artificial Intelligence, Cybersecurity, Emergency Communications, Secure Our World, Target Rich, Cyber Poor Outreach, Mitigating Nation-State Threats, Forging Global Alliances, Regional Support, Reducing Risk Together and Conclusion |
+| 2025 | `https://www.cisa.gov/about/2025YIR` | HTML | Fetched Dec 16, 2026 (HTTP 200). Main content extracted and searched. Main sections: Introduction from CISA Acting Director Gottumukkala, Staying Ahead of the Threat, Hardening the Terrain, Real World Response: Ready When You Need Us, Securing America, Innovating to Fuel the Mission, Modernizing to Scale Security and Shrink Costs and Looking Ahead |
+| 2024 release notice | `https://www.cisa.gov/news-events/news/2024-year-review-highlights-cisas-achievements-reducing-risk-and-building-resilience-cybersecurity` | Official HTML | Fetched Dec 16, 2026. CISA press release marked "Released December 16, 2024": "Today, the Cybersecurity and Infrastructure Security Agency (CISA) released its 2024 Year in Review" |
+| 2025 release notice | `https://www.cisa.gov/news-events/news/cisas-2025-year-review-driving-security-and-resilience-across-critical-infrastructure` | Official HTML | Re-fetched Dec 16, 2026. CISA press release marked "Released February 11, 2026": "The Cybersecurity and Infrastructure Security Agency (CISA) unveiled its 2025 Year in Review today" |
+| 2025 linked pages | 38 official `www.cisa.gov` pages linked from the 2025 page (list below) | Official HTML | Fetched Dec 16, 2026, all HTTP 200. Main content extracted and searched for the absence checks below |
 
-The 2025 release notice confirms that the 2025 review was released on February 11, 2026.
-The 2024 publication date remains unconfirmed. The CISA 2024 page was archived and no official
-release date was established for it in this pass.
+The HTML editions have no printed page numbers. Findings cite exact text by section heading.
 
-The HTML editions have no printed PDF page numbers. Findings cite exact text by section name.
-Linked pages and the 2024-2025 live content are not substitutes for a full page-by-page HTML
-review; the page itself remains draft.
+Every quote on the page (old and new) was checked on Dec 16, 2026 against the main content of the
+fetched HTML, with whitespace normalized. All quotes now match exactly. The result is in
+`docs/reviews/cisa-2024-2025-quote-check.txt`.
+
+Snapshots: the fetched HTML, the extracted text and the per-term search counts are kept on the
+build box at `/workspace/gpn-cisa-2425-evidence/` (not committed). SHA-256 of the fetched pages:
+2024 page `ac2587a215301242070cc40e31983c49e95575958a289043430a504d1fa9cf65`, 2025 page
+`dbdc9762c5c071baf8e4f841fea04635debc15e2dc4dc8deb63c15b54145f968`.
+
+## Release dates
+
+| Edition | Result | Source | How it was checked |
+|---|---|---|---|
+| 2024 | **Confirmed: December 16, 2024** | CISA press release, `https://www.cisa.gov/news-events/news/2024-year-review-highlights-cisas-achievements-reducing-risk-and-building-resilience-cybersecurity` (fetched Dec 16, 2026) | The 2024 page itself has no date metadata: its HTML has no `article:published_time`, `dateCreated` or `<time>` element, and no "last updated" or "release date" text (searched Dec 16, 2026). The press release was found by a web search for "CISA 2024 Year in Review released site:cisa.gov" and then fetched from cisa.gov. It says "Released December 16, 2024" and "Today, ... (CISA) released its 2024 Year in Review", and links to `cisa.gov/about/2024YIR` |
+| 2025 | Confirmed: February 11, 2026 | CISA press release (above), re-fetched Dec 16, 2026 | Already confirmed in the first pass; re-checked |
+
+Both editions now carry `publishedLabel` and the press release as a second source in
+`src/content/sample.ts`, and their date TODOs are removed.
 
 ## What the comparison found
 
-Nine draft findings are currently recorded:
+19 draft findings: **11 Changed, 4 Added, 4 Dropped**. Before this pass the page had 9 Changed,
+0 Added and 0 Dropped.
 
-| ID | Topic | Classification | Draft result |
-|---|---|---|---|
-| changed-1 | Report structure | Structural | Program-area headings become mission-outcome headings |
-| changed-2 | Vulnerability disclosure | Substantive | 2025 gives a detailed report-valid-remediation-bounty account |
-| changed-3 | Threat visibility | Structural | 2025 gives named EDR, CyberSentry and KEV accounts |
-| changed-4 | Malicious connections | Substantive | 2025 separates federal civilian and critical-infrastructure scopes |
-| changed-6 | Exercises | Substantive | Election-security accumulation is replaced by a combined FY25 exercise count |
-| changed-7 | Emergency communications | Substantive | 2024 subscriber growth becomes 2025 call and new-user usage |
-| changed-8 | Secure by Design | Structural | 2024 pledge account becomes 2025 CPG and software-supply guidance |
-| changed-9 | Artificial intelligence | Structural | 2024 dedicated heading becomes 2025 integrated mentions |
-| changed-10 | Community resilience | Structural | 2024 regional-support framing becomes 2025 community, school and event accounts |
+| ID | Topic | Block | Classification | Draft result |
+|---|---|---|---|---|
+| changed-1 | Report structure | Changed | Structural | Program-area headings become mission-outcome headings |
+| changed-2 | Vulnerability disclosure | Changed | Substantive | 2025 gives a detailed report, valid-report, remediation and bounty account |
+| changed-3 | Threat visibility | Changed | Structural | 2025 gives named EDR, CyberSentry and KEV accounts |
+| changed-4 | Malicious connections | Changed | Substantive | 2025 separates federal civilian and critical-infrastructure scopes |
+| changed-6 | Exercises | Changed | Substantive | Election-security accumulation is replaced by a combined FY25 exercise count |
+| changed-7 | Emergency communications | Changed | Substantive | 2024 subscriber growth becomes 2025 calls and new users |
+| changed-8 | Secure by Design | Changed | Structural | 2024 pledge account becomes 2025 CPG and software-supply guidance |
+| changed-9 | Artificial intelligence | Changed | Structural | 2024 dedicated heading becomes 2025 integrated mentions |
+| changed-10 | Community resilience | Changed | Structural | 2024 regional-support framing becomes 2025 community, school and event accounts |
+| changed-11 | Mitigating nation-state threats | Changed | Structural | New: 2024 named-country section becomes a 2025 campaign-response account (Operation THUNDERSTRUCK) |
+| changed-12 | Forging global alliances | Changed | Structural | New: 2024 international section becomes 2025 joint-product counts |
+| added-1 | Unmanned aircraft systems | Added | Substantive | New: Be Air Aware drone guidance, November 2025 |
+| added-2 | Incident response tools | Added | Substantive | New: Eviction Strategies Tool and Thorium, July 2025 |
+| added-3 | Industry engagement | Added | Substantive | New: Industry Engagement Platform, December 4, 2025 |
+| added-4 | Modernization | Added | Substantive | New: CISANet and CDM Dashboard-as-a-Service |
+| dropped-1 | Ransomware (pre-ransomware notifications) | Dropped | Substantive | New: PRNI figures not found by text match in 2025 |
+| dropped-2 | Election security | Dropped | Substantive | New: election-security section not found by text match in 2025 |
+| dropped-3 | CISA Goes Live | Dropped | Structural | New: CISA Live! series not found by text match in 2025 |
+| dropped-4 | Secure Our World | Dropped | Substantive | New: Secure Our World campaign not found by text match in 2025 |
 
-The initial draft deliberately does not claim 12 findings. The protocol's 12-finding target
-depends on a full semantic topic inventory and at least ten independently supported findings.
-This pair is a thin two-edition HTML series, and several candidate topics do not yet have
-comparable measures across the editions.
+No Changed finding was moved to another block. The nine existing Changed findings keep their
+classification. One Top changes edit: the second Top changes block repeated changed-2, so it now
+points at dropped-2 (election security). Top changes still rank substantive findings only.
+
+Quote fixes in the existing findings (re-verification, Dec 16, 2026). Several quotes ended with a
+period where the source sentence continues with a comma, or joined a heading and its subtitle with
+a period that is not in the source. They are now cut at a word boundary with no added punctuation:
+changed-1 (both quotes now quote the subtitle only), changed-2 (861 sentence), changed-3 (JCDC,
+CyberSentry and KEV sentences), changed-4 (1.26 billion sentence), changed-6 (148 exercises),
+changed-7 (GETS/WPS sentence, which also starts mid-sentence with a lowercase "the" as in the source), changed-8 (pledge sentence), changed-9 (2024 subtitle) and
+changed-10 (1,057 courses). The changed-9 2025 quote left out part of a list ("information
+technology, ... Internet of Things,") without marking it; it now quotes the full sentence.
+
+The page still has fewer than the protocol's 12 substantive findings: 8 of the 19 are structural and 11 are substantive.
+The limit is the source pair. These are agency scorecards with different section structures and
+few comparable measures, so most differences are about organization rather than assessment.
 
 ## Candidate findings
 
-### changed-1: Report structure
+### changed-1 to changed-10
 
-The 2024 edition uses program-area headings, while the 2025 edition uses mission-outcome headings.
-The 2024 `Election Security` heading says "Ensuring the security and resilience of our nation's
-election infrastructure." The 2025 `Staying Ahead of the Threat` heading says "Enhancing the
-Threat Picture." This is an organization change, not evidence of a change in CISA's underlying
-mission or threat assessment.
+Unchanged in substance from the first pass, apart from the quote fixes above. See the content
+corpus for the full text of each finding.
 
-### changed-2: Vulnerability disclosure
+### changed-11: Mitigating nation-state threats
 
-The 2024 page reports that vulnerability researchers enabled agency remediation of over 861
-vulnerabilities, 845 coordinated vulnerability disclosure cases and 427 vulnerability
-advisories. The 2025 page reports more than 12,800 reports, more than 1,200 valid reports,
-1,099 remediated findings and seven bug bounty programs. The 2025 report gives 90 percent
-remediation of its valid-report measure.
+The 2024 `Mitigating Nation-State Threats` section says: "Advanced Persistent Threat (APT)
+actors—particularly those backed by the governments of China, Russia, North Korea, and Iran—are
+well-resourced and engage in sophisticated malicious cyber activity that is targeted and aimed at
+prolonged network and system intrusion." It also describes Volt Typhoon and Cyber Storm IX.
 
-These figures are not shown to use the same population or denominator. They are retained as a
-substantive program-scale change only as a draft and require human confirmation.
+The 2025 `Real World Response` section says: "CISA led efforts to reduce risks of disruption and
+espionage to U.S. government networks during Operation THUNDERSTRUCK, a global nation-state
+adversary campaign targeting Cisco ASA devices." The named countries, Volt Typhoon and Cyber Storm
+were not found by text match on the 2025 page. Structural: this records a change in presentation,
+not in CISA's assessment of any actor.
 
-### changed-3: Threat visibility
+### changed-12: Forging global alliances
 
-The 2025 edition reports endpoint detection across more than 60 agencies and over 500,000
-endpoints, 42 CyberSentry critical-infrastructure partners and 238 high-risk KEV additions.
-The 2024 page does not repeat those measures in matching panels. This is kept structural until
-a full check establishes whether the accounts are new, ongoing or relocated.
+The 2024 `Forging Global Alliances` section reports "45+ capacity development engagements with
+more than 15 partner nations and over 150 international participants using over $400k in
+interagency funds" and the first International Strategic Plan. The 2025 `Hardening the Terrain`
+section reports "42 joint products with federal partners - including 23 with both federal and
+international partners." Engagements and joint products are different measures. The strategic
+plan, the Critical Five and the attaché were not found by text match in 2025.
 
-### changed-4: Malicious connections
+### added-1: Unmanned aircraft systems
 
-The 2024 page says protective DNS blocked 1.26 billion malicious connections targeting federal
-agencies in FY24. The 2025 page says CISA blocked 2.62 billion malicious connections on the
-federal civilian network and 371 million within critical infrastructure.
+The 2025 `Innovating to Fuel the Mission` section: "While most Unmanned Aircraft System activity
+is harmless, undetected flights can pose security risks." and "CISA published the Be Air Aware™
+suite of security guides in November 2025 to help organizations detect, respond to, and safely
+manage Unmanned Aircraft System threats." Searched the 2024 page for unmanned, drone, Be Air Aware
+and airspace (case-insensitive): no match.
 
-The two editions use different scopes: federal agencies versus federal civilian and critical
-infrastructure. The figures are not directly comparable as one trend.
+### added-2: Incident response tools
 
-### changed-6: Exercises
+The 2025 `Innovating to Fuel the Mission` section: "In July, CISA launched the Eviction Strategies
+Tool to help defenders quickly contain and evict cyber adversaries." and "In July, CISA launched
+Thorium, an automated, scalable malware and forensic analysis platform ...". Searched the 2024 page
+for eviction, Thorium, COUN7ER and playbook: no match for the first three; playbook matches only
+the AI Cybersecurity Collaboration Playbook and an IRPF Playbook, which are different products.
 
-The 2024 election-security section reports 200 tabletop exercises and more than 500 trainings
-since January 2023, reaching more than 30,000 participants. The 2025 introduction reports 148
-cyber and physical exercises with more than 10,000 participants. The scopes and windows differ,
-so the totals are not directly comparable.
+### added-3: Industry engagement
 
-### changed-7: Emergency communications
+The 2025 `Innovating to Fuel the Mission` section: "To accelerate innovation, CISA introduced the
+Industry Engagement Platform." and "Launched on December 4, 2025, in its first month CISA approved
+134 access requests." Searched the 2024 page for engagement platform (no match) and industry
+engagement (one phrase about PRC threats, not the platform). The platform page on
+`myservices.cisa.gov` is a sign-in service and was not fetched.
 
-The 2024 section reports 31,446 new GETS subscribers and 247,862 new WPS subscribers. The 2025
-section reports more than two million priority calls and almost a quarter million new users.
-Counts of calls, subscribers and new users describe different service activity.
+### added-4: Modernization
 
-### changed-8: Secure by Design
+The 2025 `Modernizing to Scale Security and Shrink Costs` section describes CISANet ("Building on
+lessons learned from the 2020 SolarWinds campaign, CISA embarked on an initiative to build its own
+enterprise ecosystem, segmented from the rest of the federal government ecosystem.") and CDM ("54
+agencies migrated to a Dashboard-as-a-Service model"). Searched the 2024 page for CISANet,
+Continuous Diagnostics, CDM, dashboard, SolarWinds and moderniz: no match. The CDM program predates
+2025, so this records an account new to the report, not a new program.
 
-The 2024 page gives Secure by Design a dedicated section and reports more than 250 manufacturer
-pledge signers. The 2025 page discusses CPG 2.0 and a software-bill-of-materials guide in its
-hardening section. This finding records presentation and scope change, not a proof that
-manufacturer commitments or pledge activity changed.
+### dropped-1: Pre-ransomware notifications
 
-### changed-9: Artificial intelligence
+The 2024 `Cybersecurity` section: "CISA has conducted 3,368 Pre-Ransomware Notifications since the
+inception of the initiative 2 years ago, with 2,131 conducted this year as of November 2024."
+Question: did the pre-ransomware notification work continue in 2025 under another name or in a
+source not searched, and if not, why?
 
-The 2024 page has a dedicated AI section covering risk assessments, tabletop exercises, a Chief
-AI Officer and security evaluations. The 2025 text has no matching standalone AI heading and
-mentions AI inside broader vulnerability-disclosure context. The absence is not a dropped
-program claim until the complete page and linked 2025 services are reviewed.
+### dropped-2: Election security
 
-### changed-10: Community resilience
+The 2024 `Election Security` section: "Since the designation of election infrastructure as critical
+infrastructure in 2017, CISA has proudly served as the lead federal government agency for the
+subsector." and "Since January 2023, CISA conducted over 700 cyber assessments and nearly 1300
+physical security assessments for election stakeholders across the country." The 2024 exercise and
+training totals stay in changed-6. Question: is CISA's election-security work reported somewhere
+other than the 2025 review, and if not, why is it not covered?
 
-The 2024 page gives regional-support and emergency-communications accounts. The 2025 page adds
-detailed sections for explosives training, school safety, active-shooter preparation,
-conflict prevention, global events and infrastructure assessments. This is a change in section
-detail and organization; it is not a complete claim about the underlying level of CISA activity.
+### dropped-3: CISA Goes Live
+
+The 2024 `CISA Goes Live!` section: "CISA hosted 12 CISA Live! events in 2024, offering thousands of
+live participants across LinkedIn, Facebook, X, and YouTube a chance to learn more about CISA's
+mission and ask questions of key experts and leaders". Structural: an outreach account, not a
+security assessment. Question: did the series continue in 2025, and if so, why is it not in the
+review?
+
+### dropped-4: Secure Our World
+
+The 2024 `Secure Our World` section: "As part of CISA’s enduring cybersecurity awareness program
+that promotes four easy steps to stay safe online, CISA unveiled We Can Secure Our World in May
+2024, its second Public Service Announcement (PSA) designed to educate and empower individuals to
+take proactive steps to keep them safe online." Question: does the program continue under another
+name in 2025, and if not, why is it not covered?
 
 ## Topic coverage audit
 
@@ -123,31 +184,60 @@ detail and organization; it is not a complete claim about the underlying level o
 | Vulnerability disclosure | 861 remediations; 845 CVD cases; 427 advisories | 12,800 reports; 1,099 remediations; 7 bounties | Changed | changed-2 | No |
 | Threat visibility | JCDC, protective DNS and incident reporting | EDR, CyberSentry and KEV metrics | Structural | changed-3 | No |
 | Malicious connections | Protective DNS 1.26 billion federal-agency connections | 2.62 billion federal-civilian and 371 million critical-infrastructure connections | Changed | changed-4 | No |
-| Ransomware and pre-ransomware notifications | 3,368 cumulative; 2,131 in 2024 | Not found in the extracted text reviewed | Not found | Not written up | No |
-| Election security | 200 tabletop exercises and 500-plus trainings; 30,000-plus participants | No matching election-security mission section found | Not found | changed-6 | No |
+| Ransomware and pre-ransomware notifications | 3,368 cumulative; 2,131 in 2024 | Not found by text match on the 2025 page or its linked pages | Dropped (question) | dropped-1 | No |
+| Election security | Lead-agency role, #Protect2024, 700-plus cyber and nearly 1,300 physical assessments | Not found by text match on the 2025 page; linked pages mention it only in menus and resource notes | Dropped (question) | dropped-2 | No |
+| Exercises | 200 tabletop exercises and 500-plus election trainings; 30,000-plus participants | 148 cyber and physical exercises; 10,000-plus participants | Changed | changed-6 | No |
 | Emergency communications | GETS/WPS subscriber additions | 2 million-plus priority calls and new users | Changed | changed-7 | No |
 | Secure by Design | Dedicated section and pledge | CPG 2.0 and supply-chain guidance | Structural | changed-8 | No |
 | Artificial intelligence | Dedicated section | Mentioned in vulnerability disclosure | Structural | changed-9 | No |
 | Community resilience | Regional support and emergency communications | Detailed community, school, event and assessment accounts | Structural | changed-10 | No |
-| CISA Goes Live | Dedicated 2024 communications account | No matching 2025 heading found | Not found | Not written up | No |
-| Secure Our World | Dedicated 2024 cybersecurity-awareness account | Not found in the extracted text reviewed | Not found | Not written up | No |
-| Mitigating nation-state threats | Dedicated 2024 account | Threat and CyberSentry accounts; no matching heading | Structural | Not written up | No |
-| Forging global alliances | Dedicated 2024 account | International partners mentioned in products and guides | Structural | Not written up | No |
-| Innovation and modernization | 2024 program accounts | 2025 dedicated innovation and modernization sections | Structural | Not written up | No |
+| CISA Goes Live | 12 CISA Live! events | Not found by text match; menu item only on linked pages | Dropped (question) | dropped-3 | No |
+| Secure Our World | Awareness program and second PSA | Not found by text match on the 2025 page or its linked pages | Dropped (question) | dropped-4 | No |
+| Mitigating nation-state threats | Named countries, Volt Typhoon, Cyber Storm IX | Operation THUNDERSTRUCK; no named countries | Structural | changed-11 | No |
+| Forging global alliances | 45+ engagements, strategic plan, Critical Five | 23 of 42 joint products with international partners | Structural | changed-12 | No |
+| Innovation: unmanned aircraft systems | Not found by text match | Be Air Aware guides | Added | added-1 | No |
+| Innovation: incident response tools | Not found by text match | Eviction Strategies Tool, Thorium | Added | added-2 | No |
+| Innovation: industry engagement | Not found by text match (platform) | Industry Engagement Platform | Added | added-3 | No |
+| Modernization | Not found by text match | CISANet, CDM Dashboard-as-a-Service | Added | added-4 | No |
+
+The "Innovation and modernization" topic from the first pass is split into four rows (unmanned
+aircraft systems, incident response tools, industry engagement, modernization), one per added
+finding.
 
 ## Absence checks
 
-Every absence claim in this draft is a result of a text match over the extracted HTML. It is
-recorded as `not found by text match`, not as dropped or absent. A full linked-page and
-live-content review is still required.
+Every absence claim in this draft comes from a text match. It is recorded as
+`not found by text match`, not as dropped or absent, and each Dropped finding is a question.
 
-| Claim | 2024 check | 2025 check | What remains |
-|---|---|---|---|
-| Pre-ransomware metric | 2024 text has 3,368 and 2,131 | The 2025 extracted text was searched for the initiative name and ransomware | Human review of linked 2025 pages may find a continuation |
-| Election-security mission section | 2024 has Election Security and Protect2024 | The 2025 extracted text was searched for election terms | Human review should confirm whether election work moved elsewhere or is not covered |
-| CISA Goes Live | 2024 dedicated section | No matching 2025 heading found | Human review of current CISA page structure remains open |
-| Secure Our World | 2024 dedicated section | No matching 2025 heading found | Human review should determine whether the work remains under another name |
-| Artificial-intelligence heading | 2024 dedicated section | AI only appears in vulnerability and infrastructure context | Human review should search linked pages before classification |
+Where and when: the main content of `https://www.cisa.gov/about/2025YIR`, the 38 linked
+`www.cisa.gov` pages listed below and the 2025 release notice, all fetched Dec 16, 2026.
+Searches are case-insensitive. Linked pages were fetched live and may differ from their state at
+the February 11, 2026 release. Links to other sites (fda.gov, github.com, whitehouse.gov,
+schoolsafety.gov) and the sign-in service `myservices.cisa.gov/iep` were not searched.
+
+| Topic | Search terms | 2025 page | 2025 linked pages | Result |
+|---|---|---|---|---|
+| Pre-ransomware notifications | pre-ransomware, PRNI, ransomware, notification | No match for any term | ransomware only in the KEV Catalog field "Known To Be Used in Ransomware Campaigns?", a topic menu, a CPG 2.0 goal, an exercise-package description and a grant-program description; notification only in unrelated contexts | Not found by text match |
+| Election security | election, Protect2024, vote, voting, ballot | No match for any term | election only in an "Election Security" topic menu (advisories page), a National Critical Functions note on "CISA’s ongoing efforts for Election Security", and the CISA Exercises page ("specific scenarios for elections infrastructure"); other hits are the word "selection" | Not found by text match (no 2025 section or figures) |
+| CISA Goes Live | CISA Live, Goes Live, LinkedIn Live, cisa.gov/live, live event | No match for any term | "CISA Live!" only as a site menu item on the two emergency directive pages | Not found by text match |
+| Secure Our World | Secure Our World, public service announcement, PSA, awareness month, four easy steps, four simple steps, Joan the Phone | No match for any term | PSA only as "Protective Security Advisors (PSAs)" on Find Help Locally, a different subject | Not found by text match |
+| Nation-state threats (named actors) | nation-state, nation state, China, PRC, Russia, Iran, North Korea, Volt Typhoon, Cyber Storm, advanced persistent | nation-state 1 (Operation THUNDERSTRUCK); advanced persistent 1 (EDR); no other match | Country names only in an advisories filter list and a 2024 related-article title; Cyber Storm on the CISA Exercises page and a 2026 related-article title | Named actors not found by text match on the 2025 page |
+| Global alliances | international, partner nation, Critical Five, Attaché, Attache, International Strategic Plan, capacity development | international 2 (joint products, SBOM guide); no other match | international in program descriptions and organization names; Attaché only in a 2022 related-article title | Strategic plan, Critical Five and engagement counts not found by text match |
+| Artificial-intelligence heading | (first pass) | AI only appears in vulnerability and infrastructure context | Not re-searched in this pass | Open |
+
+Linked pages searched (fetched Dec 16, 2026): incident detection, response and prevention;
+national critical functions; CyberSentry Program; Known Exploited Vulnerabilities Catalog; SSVC;
+cybersecurity advisories (products filter); Software Acquisition Guide tool; SBOM shared vision;
+CPG 2.0; VDP Platform; CVD Program; ICS advisories ICSA-25-175-01, ICSA-25-191-10, ICSA-25-021-01
+and ICSA-24-270-05; Securing Core Cloud Identity Infrastructure; ED 25-02; ED 25-03; emergency
+communications; priority services; SAFECOM; NCSWIC; CISA Exercises; Find Help Locally; DHS
+cyber-grant funding release; SLCGP; TCGP; C-IED training catalog; Empowered Trainer Program;
+active shooter preparedness webinar; conflict prevention webinar series; Federal School Safety
+Clearinghouse External Advisory Board; Sector Risk Management Agencies; Eviction Strategies Tool;
+Be Air Aware; Thorium; About CISA; CDM Program.
+
+Added findings were checked against the main content of the 2024 page only (search terms in each
+finding's reviewer note). The 2024 page's linked pages were not searched.
 
 ## Open questions for Mike
 
@@ -159,5 +249,12 @@ live-content review is still required.
    carried as a scale finding or should remain structural.
 4. Decide whether 2025 community and global-event accounts are substantive additions or a
    reorganized continuation of 2024 regional-support work.
-5. Confirm whether the pre-ransomware initiative, CISA Goes Live, Secure Our World and election
-   security continue under other names or are not covered in 2025.
+5. The pre-ransomware initiative, CISA Goes Live, Secure Our World and election security were not
+   found by text match on the 2025 page or its linked cisa.gov pages. Should a person check other
+   CISA sources (for example the program pages themselves) before these stay as Dropped questions?
+6. Should dropped-3 (CISA Live! events, an outreach account) stay on the page or move to the
+   coverage audit only?
+7. Should added-4 stay Added, given the CDM program predates 2025 and only the account is new to
+   the report?
+8. The page has 11 substantive findings, short of the protocol's 12-finding target. Is that
+   acceptable for this pair?
