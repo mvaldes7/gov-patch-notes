@@ -26,7 +26,8 @@ crime-type-by-age cell, every success story, or every PSA and industry alert. Th
 open in the coverage audit rather than presumed unchanged. The source URLs are confirmed, and the
 IC3 publication dates are recorded: the 2023 report was released March 6, 2024, the 2024 report
 April 23, 2025, and the 2025 report April 6, 2026 (C-04). The CISA Year in Review 2024 and 2025
-publication dates remain unconfirmed, so roadmap L-2 stays open for those.
+publication dates are also recorded: 2024 released December 16, 2024, and 2025 released
+February 11, 2026 (CISA press releases), so roadmap L-2 is done.
 
 IC3 describes these statistics as complaint-based data. Its 2025 appendix says descriptive data can
 evolve with investigation or analysis, some complainants may file more than once, and age-range
@@ -332,8 +333,8 @@ cryptocurrency (p. 52), versus 61,559 complaints and $7.228 billion for cryptocu
 The reports loaded from their official URLs. The publication dates are recorded in the edition
 source records: the 2023 report was released March 6, 2024 (IC3 notice I-031824-PSA), the 2024 report
 April 23, 2025, and the 2025 report April 6, 2026 (FBI press releases). The IC3 edition `todos` are
-empty. The CISA Year in Review 2024 and 2025 publication dates remain unconfirmed, so roadmap L-2
-stays open for those.
+empty. The CISA Year in Review 2024 and 2025 publication dates are also recorded: 2024 released
+December 16, 2024, and 2025 released February 11, 2026 (CISA press releases), so roadmap L-2 is done.
 
 ## Topic coverage audit
 
@@ -377,6 +378,6 @@ does not mean the underlying statement has human approval.
    positive-impact case examples.
 6. The IC3 reports' publication dates are recorded (C-04): the 2023 report was released March 6, 2024,
    the 2024 report April 23, 2025, and the 2025 report April 6, 2026. The CISA Year in Review 2024 and
-   2025 publication dates remain open (roadmap L-2).
+   2025 publication dates are recorded too (December 16, 2024, and February 11, 2026), so roadmap L-2 is done.
 7. Mike to verify all quotations, page references, measurement comparability, and the three
    provisional highlights. No tracker reading is included here.
