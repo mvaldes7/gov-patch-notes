@@ -367,7 +367,9 @@ test.describe("change page layout", () => {
 
   test("the IC3 2023 to 2024 draft quotes both halves of each pair and words absences as not found by text match", async ({ page }) => {
     await page.goto("/series/fbi-ic3/2024/");
-    await expect(page.locator("#changed .item")).toHaveCount(19);
+    await expect(page.locator("#changed .item")).toHaveCount(17);
+    await expect(page.locator("#added .item")).toHaveCount(3);
+    await expect(page.locator("#dropped .item")).toHaveCount(1);
     const text = await page.locator("main").innerText();
     for (const quote of [
       "Investment 39,570",
