@@ -1209,3 +1209,124 @@ describe("CISA Year in Review 2024 to 2025 draft (QA fixes and Mike's Dec 19, 20
     expect(page.stated.every((s) => s.reading === null)).toBe(true);
   });
 });
+
+describe("IC3 2023-2025 QA cleanup (Dec 19, 2026)", () => {
+  const p2324 = getChangePage("fbi-ic3-2024")!;
+  const p2425 = getChangePage("fbi-ic3-2025")!;
+  const FN = "* Our calculation from the printed figures; the report does not state it.";
+  const find = (page: ChangePage, id: string) => page.changes.find((c) => c.id === id)!;
+  const row = (page: ChangePage, topic: string) => (page.coverage ?? []).find((r) => r.topic === topic)!;
+  const fields = (c: ChangeItem) =>
+    [c.title, c.summary, c.previousAssessment, c.currentAssessment, c.change, c.significance, c.numericNote, c.question, c.reviewerNote].join(" ");
+
+  it("keeps both IC3 pages draft, every coverage row unreviewed, and no Our Take", () => {
+    for (const page of [p2324, p2425]) {
+      expect(page.reviewStatus).toBe("draft");
+      for (const c of page.changes) expect(c.findingStatus).toBe("draft");
+      for (const r of page.coverage ?? []) expect(r.reviewed).toBe(false);
+      expect(page.stated.every((s) => s.reading === null)).toBe(true);
+    }
+    expect(p2324.changes.every((c) => c.quoteLayout === "rows")).toBe(true);
+    expect(p2425.changes.every((c) => c.quoteLayout === undefined)).toBe(true);
+    expect(p2425.themes).toContain("artificial-intelligence");
+  });
+
+  it("records 34 pages for the 2023 IC3 edition", () => {
+    expect(editions.find((e) => e.id === "fbi-ic3-2023")!.pageCount).toBe(34);
+  });
+
+  it("does not mark present IC3 2024-2025 topics as not found", () => {
+    for (const topic of ["Call-center investigations and enforcement", "Country/state geography"]) {
+      expect(row(p2425, topic).result, topic).not.toBe("not-found");
+      expect((row(p2425, topic).previousPages ?? []).length, topic).toBeGreaterThan(0);
+      expect((row(p2425, topic).currentPages ?? []).length, topic).toBeGreaterThan(0);
+    }
+  });
+
+  it("adds the structural Charity and Crimes Against Children finding with coverage rows", () => {
+    const c = find(p2425, "changed-21");
+    expect(c.classification).toBe("structural");
+    expect(c.quotes.some((q) => q.side === "previous")).toBe(true);
+    expect(c.quotes.map((q) => q.text)).toContain("Charity 662");
+    expect(c.reviewerNote).toMatch(/Absence check: searched all 47 pages of the 2024 report/);
+    for (const topic of ["Crime-type taxonomy: Charity and Crimes Against Children", "Charity", "Crimes against children"]) {
+      expect(row(p2425, topic).itemId, topic).toBe("changed-21");
+    }
+    expect(p2425.changes).toHaveLength(21);
+    expect(p2425.changes.filter((c) => c.classification === "structural")).toHaveLength(7);
+    for (const t of p2425.topChanges) expect(t.anchor).not.toBe("changed-21");
+  });
+
+  it("accounts for every crime type and the major contents sections in the IC3 2024-2025 coverage audit", () => {
+    for (const topic of [
+      "Confidence and romance fraud", "Credit card and check fraud", "Employment fraud", "Government impersonation", "Identity theft",
+      "Data breach", "Real estate fraud", "Advanced fee fraud", "Lottery, sweepstakes and inheritance", "Harassment and stalking",
+      "Overpayment", "SIM swap", "Malware", "Botnet", "Threats of violence", "Intellectual property, copyright and counterfeit", "Other crime types",
+      "Cyber-enabled fraud aggregate", "Positive impacts", "Crime types by age groups", "Top 10 states",
+      "IC3's role and core functions", "Appendix F: IC3 QR codes",
+    ]) {
+      expect(row(p2425, topic), topic).toBeDefined();
+    }
+    expect(p2425.coverage).toHaveLength(49);
+  });
+
+  it("adds the Positive Impact and boilerplate contents rows to the IC3 2023-2024 coverage audit", () => {
+    expect(row(p2324, "Positive Impact").currentPages).toEqual([14, 15]);
+    expect(row(p2324, "Positive Impact").note).toMatch(/Not found by text match/);
+    expect(row(p2324, "IC3's role in combatting cyber crime")).toBeDefined();
+    expect(row(p2324, "IC3 core functions")).toBeDefined();
+    expect(p2324.coverage).toHaveLength(44);
+  });
+
+  it("keeps internal draft notes out of the IC3 2024-2025 significance fields", () => {
+    for (const c of p2425.changes) {
+      expect(c.significance ?? "", c.id).not.toMatch(/S-06|Provisional highlight|pdftotext|V6 rules|earlier draft/i);
+    }
+  });
+
+  it("stars every calculated figure and gives it the footnote", () => {
+    const c13 = find(p2324, "changed-13");
+    expect(c13.question).toContain("11.7 percent*");
+    expect(c13.question).toContain(FN);
+    const c2 = find(p2425, "changed-2");
+    expect(c2.reviewerNote).toContain("+11.7%*");
+    expect(c2.reviewerNote).toContain(FN);
+    expect(row(p2425, "Ransomware").note).toContain("+11.7%*");
+    expect(row(p2425, "Ransomware").note).toContain(FN);
+    const c7 = find(p2425, "changed-7");
+    expect(c7.reviewerNote).toContain("$149,200*");
+    expect(c7.reviewerNote).toContain(FN);
+    expect(row(p2425, "Complainants aged 60+").note).toContain("$149,200*");
+    expect(row(p2425, "Complainants aged 60+").note).toContain(FN);
+  });
+
+  it("words the 2024 AI absence as not found by text match and records the search", () => {
+    const c = find(p2425, "changed-16");
+    expect(c.previousAssessment).toMatch(/not found by text match/);
+    expect(c.previousAssessment).not.toMatch(/does not have/);
+    expect(c.reviewerNote).toMatch(/Absence check: searched all 47 pages of the 2024 report/);
+  });
+
+  it("asks neutral questions on the IC3 2024-2025 findings", () => {
+    for (const id of ["changed-5", "changed-6", "changed-8", "changed-9", "changed-10", "changed-11", "changed-13", "changed-14", "changed-15", "changed-17", "changed-18", "changed-19", "changed-20"]) {
+      const q = find(p2425, id).question ?? "";
+      expect(q, id).toMatch(/\?$/);
+      expect(q, id).not.toMatch(/^(Confirm|Preserve|Keep|Present|Verify|Distinguish|Do not|Remember)\b/);
+    }
+  });
+
+  it("keeps the disputed C-02 elder-fraud sub-table cells out of the quotes", () => {
+    const quotes = p2425.changes.flatMap((c) => c.quotes.map((q) => q.text ?? ""));
+    for (const cell of ["21,333", "21,334", "$1,040,730,043", "$1,040,879,243", "$394,040", "$244,840"]) {
+      expect(quotes.some((q) => q.includes(cell)), cell).toBe(false);
+    }
+    expect(fields(find(p2425, "changed-7"))).toContain("C-02");
+  });
+
+  it("leads with the 2024 FBI prose figures and keeps the calculations as starred notes", () => {
+    const change = find(p2324, "changed-13").change ?? "";
+    expect(change.indexOf("9 percent")).toBeLessThan(change.indexOf("11.7 percent*"));
+    const numeric = find(p2324, "changed-20").numericNote ?? "";
+    expect(numeric.indexOf("66% Increase in Losses")).toBeLessThan(numeric.indexOf("144.7 percent*"));
+  });
+});
