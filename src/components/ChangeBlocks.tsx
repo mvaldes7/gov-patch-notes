@@ -210,10 +210,30 @@ const COVERAGE_LABELS: Record<CoverageResult, string> = {
   "not-applicable": "Not applicable",
 };
 
-function pagesLabel(pages: number[] | undefined): string {
+/**
+ * Page label for a coverage row. Only pages that follow each other are joined into a range, so
+ * [7, 8, 13, 14, 15, 16, 22] reads "pp. 7-8, 13-16, 22" rather than "pp. 7-22". Input order and
+ * repeated pages do not change the label.
+ */
+export function pagesLabel(pages: number[] | undefined): string {
   if (!pages || pages.length === 0) return "—";
-  if (pages.length === 1) return `p. ${pages[0]}`;
-  return `pp. ${pages[0]}-${pages[pages.length - 1]}`;
+  const sorted = [...new Set(pages)].sort((a, b) => a - b);
+  if (sorted.length === 1) return `p. ${sorted[0]}`;
+  const parts: string[] = [];
+  let start = sorted[0];
+  let end = sorted[0];
+  const flush = () => parts.push(start === end ? `${start}` : `${start}-${end}`);
+  for (const n of sorted.slice(1)) {
+    if (n === end + 1) {
+      end = n;
+      continue;
+    }
+    flush();
+    start = n;
+    end = n;
+  }
+  flush();
+  return `pp. ${parts.join(", ")}`;
 }
 
 /**

@@ -188,7 +188,8 @@ How a comparison is written into the site when it follows the protocol above (ro
 
 Follow this checklist whenever a work item (feature, bug fix or audit finding) is built, merged or deployed, so the records stay current for the next agent.
 
-- [ ] **Roadmap entry with a status.** Every work item has an entry in `ROADMAP.md` with a status, added in the same PR or before work starts. Update that status as the item moves: planned, in progress, in review, merged, then deployed or done. Use the status words from the status legend in `ROADMAP.md`.
+- [ ] **Roadmap entry with a status.** Every work item has an entry in `ROADMAP.md` with a status, added in the same PR or before work starts. Update that status as the item moves: planned, in progress, in review, then done. Use the status words from the status legend in `ROADMAP.md`.
+- [ ] **Mark completed items Done in the feature PR.** When a feature PR completes a work item, mark that item **Done** directly in that PR's `ROADMAP.md`, with the PR number or other details in the Status cell. Do not leave it as `In review (this PR)` for a second PR to change later. Merging the feature PR then syncs the item to Done on Plane. Mike: "just go ahead and create a PR to update all the projects now" (Dec 19, 2026, relayed by Product Lead).
 - [ ] **Update `DEPLOY.md` after a deploy.** Once an item is merged and deployed, record in `DEPLOY.md` (in the state table and the deployment log):
   - the production deployment ID,
   - the commit SHA that was deployed,
@@ -196,6 +197,6 @@ Follow this checklist whenever a work item (feature, bug fix or audit finding) i
   - the rollback deployment ID and its commit,
   - Mike's approval for that deploy, quoted word for word.
 - [ ] **Record the deploy in `ROADMAP.md`.** Add it to the deploy log there (the M3 Launch table) with the PR number, the commit and the deployment ID.
-- [ ] **Docs-only PR.** Make these doc updates in a docs-only PR right after the deploy, or in the same PR when possible.
+- [ ] **Fold deploy-log updates into the next regular PR.** Do not open a standalone deploy-log PR right after every deploy. Put the `DEPLOY.md` update and the `ROADMAP.md` deploy-log line for a production deploy into the next regular PR (feature, fix or docs) instead. Never open a second follow-up PR just to flip statuses or log a deploy. The same Dec 19, 2026 decision from Mike applies.
 - [ ] **Only record what is live.** Never mark something deployed unless it is actually live in production. Never deploy just because a PR merged. Every deploy needs Mike's own OK, and one OK covers one deploy.
 - [ ] **Follow the structure and status legend in `ROADMAP.md`.** Put updates in the existing entries and in the existing deploy log, using the status words from the legend. Do not add duplicate sections.

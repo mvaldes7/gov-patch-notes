@@ -46,3 +46,5 @@ EXACT | dropped-4 | previous | Secure Our World | As part of CISA’s enduring c
 EXACT | impacts-1 | current | Real World Response: Ready When You Need Us | 93% of more than 7,000 in-scope devices across 53 federal agencies were patched or disconnected within 54 days.
 
 Total 42 quotes, 42 exact, 0 missing.
+
+Note (Dec 19, 2026): dropped-3 was removed as a standalone finding and moved to the coverage audit only (Mike: "Move dropped-3 (CISA Live!) to coverage-audit-only and drop it as a standalone finding", relayed by Product Lead). Its quote above is no longer published. The page now has 41 quotes.

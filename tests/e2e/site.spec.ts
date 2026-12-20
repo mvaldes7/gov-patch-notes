@@ -2,6 +2,41 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { corpus, publishableReading } from "../../src/lib/content";
+
+/**
+ * Our Take texts that must never reach the static export: every reading in the corpus that
+ * publishableReading does not return (not approved, or approved without an approver and date).
+ */
+const unapprovedReadingTexts = corpus.changePages
+  .flatMap((p) => p.stated)
+  .map((item) => item.reading)
+  .filter((reading) => reading && reading.text.trim() && publishableReading(reading) === null)
+  .map((reading) => reading!.text);
+
+const exportedFiles = (): string[] => {
+  const walk = (dir: string): string[] =>
+    readdirSync(dir).flatMap((f) => {
+      const p = join(dir, f);
+      return statSync(p).isDirectory() ? walk(p) : [p];
+    });
+  return walk(join(process.cwd(), "out")).filter((f) => /\.(html|js|txt|json)$/.test(f));
+};
+
+/**
+ * The forms a reading's text can take in out/: as written, HTML-escaped (React escapes quotes and
+ * ampersands in markup) and JSON-escaped (the React flight data in .txt files escapes quotes).
+ */
+const exportForms = (text: string): string[] => {
+  const htmlEscaped = text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#x27;");
+  const jsonEscaped = JSON.stringify(text).slice(1, -1);
+  return [...new Set([text, htmlEscaped, jsonEscaped])];
+};
 
 const CHANGE_PAGES = [
   "/series/odni-ata/2026/",
@@ -55,7 +90,7 @@ test("ATA page shows its approved Our Takes, and the IC3 page shows none before 
   await page.goto("/series/odni-ata/2026/");
   await expect(page.locator("#impacts").getByText("CRQC could break the current encryption methods")).toBeVisible();
   await expect(page.locator("#impacts").getByText("Quantum has moved from a footnote to a named threat.")).toBeVisible();
-  await expect(page.getByText("UNAPPROVED-READING-SENTINEL")).toHaveCount(0);
+  for (const text of unapprovedReadingTexts) await expect(page.getByText(text)).toHaveCount(0);
   await expect(page.getByText("Tracker\u2019s reading")).toHaveCount(0);
   await page.goto("/series/fbi-ic3/2024/");
   await expect(page.getByText("No Our Take yet").first()).toBeVisible();
@@ -70,13 +105,61 @@ test("unapproved reading text is absent from the static export", () => {
     });
   const files = walk(join(process.cwd(), "out")).filter((f) => /\.(html|js|txt|json)$/.test(f));
   expect(files.length).toBeGreaterThan(10);
-  for (const f of files) expect(readFileSync(f, "utf8"), f).not.toContain("UNAPPROVED-READING-SENTINEL");
+  const contents = exportedFiles().map((f) => [f, readFileSync(f, "utf8")] as const);
+  for (const text of unapprovedReadingTexts) {
+    for (const [f, body] of contents) {
+      for (const form of exportForms(text)) expect(body, f).not.toContain(form);
+    }
+  }
+});
+
+test("the unapproved-reading check can see reading text in the export", () => {
+  // Guards against a vacuous leak test: approved Our Takes do reach out/, so the file walk finds reading text.
+  const approved = corpus.changePages
+    .flatMap((p) => p.stated)
+    .map((item) => publishableReading(item.reading))
+    .filter((r) => r !== null);
+  expect(approved.length).toBeGreaterThan(0);
+  const all = exportedFiles()
+    .map((f) => readFileSync(f, "utf8"))
+    .join("\n");
+  for (const r of approved) {
+    expect(exportForms(r.text).some((form) => all.includes(form)), r.text.slice(0, 60)).toBe(true);
+  }
 });
 
 test("source links point at official hosts", async ({ page }) => {
   await page.goto("/series/odni-ata/2026/");
   const hrefs = await page.getByRole("link", { name: /PDF/ }).evaluateAll((els) => els.map((e) => (e as HTMLAnchorElement).href));
   expect(hrefs).toContain("https://www.dni.gov/files/ODNI/documents/assessments/ATA-2026-Unclassified-Report.pdf");
+});
+
+test("/series is a series index page, not a 404 (roadmap M3-11)", async ({ page }) => {
+  const res = await page.goto("/series/");
+  expect(res?.status()).toBe(200);
+  await expect(page.getByRole("heading", { level: 1, name: "Tracked series" })).toBeVisible();
+  await expect(page.locator("a.series-card")).toHaveCount(4);
+  await page.locator("a.series-card").first().click();
+  await expect(page).toHaveURL(/\/series\/odni-ata\/$/);
+});
+
+test("the quote-check line says Done only on reviewed pages", async ({ page }) => {
+  const line = page.locator("li", { hasText: "Every quote checked against its source section:" });
+  await page.goto("/series/odni-ata/2026/");
+  await expect(line).toContainText("Done");
+  for (const path of ["/series/fbi-ic3/2024/", "/series/fbi-ic3/2025/", "/series/cisa-yir/2025/"]) {
+    await page.goto(path);
+    await expect(line).toContainText("Not yet done: this page is a draft");
+    await expect(line.getByText("Done", { exact: true })).toHaveCount(0);
+  }
+  await page.goto("/series/national-cyber-strategy/2026/");
+  await expect(line).toContainText("Example, not yet done");
+});
+
+test("the methodology page says reviewed pages exist and draft pages are unreviewed", async ({ page }) => {
+  await page.goto("/methodology/");
+  await expect(page.getByText("nothing here should be treated as reviewed")).toHaveCount(0);
+  await expect(page.getByText("draft pages are published for review and should not be treated as reviewed")).toBeVisible();
 });
 
 test("unknown route shows the 404 page", async ({ page }) => {
@@ -87,6 +170,7 @@ test("unknown route shows the 404 page", async ({ page }) => {
 
 for (const path of [
   "/",
+  "/series/",
   "/series/odni-ata/",
   "/series/national-cyber-strategy/",
   "/series/odni-ata/2025/",
@@ -216,7 +300,7 @@ test.describe("change page layout", () => {
     await expect(items.first().getByRole("heading", { name: "Our Take" })).toBeVisible();
     await expect(items.first().getByText("Approved by Mike Valdes")).toBeVisible();
     await expect(items.first().getByText("No Our Take yet")).toHaveCount(0);
-    await expect(items.first().getByText("UNAPPROVED-READING-SENTINEL")).toHaveCount(0);
+    for (const text of unapprovedReadingTexts) await expect(items.first().getByText(text)).toHaveCount(0);
   });
 
   test("Changed, Added and Dropped each render their items", async ({ page }) => {
@@ -299,7 +383,7 @@ test.describe("change page layout", () => {
     expect(text).toContain("Absence check: searched all 34 pages");
     expect(text).not.toContain("does not reconcile");
     expect(text).not.toContain("no longer the second-largest");
-    await expect(page.getByText("UNAPPROVED-READING-SENTINEL")).toHaveCount(0);
+    for (const text of unapprovedReadingTexts) await expect(page.getByText(text)).toHaveCount(0);
   });
 
   test("the themes page shows topics, the series table and what is held for later", async ({ page }) => {
