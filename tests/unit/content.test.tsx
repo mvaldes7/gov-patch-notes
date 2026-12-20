@@ -817,9 +817,12 @@ describe("the IC3 2023 to 2024 comparison (roadmap V6-8)", () => {
   it("is built with the comparative analysis protocol and stays a draft", () => {
     expect(usesProtocol(page)).toBe(true);
     expect(page.reviewStatus).toBe("draft");
-    expect(page.changes).toHaveLength(19);
+    expect(page.changes).toHaveLength(21);
+    expect(page.changes.filter((c) => c.block === "changed")).toHaveLength(17);
+    expect(page.changes.filter((c) => c.block === "added")).toHaveLength(3);
+    expect(page.changes.filter((c) => c.block === "dropped")).toHaveLength(1);
     expect(page.changes.filter((c) => c.classification === "substantive")).toHaveLength(14);
-    expect(page.changes.filter((c) => c.classification === "structural")).toHaveLength(5);
+    expect(page.changes.filter((c) => c.classification === "structural")).toHaveLength(7);
     for (const row of page.coverage ?? []) expect(row.reviewed).toBe(false);
     expect(page.stated.every((item) => item.reading === null)).toBe(true);
   });
@@ -869,32 +872,32 @@ describe("the IC3 2023 to 2024 comparison (roadmap V6-8)", () => {
   });
 
   it("records an absence search for every absence claim and words it as not found by text match", () => {
-    for (const id of ["changed-15", "changed-16", "changed-18", "changed-20"]) {
+    for (const id of ["added-1", "changed-16", "changed-18", "dropped-1"]) {
       const note = find(id).reviewerNote ?? "";
       expect(note, id).toMatch(/Absence check: searched all (34|47) pages/);
       expect(note, id).toMatch(/not found by text match/i);
     }
     const row17 = (page.coverage ?? []).find((r) => r.topic === "Dedicated report sections")!;
-    expect(row17.itemId ?? null).toBeNull();
+    expect(row17.itemId).toBe("added-2");
     expect(row17.note).toMatch(/Absence check: searched all 34 pages/);
     expect(row17.note).toMatch(/Not found by text match/);
     expect(row17.note).toMatch(/elder fraud/);
     expect(row17.note).toMatch(/pp\. 11, 12, 20, 21 and 34/);
-    for (const id of ["changed-15", "changed-20"]) {
+    for (const id of ["added-1", "dropped-1"]) {
       expect(prose(id), id).not.toMatch(
         /has no counterpart|no counterpart anywhere|leave out|does not publish|publishes no|has no elder-fraud|has no equivalent|did not offer|no equivalent aggregate in/i,
       );
     }
-    expect(find("changed-15").numericNote).toMatch(/not found by text match/i);
-    expect(find("changed-15").significance).toMatch(/not found by text match/i);
+    expect(find("added-1").numericNote).toMatch(/not found by text match/i);
+    expect(find("added-1").significance).toMatch(/not found by text match/i);
     expect(page.summary).not.toMatch(/did not publish/);
-    expect(find("changed-20").title).toMatch(/not found by text match/);
-    expect(find("changed-15").title).toMatch(/not found by text match/);
+    expect(find("dropped-1").title).toMatch(/not found by text match/);
+    expect(find("added-1").title).toMatch(/not found by text match/);
   });
 
-  it("quotes the 2024 descriptor loss figure in changed-20 on its page", () => {
-    expect(quoted("changed-20", "current")).toContain("p10: Descriptor** Cryptocurrency $9,322,335,911");
-    expect(find("changed-20").currentAssessment).toContain("$9,322,335,911");
+  it("quotes the 2024 descriptor loss figure in dropped-1 on its page", () => {
+    expect(quoted("dropped-1", "current")).toContain("p10: Descriptor** Cryptocurrency $9,322,335,911");
+    expect(find("dropped-1").currentAssessment).toContain("$9,322,335,911");
   });
 
   it("avoids conclusion-style phrases in changed-12 and changed-16", () => {
@@ -981,20 +984,20 @@ describe("the IC3 2023 to 2024 comparison (roadmap V6-8)", () => {
     expect(find("changed-18").reviewerNote).toMatch(/Absence check: searched all 34 pages/);
     expect(find("changed-14").significance).not.toMatch(/names this group first/);
     expect(quoted("changed-14", "current")).toContain("As a group, those over the age of 60 suffered the most losses and submitted the most complaints.");
-    expect(find("changed-15").reviewerNote).toMatch(/pp?\. 4 .*p\. 15|p\. 4 \(/);
+    expect(find("added-1").reviewerNote).toMatch(/pp?\. 4 .*p\. 15|p\. 4 \(/);
   });
 
   it("marks our own cryptocurrency arithmetic with an asterisk and a footnote, and quotes the printed totals", () => {
-    for (const id of ["changed-3", "changed-20"]) {
+    for (const id of ["changed-3", "dropped-1"]) {
       const text = [find(id).change, find(id).numericNote].join(" ");
       expect(text, id).toMatch(/\d\*/);
       expect(text, id).toContain("* Our calculation from the printed figures; the report does not state it.");
     }
     expect(prose("changed-3")).toContain("46.5 percent*");
-    expect(find("changed-20").numericNote).toContain("144.7 percent*");
-    expect(quoted("changed-20", "previous")).toContain("$3,809,090,856");
-    expect(quoted("changed-20", "current")).toContain("$9,322,335,911");
-    expect(quoted("changed-20", "current")).toContain("66% Increase in Losses");
+    expect(find("dropped-1").numericNote).toContain("144.7 percent*");
+    expect(quoted("dropped-1", "previous")).toContain("$3,809,090,856");
+    expect(quoted("dropped-1", "current")).toContain("$9,322,335,911");
+    expect(quoted("dropped-1", "current")).toContain("66% Increase in Losses");
     expect(quoted("changed-3", "current")).toContain("29% Increase in Complaints from 2023");
   });
 
@@ -1277,7 +1280,8 @@ describe("IC3 2023-2025 QA cleanup (Dec 19, 2026)", () => {
     expect(row(p2324, "Positive Impact").note).toMatch(/Not found by text match/);
     expect(row(p2324, "IC3's role in combatting cyber crime")).toBeDefined();
     expect(row(p2324, "IC3 core functions")).toBeDefined();
-    expect(p2324.coverage).toHaveLength(44);
+    // 44 rows before Dec 20, 2026; two rows (Crime types by age groups, Appendix E) were added then.
+    expect(p2324.coverage).toHaveLength(46);
   });
 
   it("keeps internal draft notes out of the IC3 2024-2025 significance fields", () => {
@@ -1329,7 +1333,7 @@ describe("IC3 2023-2025 QA cleanup (Dec 19, 2026)", () => {
   it("leads with the 2024 FBI prose figures and keeps the calculations as starred notes", () => {
     const change = find(p2324, "changed-13").change ?? "";
     expect(change.indexOf("9 percent")).toBeLessThan(change.indexOf("11.7 percent*"));
-    const numeric = find(p2324, "changed-20").numericNote ?? "";
+    const numeric = find(p2324, "dropped-1").numericNote ?? "";
     expect(numeric.indexOf("66% Increase in Losses")).toBeLessThan(numeric.indexOf("144.7 percent*"));
   });
 });
@@ -1418,5 +1422,112 @@ describe("IC3 Added reclassification, reviewer-note cleanup and deploy log (Dec 
     expect(p2324.changes.every((c) => c.quoteLayout === "rows")).toBe(true);
     expect(p2425.changes.every((c) => c.quoteLayout === undefined)).toBe(true);
     expect(p2425.themes).toContain("artificial-intelligence");
+  });
+});
+
+describe("IC3 2023-2024 Added and Dropped reclassification, reviewer-note audit and deploy log (Dec 20, 2026)", () => {
+  const page = getChangePage("fbi-ic3-2024")!;
+  const find = (id: string) => page.changes.find((c) => c.id === id)!;
+  const row = (topic: string) => (page.coverage ?? []).find((r) => r.topic === topic)!;
+  const previous = getEditionById("fbi-ic3-2023")!;
+  const current = getEditionById("fbi-ic3-2024")!;
+
+  it("lists the new 2024 report sections under Added and the wallet descriptor under Dropped, all tagged structural", () => {
+    const expected: [string, "added" | "dropped", string][] = [
+      ["added-1", "added", "Cyber-enabled fraud aggregate"],
+      ["added-2", "added", "Dedicated report sections"],
+      ["added-3", "added", "Positive Impact"],
+      ["dropped-1", "dropped", "Crime-type table descriptors"],
+    ];
+    expect(page.changes.filter((c) => c.block === "added").map((c) => c.id)).toEqual(["added-1", "added-2", "added-3"]);
+    expect(page.changes.filter((c) => c.block === "dropped").map((c) => c.id)).toEqual(["dropped-1"]);
+    for (const [id, block, topic] of expected) {
+      const c = find(id);
+      expect(c.block, id).toBe(block);
+      expect(c.topic, id).toBe(topic);
+      expect(c.classification, id).toBe("structural");
+      expect(c.category, id).toBeTruthy();
+      expect(c.findingStatus, id).toBe("draft");
+      expect(c.quoteLayout, id).toBe("rows");
+    }
+    for (const id of ["added-1", "added-2", "added-3"]) {
+      expect(find(id).quotes.some((q) => q.side === "current"), id).toBe(true);
+      expect(find(id).reviewerNote ?? "", id).toMatch(/^What is new is /);
+    }
+    expect(find("dropped-1").quotes.some((q) => q.side === "previous")).toBe(true);
+    expect(find("dropped-1").reviewerNote ?? "").toMatch(/^What was removed is /);
+    for (const old of ["changed-15", "changed-20"]) {
+      expect(page.changes.some((c) => c.id === old), old).toBe(false);
+      for (const r of page.coverage ?? []) expect(r.itemId, old).not.toBe(old);
+    }
+    expect(page.changes).toHaveLength(21);
+    expect(page.changes.filter((c) => c.classification === "substantive")).toHaveLength(14);
+    expect(page.changes.filter((c) => c.classification === "structural")).toHaveLength(7);
+    for (const t of page.topChanges) expect(expected.map(([id]) => id)).not.toContain(t.anchor);
+    expect(validateCorpus(corpus)).toEqual([]);
+  });
+
+  it("marks the matching coverage rows added or dropped and links them to the findings", () => {
+    expect(row("Cyber-enabled fraud aggregate")).toMatchObject({ result: "added", itemId: "added-1" });
+    expect(row("Dedicated report sections")).toMatchObject({ result: "added", itemId: "added-2" });
+    expect(row("Positive Impact")).toMatchObject({ result: "added", itemId: "added-3" });
+    expect(row("Crime types by age groups")).toMatchObject({ result: "added", itemId: "added-2", currentPages: [24, 25] });
+    expect(row("Appendix E: Educational materials published")).toMatchObject({ result: "added", itemId: "added-2", currentPages: [47] });
+    expect(row("Cryptocurrency wallet descriptor")).toMatchObject({ result: "dropped", itemId: "dropped-1" });
+    expect(row("Crime-type table descriptors")).toMatchObject({ result: "structural", itemId: "dropped-1" });
+    expect(row("Cryptocurrency descriptor").note).toContain("quoted in dropped-1");
+    for (const topic of ["Dedicated report sections", "Positive Impact", "Crime types by age groups", "Appendix E: Educational materials published"]) {
+      expect(row(topic).note, topic).toMatch(/[Nn]ot found by text match/);
+      expect(row(topic).note, topic).toMatch(/all 34 pages/);
+    }
+    expect(row("Cryptocurrency wallet descriptor").note).toMatch(/not found by text match/);
+    expect(page.coverage).toHaveLength(46);
+    for (const r of page.coverage ?? []) expect(r.reviewed, r.topic).toBe(false);
+  });
+
+  it("keeps the recorded 2023 absence checks and the reader-facing caveats", () => {
+    for (const id of ["added-1", "added-2", "added-3"]) {
+      expect(find(id).reviewerNote, id).toMatch(/Absence check: searched all 34 pages of the 2023 report/);
+      expect(find(id).reviewerNote, id).toMatch(/[Nn]ot found by text match/);
+    }
+    expect(find("added-2").reviewerNote).toMatch(/Crime Types by Age Groups tables \(pp\. 24–25/);
+    expect(find("added-2").reviewerNote).toMatch(/Appendix E: Educational Materials Published \(p\. 47\)/);
+    expect(find("added-2").reviewerNote).toMatch(/age-group chart on p\. 17/);
+    expect(find("added-3").reviewerNote).toMatch(/RAT successes/);
+    expect(find("dropped-1").reviewerNote).toMatch(/Absence check: searched all 47 pages of the 2024 report/);
+  });
+
+  it("renders the Added and Dropped sections on the IC3 2023-2024 page", () => {
+    const added = renderToStaticMarkup(
+      <ChangeSection block="added" items={page.changes.filter((c) => c.block === "added")} previous={previous} current={current} />,
+    );
+    for (const id of ["added-1", "added-2", "added-3"]) expect(added).toContain('id="' + id + '"');
+    expect(added).not.toContain("Nothing entered yet.");
+    expect(added).toContain("Structural change");
+    expect(added).toContain("New in 2024");
+    const dropped = renderToStaticMarkup(
+      <ChangeSection block="dropped" items={page.changes.filter((c) => c.block === "dropped")} previous={previous} current={current} />,
+    );
+    expect(dropped).toContain('id="dropped-1"');
+    expect(dropped).not.toContain("Nothing entered yet.");
+    expect(dropped).toContain("Cryptocurrency Wallet 25,815");
+    const changed = renderToStaticMarkup(
+      <ChangeSection block="changed" items={page.changes.filter((c) => c.block === "changed")} previous={previous} current={current} />,
+    );
+    expect(changed).not.toContain('id="added-1"');
+    expect(changed).not.toContain('id="dropped-1"');
+  });
+
+  it("keeps internal workflow and draft chatter out of public reviewer notes on the IC3 2023-2024 page", () => {
+    const leak =
+      /Provisional highlight|pending Mike|pdftotext|earlier draft|V6 rules|Product Lead|Check with Mike|with Mike|Preserve full category|S-06|body draft|this PR\b|reclassif|Builder|QA Release|Architect|relayed by|card t\d|Mike's review|workflow/i;
+    for (const c of page.changes) expect(c.reviewerNote ?? "", c.id).not.toMatch(leak);
+    for (const r of page.coverage ?? []) expect(r.note ?? "", r.topic).not.toMatch(leak);
+  });
+
+  it("keeps the IC3 2023-2024 page draft, in rows, with no Our Take", () => {
+    expect(page.reviewStatus).toBe("draft");
+    expect(page.changes.every((c) => c.quoteLayout === "rows")).toBe(true);
+    expect(page.stated.every((s) => s.reading === null)).toBe(true);
   });
 });
