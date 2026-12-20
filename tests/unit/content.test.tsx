@@ -46,6 +46,9 @@ const cloneWithPlaceholderStatement = (): Corpus => {
   return copy;
 };
 
+/** Visible text of rendered markup, with tags removed. */
+const visibleText = (html: string) => html.replace(/<[^>]*>/g, "");
+
 describe("sample corpus", () => {
   it("is valid", () => {
     expect(validateCorpus(corpus)).toEqual([]);
@@ -618,8 +621,9 @@ describe("comparative analysis rendering", () => {
     });
     const out = renderToStaticMarkup(<CoverageSection page={page} previous={prev} current={cur} />);
     expect(out).toContain("Topic coverage");
-    expect(out).toContain("pp. 4-5");
-    expect(out).toContain("p. 6");
+    // Page labels are split into nowrap spans (L5), so compare the visible text.
+    expect(visibleText(out)).toContain("pp. 4-5");
+    expect(visibleText(out)).toContain("p. 6");
     expect(out).toContain("Changed");
   });
 
@@ -967,9 +971,11 @@ describe("the IC3 2023 to 2024 comparison (roadmap V6-8)", () => {
     expect(c.reviewerNote).toMatch(/not found by text match/i);
   });
 
-  it("lays out every IC3 2023 to 2024 finding in rows, and leaves other pages on the default layout", () => {
+  it("lays out every IC3 2023 to 2024 finding in rows, and leaves pages other than the two IC3 pages on the default layout", () => {
     for (const c of page.changes) expect(c.quoteLayout, c.id).toBe("rows");
-    for (const other of corpus.changePages.filter((p) => p !== page)) for (const c of other.changes) expect(c.quoteLayout).toBeUndefined();
+    // IC3 2024-2025 uses rows too since Mike's Dec 20, 2026 layout approval.
+    for (const other of corpus.changePages.filter((p) => p !== page && p.editionId !== "fbi-ic3-2025"))
+      for (const c of other.changes) expect(c.quoteLayout, other.editionId + " " + c.id).toBeUndefined();
     expect(quoteRows([find("changed-2").quotes[0], find("changed-2").quotes[1], find("changed-2").quotes[2]]).map((r) => r.length)).toEqual([1, 1, 1]);
   });
 
@@ -1076,7 +1082,7 @@ describe("coverage page labels (Architect REV-069)", () => {
     const cur = getEditionById("odni-ata-2026")!;
     const page = protocolPage({ coverage: [protocolCoverage({ previousPages: [7, 8, 13, 14, 15, 16, 22], currentPages: [3] })] });
     const out = renderToStaticMarkup(<CoverageSection page={page} previous={prev} current={cur} />);
-    expect(out).toContain("pp. 7-8, 13-16, 22");
+    expect(visibleText(out)).toContain("pp. 7-8, 13-16, 22");
     expect(out).not.toContain("pp. 7-22");
   });
 });
@@ -1230,7 +1236,7 @@ describe("IC3 2023-2025 QA cleanup (Dec 19, 2026)", () => {
       expect(page.stated.every((s) => s.reading === null)).toBe(true);
     }
     expect(p2324.changes.every((c) => c.quoteLayout === "rows")).toBe(true);
-    expect(p2425.changes.every((c) => c.quoteLayout === undefined)).toBe(true);
+    expect(p2425.changes.filter((c) => c.quoteLayout === "rows").length).toBeGreaterThan(0);
     expect(p2425.themes).toContain("artificial-intelligence");
   });
 
@@ -1302,8 +1308,8 @@ describe("IC3 2023-2025 QA cleanup (Dec 19, 2026)", () => {
     const c7 = find(p2425, "changed-7");
     expect(c7.reviewerNote).toContain("$149,200*");
     expect(c7.reviewerNote).toContain(FN);
-    expect(row(p2425, "Complainants aged 60+").note).toContain("$149,200*");
-    expect(row(p2425, "Complainants aged 60+").note).toContain(FN);
+    expect(row(p2425, "Complainants aged 60 and older").note).toContain("$149,200*");
+    expect(row(p2425, "Complainants aged 60 and older").note).toContain(FN);
   });
 
   it("words the 2024 AI absence as not found by text match and records the search", () => {
@@ -1327,7 +1333,9 @@ describe("IC3 2023-2025 QA cleanup (Dec 19, 2026)", () => {
     for (const cell of ["21,333", "21,334", "$1,040,730,043", "$1,040,879,243", "$394,040", "$244,840"]) {
       expect(quotes.some((q) => q.includes(cell)), cell).toBe(false);
     }
-    expect(fields(find(p2425, "changed-7"))).toContain("C-02");
+    // The caveat stays on the headline totals; the internal C-02 id is kept in docs/reviews only (L2, Dec 20, 2026).
+    expect(fields(find(p2425, "changed-7"))).not.toContain("C-02");
+    expect(find(p2425, "changed-7").numericNote).toContain("differ from each other by 1 complaint and $149,200*");
   });
 
   it("leads with the 2024 FBI prose figures and keeps the calculations as starred notes", () => {
@@ -1420,7 +1428,7 @@ describe("IC3 Added reclassification, reviewer-note cleanup and deploy log (Dec 
       expect(page.stated.every((s) => s.reading === null)).toBe(true);
     }
     expect(p2324.changes.every((c) => c.quoteLayout === "rows")).toBe(true);
-    expect(p2425.changes.every((c) => c.quoteLayout === undefined)).toBe(true);
+    expect(p2425.changes.filter((c) => c.quoteLayout === "rows").length).toBeGreaterThan(0);
     expect(p2425.themes).toContain("artificial-intelligence");
   });
 });
@@ -1529,5 +1537,153 @@ describe("IC3 2023-2024 Added and Dropped reclassification, reviewer-note audit 
     expect(page.reviewStatus).toBe("draft");
     expect(page.changes.every((c) => c.quoteLayout === "rows")).toBe(true);
     expect(page.stated.every((s) => s.reading === null)).toBe(true);
+  });
+});
+
+describe("IC3 layout and copy cleanup (Dec 20, 2026)", () => {
+  const p2324 = getChangePage("fbi-ic3-2024")!;
+  const p2425 = getChangePage("fbi-ic3-2025")!;
+  const e2023 = getEditionById("fbi-ic3-2023")!;
+  const e2024 = getEditionById("fbi-ic3-2024")!;
+  const e2025 = getEditionById("fbi-ic3-2025")!;
+
+  const renderItem = (page: ChangePage, id: string, previous: typeof e2023, current: typeof e2023) => {
+    const item = page.changes.find((c) => c.id === id)!;
+    return renderToStaticMarkup(<ChangeSection block={item.block} items={[item]} previous={previous} current={current} />);
+  };
+
+  it("renders a single-line summary as one summary line", () => {
+    const html = renderItem(p2324, "changed-2", e2023, e2024);
+    const summary = html.match(/<p class="summary"[^>]*>(.*?)<\/p>/)![1];
+    expect(summary.match(/class="summary-line"/g)).toHaveLength(2);
+    const single: ChangeItem = { ...p2324.changes[0], summary: "One line only." };
+    const out = renderToStaticMarkup(<ChangeSection block="changed" items={[single]} previous={e2023} current={e2024} />);
+    expect(out).toContain('<span class="summary-line">One line only.</span>');
+    expect(out.match(/class="summary-line"/g)).toHaveLength(1);
+  });
+
+  it("renders each edition of a multi-line summary and Top-changes text on its own line", () => {
+    for (const page of [p2324, p2425]) {
+      for (const c of page.changes) {
+        const lines = c.summary.split("\n");
+        expect(lines.length, page.editionId + " " + c.id).toBe(2);
+        expect(lines.every((l) => l.trim().length > 0), c.id).toBe(true);
+      }
+    }
+    const html = renderToStaticMarkup(<ExecutiveSummary page={p2425} />);
+    expect(html.match(/class="summary-line"/g)!.length).toBeGreaterThanOrEqual(6);
+    const plain = renderToStaticMarkup(
+      <ExecutiveSummary page={{ ...p2425, summary: null, topChanges: [{ ...p2425.topChanges[0], text: "One line only." }] }} />,
+    );
+    expect(plain).toContain('<span class="summary-line">One line only.</span>');
+  });
+
+  it("puts the older year first on Changed and Dropped summaries and Top-changes cards", () => {
+    const firstYear = (text: string) => {
+      const m = text.split("\n")[0].match(/\b(2023|2024|2025)\b/);
+      return m ? Number(m[1]) : null;
+    };
+    for (const [page, older] of [[p2324, 2023], [p2425, 2024]] as const) {
+      for (const c of page.changes.filter((c) => c.block !== "added")) {
+        const y = firstYear(c.summary);
+        if (y !== null) expect(y, page.editionId + " " + c.id + ": " + c.summary).toBe(older);
+      }
+      for (const t of page.topChanges) {
+        const y = firstYear(t.text);
+        if (y !== null) expect(y, page.editionId + " top " + t.anchor).toBe(older);
+      }
+    }
+  });
+
+  it("lets Added summaries lead with the newer edition", () => {
+    for (const [page, newer] of [[p2324, 2024], [p2425, 2025]] as const) {
+      for (const c of page.changes.filter((c) => c.block === "added")) {
+        const m = c.summary.split("\n")[0].match(/\b(2023|2024|2025)\b/);
+        expect(m, c.id).not.toBeNull();
+        expect(Number(m![1]), page.editionId + " " + c.id + ": " + c.summary).toBe(newer);
+      }
+    }
+  });
+
+  it("lays IC3 2024-2025 quotes out in side-by-side rows, except changed-18 and added-3", () => {
+    for (const c of p2425.changes) {
+      if (c.id === "changed-18" || c.id === "added-3") expect(c.quoteLayout, c.id).toBeUndefined();
+      else expect(c.quoteLayout, c.id).toBe("rows");
+    }
+    const pairs = (html: string) => (html.match(/class="pair"/g) ?? []).length;
+    expect(pairs(renderItem(p2425, "changed-2", e2024, e2025))).toBe(2);
+    expect(pairs(renderItem(p2425, "changed-15", e2024, e2025))).toBe(2);
+    expect(pairs(renderItem(p2425, "added-1", e2024, e2025))).toBe(1);
+    expect(pairs(renderItem(p2425, "changed-18", e2024, e2025))).toBe(0);
+    expect(pairs(renderItem(p2425, "added-3", e2024, e2025))).toBe(0);
+    // Added quotes keep the added colour when they sit in a row.
+    expect(renderItem(p2425, "added-1", e2024, e2025)).toContain("border-left-color:var(--green)");
+    // changed-15 pairs complaints with incidents and the two success rates.
+    const c15 = p2425.changes.find((c) => c.id === "changed-15")!;
+    expect(quoteRows(c15.quotes, "rows").map((r) => r.map((q) => q.text))).toEqual([
+      ["3,020 Complaints", "3,900 Incidents"],
+      ["66% Success Rate", "58% Success Rate"],
+      ["$1,163,919,846 Attempted Theft"],
+      ["$679,013,183 Frozen"],
+    ]);
+  });
+
+  it("keeps internal notes, IDs and decision attributions out of public IC3 fields", () => {
+    const leak =
+      /\(Mike,|Mike decided|roadmap L-\d|\bC-02\b|candidate highlight|open in the coverage audit|see impacts-\d|\((changed|added|dropped|impacts)-\d+\)|\b(changed|added|dropped|impacts)-\d+\b|A person should confirm|not ranked in Top changes|pypdf|pdftotext|under added-\d/i;
+    for (const page of [p2324, p2425]) {
+      const pageTexts = [page.summary ?? "", ...page.topChanges.flatMap((t) => [t.title, t.text])];
+      for (const t of pageTexts) expect(t, page.editionId).not.toMatch(leak);
+      for (const c of page.changes) {
+        const texts = [c.title, c.summary, c.previousAssessment, c.currentAssessment, c.change, c.significance, c.numericNote, c.reviewerNote, c.question];
+        for (const t of texts) expect(t ?? "", page.editionId + " " + c.id).not.toMatch(leak);
+        for (const q of c.quotes) expect(q.note ?? "", page.editionId + " " + c.id).not.toMatch(leak);
+      }
+      for (const s of page.stated) expect(s.title, s.id).not.toMatch(leak);
+    }
+  });
+
+  it("uses consistent units and wording across the two IC3 pages", () => {
+    const drift = /\b60\+|\bvs\.?\s|\$\d+(\.\d+)?M\b/;
+    for (const page of [p2324, p2425]) {
+      for (const t of [page.summary ?? "", ...page.topChanges.flatMap((x) => [x.title, x.text])]) expect(t).not.toMatch(drift);
+      for (const c of page.changes) {
+        for (const t of [c.title, c.summary, c.previousAssessment, c.currentAssessment, c.change, c.significance, c.numericNote, c.reviewerNote, c.question])
+          expect(t ?? "", page.editionId + " " + c.id).not.toMatch(drift);
+      }
+    }
+    // Prose on IC3 2024-2025 spells out "percent"; quoted report text keeps its "%".
+    for (const c of p2425.changes) {
+      for (const t of [c.summary, c.previousAssessment, c.currentAssessment, c.change, c.significance, c.numericNote, c.question]) {
+        const unquoted = (t ?? "").replace(/'[^']*'/g, "");
+        expect(unquoted, c.id + ": " + t).not.toMatch(/\d%/);
+      }
+    }
+  });
+
+  it("says what an empty Dropped section means on a drafted page and keeps the placeholder wording", () => {
+    const dropped = renderToStaticMarkup(
+      <ChangeSection block="dropped" items={[]} previous={e2024} current={e2025} reviewStatus="draft" />,
+    );
+    expect(dropped).toContain("No dropped topics are recorded for this comparison between the 2024 and 2025 editions.");
+    expect(dropped).not.toContain("Nothing entered yet.");
+    const placeholder = renderToStaticMarkup(
+      <ChangeSection block="dropped" items={[]} previous={e2024} current={e2025} reviewStatus="placeholder" />,
+    );
+    expect(placeholder).toContain("Nothing entered yet.");
+  });
+
+  it("keeps each coverage page entry together so a trailing page is not split from its range", () => {
+    const out = renderToStaticMarkup(<CoverageSection page={p2425} previous={e2024} current={e2025} />);
+    expect(out).toContain('<span class="page-ref">');
+    expect(visibleText(out)).toContain("pp. ");
+  });
+
+  it("keeps both IC3 pages draft, every IC3 coverage row unreviewed, and no Our Take", () => {
+    for (const page of [p2324, p2425]) {
+      expect(page.reviewStatus).toBe("draft");
+      for (const r of page.coverage ?? []) expect(r.reviewed).toBe(false);
+      expect(page.stated.every((s) => s.reading === null)).toBe(true);
+    }
   });
 });
