@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { runContentCheck } from "../../scripts/check-content";
 import { ExecutiveSummary } from "@/components/ExecutiveSummary";
-import { ChangeSection, CoverageSection, ImpactsSection, quoteRows } from "@/components/ChangeBlocks";
+import { ChangeSection, CoverageSection, ImpactsSection, pagesLabel, quoteRows } from "@/components/ChangeBlocks";
 import { editions, series } from "@/content/sample";
 import type { ChangeItem, ChangePage, Corpus, CoverageEntry, Reading, StatedItem, TopChange } from "@/content/types";
 import {
@@ -662,7 +662,7 @@ describe("the ATA 2025 to 2026 comparison (roadmap V6-6)", () => {
       expect(item.dimensions?.length).toBeGreaterThan(0);
       expect(item.change).toBeTruthy();
       expect(item.significance).toBeTruthy();
-      expect(item.findingStatus).toBe("draft");
+      expect(item.findingStatus).toBe("reviewed");
     }
   });
 
@@ -1038,5 +1038,174 @@ describe("the IC3 2023 to 2024 comparison (roadmap V6-8)", () => {
     expect(e24.todos).toEqual([]);
     expect(e23.sources.some((s) => s.url === "https://www.ic3.gov/PSA/2024/PSA240318")).toBe(true);
     expect(e24.sources.some((s) => s.url === "https://www.fbi.gov/news/press-releases/fbi-releases-annual-internet-crime-report")).toBe(true);
+  });
+});
+
+describe("coverage page labels (Architect REV-069)", () => {
+  it("shows a dash when there are no pages", () => {
+    expect(pagesLabel(undefined)).toBe("—");
+    expect(pagesLabel([])).toBe("—");
+  });
+
+  it("labels a single page with p.", () => {
+    expect(pagesLabel([7])).toBe("p. 7");
+    expect(pagesLabel([7, 7])).toBe("p. 7");
+  });
+
+  it("joins a consecutive run into one range", () => {
+    expect(pagesLabel([4, 5])).toBe("pp. 4-5");
+    expect(pagesLabel([13, 14, 15, 16])).toBe("pp. 13-16");
+  });
+
+  it("groups only consecutive pages and lists the rest separately", () => {
+    expect(pagesLabel([7, 8, 13, 14, 15, 16, 22])).toBe("pp. 7-8, 13-16, 22");
+    expect(pagesLabel([9, 10, 18, 19])).toBe("pp. 9-10, 18-19");
+    expect(pagesLabel([3, 9, 10])).toBe("pp. 3, 9-10");
+  });
+
+  it("sorts unsorted input and ignores repeated pages", () => {
+    expect(pagesLabel([22, 8, 16, 7, 14, 13, 15])).toBe("pp. 7-8, 13-16, 22");
+    expect(pagesLabel([8, 7, 8, 9])).toBe("pp. 7-9");
+  });
+
+  it("renders grouped ranges in the coverage table", () => {
+    const prev = getEditionById("odni-ata-2025")!;
+    const cur = getEditionById("odni-ata-2026")!;
+    const page = protocolPage({ coverage: [protocolCoverage({ previousPages: [7, 8, 13, 14, 15, 16, 22], currentPages: [3] })] });
+    const out = renderToStaticMarkup(<CoverageSection page={page} previous={prev} current={cur} />);
+    expect(out).toContain("pp. 7-8, 13-16, 22");
+    expect(out).not.toContain("pp. 7-22");
+  });
+});
+
+describe("validateCorpus: overlap, reviewed pages and placeholders (Architect REV-069)", () => {
+  it("rejects two findings on the same topic and the same dimensions", () => {
+    const second = protocolItem({
+      id: "changed-2",
+      dimensions: ["scale", "framing"],
+      quotes: [{ side: "previous", text: "Other.", page: 6 }, { side: "current", text: "Other too.", page: 7 }],
+    });
+    const first = protocolItem({ dimensions: ["framing", "scale"] });
+    const problems = validateCorpus(withProtocolPage(protocolPage({ changes: [first, second] }))).join("\n");
+    expect(problems).toMatch(/overlaps changed-1 on the topic "A topic"/);
+  });
+
+  it("allows two findings on the same topic when their change dimensions differ", () => {
+    const second = protocolItem({
+      id: "changed-2",
+      dimensions: ["scale"],
+      quotes: [{ side: "previous", text: "Other.", page: 6 }, { side: "current", text: "Other too.", page: 7 }],
+    });
+    expect(validateCorpus(withProtocolPage(protocolPage({ changes: [protocolItem(), second] })))).toEqual([]);
+  });
+
+  it("accepts the reviewed ATA page, whose findings and coverage rows are all reviewed", () => {
+    const ata = getChangePage("odni-ata-2026")!;
+    expect(ata.reviewStatus).toBe("reviewed");
+    expect(ata.changes).toHaveLength(38);
+    for (const item of ata.changes) expect(item.findingStatus).toBe("reviewed");
+    for (const row of ata.coverage ?? []) expect(row.reviewed).toBe(true);
+    expect(validateCorpus()).toEqual([]);
+  });
+
+  it("rejects a reviewed page with a finding that is not reviewed", () => {
+    const page = protocolPage({ reviewStatus: "reviewed", changes: [protocolItem({ findingStatus: "draft" })] });
+    expect(validateCorpus(withProtocolPage(page)).join("\n")).toMatch(/reviewStatus reviewed but item changed-1 has findingStatus draft/);
+    const missing = protocolPage({ reviewStatus: "reviewed", changes: [protocolItem({ findingStatus: undefined })] });
+    expect(validateCorpus(withProtocolPage(missing)).join("\n")).toMatch(/item changed-1 has findingStatus missing/);
+  });
+
+  it("rejects a reviewed page with a coverage row that is not reviewed", () => {
+    const page = protocolPage({
+      reviewStatus: "reviewed",
+      changes: [protocolItem({ findingStatus: "reviewed" })],
+      coverage: [protocolCoverage({ reviewed: false, note: "Still to check." })],
+    });
+    expect(validateCorpus(withProtocolPage(page)).join("\n")).toMatch(/reviewStatus reviewed but coverage row "A topic" is not reviewed/);
+  });
+
+  it("accepts a reviewed page whose findings and coverage rows are reviewed", () => {
+    const page = protocolPage({ reviewStatus: "reviewed", changes: [protocolItem({ findingStatus: "reviewed" })] });
+    expect(validateCorpus(withProtocolPage(page))).toEqual([]);
+  });
+
+  it("does not require draft findings on a draft page to be reviewed", () => {
+    for (const id of ["fbi-ic3-2024", "fbi-ic3-2025", "cisa-yir-2025"]) {
+      const page = getChangePage(id)!;
+      expect(page.reviewStatus).toBe("draft");
+      for (const item of page.changes) expect(item.findingStatus).toBe("draft");
+      for (const row of page.coverage ?? []) expect(row.reviewed).toBe(false);
+    }
+  });
+
+  it("rejects placeholder impacts and risks on a page that is not a placeholder", () => {
+    const page = protocolPage({
+      stated: [{ id: "impacts-1", kind: "risk", title: "[Example title] Test risk", quote: { side: "current", text: null, page: null }, reading: null, placeholder: true }],
+    });
+    expect(validateCorpus(withProtocolPage(page)).join("\n")).toMatch(/reviewStatus draft but placeholder impacts and risks remain/);
+  });
+
+  it("rejects placeholder Top changes on a page that is not a placeholder", () => {
+    const page = protocolPage({
+      topChanges: [{ kind: "changed", title: "[Example] A title", text: "[Example] A text", anchor: "changed-1", placeholder: true }],
+    });
+    expect(validateCorpus(withProtocolPage(page)).join("\n")).toMatch(/reviewStatus draft but placeholder Top changes remain/);
+  });
+});
+
+describe("CISA Year in Review 2024 to 2025 draft (QA fixes and Mike's Dec 19, 2026 decisions)", () => {
+  const page = getChangePage("cisa-yir-2025")!;
+
+  it("has 18 draft findings: 11 changed, 4 added and 3 dropped; 11 substantive and 7 structural", () => {
+    const count = (block: string) => page.changes.filter((c) => c.block === block).length;
+    expect(page.changes).toHaveLength(18);
+    expect(count("changed")).toBe(11);
+    expect(count("added")).toBe(4);
+    expect(count("dropped")).toBe(3);
+    expect(page.changes.filter((c) => c.classification === "substantive")).toHaveLength(11);
+    expect(page.changes.filter((c) => c.classification === "structural")).toHaveLength(7);
+  });
+
+  it("keeps CISA Live! in the coverage audit only, with no standalone dropped-3 finding", () => {
+    expect(page.changes.map((c) => c.id)).not.toContain("dropped-3");
+    const row = (page.coverage ?? []).find((r) => r.topic === "CISA Goes Live")!;
+    expect(row).toBeDefined();
+    expect(row.itemId).toBeUndefined();
+    expect(row.note).toContain("Coverage audit only");
+    expect(row.reviewed).toBe(false);
+  });
+
+  it("keeps added-4 as an Added substantive finding", () => {
+    const item = page.changes.find((c) => c.id === "added-4")!;
+    expect(item.block).toBe("added");
+    expect(item.classification).toBe("substantive");
+  });
+
+  it("names the attaché as the 2024 source does", () => {
+    const item = page.changes.find((c) => c.id === "changed-12")!;
+    expect(item.previousAssessment).toContain("the Attaché to the United Kingdom");
+    expect(JSON.stringify(page)).not.toContain("London");
+  });
+
+  it("covers the 2024 Target Rich, Cyber Poor Outreach and Reducing Risk Together sections and CIRCIA", () => {
+    for (const topic of ["Target Rich, Cyber Poor Outreach", "Reducing Risk Together", "CIRCIA"]) {
+      const row = (page.coverage ?? []).find((r) => r.topic === topic);
+      expect(row, topic).toBeDefined();
+      expect(row!.reviewed).toBe(false);
+      expect(row!.note).toContain("not found by text match");
+    }
+    expect(page.coverage).toHaveLength(22);
+  });
+
+  it("words absences as not found by text match, with no flat absence lines", () => {
+    const text = JSON.stringify(page);
+    expect(text).not.toContain("There is no 2024 figure to compare.");
+    expect(text).not.toContain("has no matching AI heading");
+    expect(text).not.toContain("does not have a matching standalone AI heading");
+    expect(text).not.toContain("does not have a matching nation-state section");
+    expect(text).not.toContain("does not do in a matching section");
+    expect(text).not.toContain("No matching 2025 AI heading found");
+    expect(page.reviewStatus).toBe("draft");
+    expect(page.stated.every((s) => s.reading === null)).toBe(true);
   });
 });

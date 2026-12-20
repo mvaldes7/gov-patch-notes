@@ -213,7 +213,7 @@ function validateProtocolPage(page: ChangePage, where: string): string[] {
       else if (!owner) seenQuotes.set(key, item.id);
     }
     if (!item.topic) continue;
-    const key = `${item.topic.toLowerCase()}|{(item.dimensions ?? []).slice().sort().join("+")}`;
+    const key = `${item.topic.toLowerCase()}|${(item.dimensions ?? []).slice().sort().join("+")}`;
     const owner = seenTopics.get(key);
     if (owner) problems.push(`${where}: item ${item.id} overlaps ${owner} on the topic "${item.topic}"`);
     else seenTopics.set(key, item.id);
@@ -358,6 +358,24 @@ export function validateCorpus(c: Corpus = corpus): string[] {
     }
     if (!isPlaceholderPage && p.changes.some((i) => i.placeholder)) {
       problems.push(`${where}: reviewStatus ${p.reviewStatus} but placeholder items remain`);
+    }
+    if (!isPlaceholderPage && p.stated.some((i) => i.placeholder)) {
+      problems.push(`${where}: reviewStatus ${p.reviewStatus} but placeholder impacts and risks remain`);
+    }
+    if (!isPlaceholderPage && p.topChanges.some((t) => t.placeholder)) {
+      problems.push(`${where}: reviewStatus ${p.reviewStatus} but placeholder Top changes remain`);
+    }
+
+    // A reviewed page has every finding and every coverage row reviewed (Architect REV-069).
+    if (p.reviewStatus === "reviewed") {
+      for (const item of p.changes) {
+        if (item.findingStatus !== "reviewed") {
+          problems.push(`${where}: reviewStatus reviewed but item ${item.id} has findingStatus ${item.findingStatus ?? "missing"}`);
+        }
+      }
+      for (const entry of p.coverage ?? []) {
+        if (!entry.reviewed) problems.push(`${where}: reviewStatus reviewed but coverage row "${entry.topic}" is not reviewed`);
+      }
     }
 
     // Readings: an approved reading needs an approver and a date; example pages may only use a labeled example approver.

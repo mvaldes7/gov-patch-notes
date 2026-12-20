@@ -360,7 +360,7 @@ const ataDraftPage: ChangePage = {
       significance:
         "A reader comparing the two editions sees the same ambition for 2030 carried into a different part of the report, which changes how much weight to give the China profile against the technology section.",
       numericNote: "The 2030 date is the target year in both editions. No other quantity is compared.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "changed-2",
@@ -403,7 +403,7 @@ const ataDraftPage: ChangePage = {
         "The reported death toll falls by more than 14,000 between the editions, but the windows and the data series are not the same, so the change cannot be read as the effect of one year of policy.",
       numericNote:
         "The 2025 figure covers the 12 months ending in October 2024 and calls the change a nearly 33 percent decrease in CDC provisional data. The 2026 figure covers September 2024 to September 2025 and calls it a nearly 30 percent decrease in CDC data. The windows and the data series differ, so the totals and the percentages are not directly comparable.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "changed-3",
@@ -435,7 +435,7 @@ const ataDraftPage: ChangePage = {
         "The supply assessment now sits alongside a stated action by one of the two source countries, and a second source country is added to the enforcement effort.",
       significance:
         "A reader tracking the supply chain now has a supplier-side action to compare with continued circumvention, instead of a standing list of source countries.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "changed-4",
@@ -477,7 +477,7 @@ const ataDraftPage: ChangePage = {
         "A reader comparing the two editions sees a continuous decline in the numbers and a new condition in the 2026 text that the decline could reverse.",
       numericNote:
         "The 2025 edition compares law-enforcement encounters for 2024 and Border Patrol apprehensions for January 2025. The 2026 edition compares CBP monthly and annual encounter counts for January 2026 and for 2025. These are different counts, so the percentages are not one series continued.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "changed-5",
@@ -514,7 +514,7 @@ const ataDraftPage: ChangePage = {
         "A reader should not take this as a new threat picture. The change is in the kind of statement: an explicit ranking of scenarios is different from examples of past plots, and the teenage-plotter point is new to the 2026 edition.",
       reviewerNote:
         "The 2026 quote now carries the full sentence, which names al-Qa‘ida and ISIS as well as the lone-offender scenario. Read in full, the 2026 statement is materially close to the 2025 judgment, so this finding records only the explicit most-likely ranking and the teenage-plotter addition.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "changed-6",
@@ -550,7 +550,7 @@ const ataDraftPage: ChangePage = {
         "The claim about China is carried over in shorter form. The edition adds a stated reason for Russia's position and a judgment that counterspace competition will invite escalation.",
       significance:
         "The 2026 edition explains why the ranking changed and what follows from it for U.S. space architecture decisions.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "changed-7",
@@ -586,7 +586,7 @@ const ataDraftPage: ChangePage = {
         "The emphasis moves from the growth of cooperation to the limits on it, and the term adversary alignment is explicitly qualified.",
       significance:
         "A reader tracking the four-country axis now has to weigh the report's caution against the growth language of the previous edition.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "changed-8",
@@ -623,7 +623,7 @@ const ataDraftPage: ChangePage = {
         "The new timing judgment is the kind of statement a reader is most likely to want and least likely to find by searching, because it names a year and a negative.",
       reviewerNote:
         "The 2026 statement is conditional on the current assessment of Chinese leaders' plans. The report does not say what would change it, and the 2049 unification horizon it does give is a stated objective rather than a timeline for an attempt.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "changed-9",
@@ -661,7 +661,7 @@ const ataDraftPage: ChangePage = {
         "A reader comparing the two editions sees Russia's Arctic constraint named in one and reframed in the other, which changes how the icebreaker and Kola Peninsula details read.",
       numericNote:
         "The 42 icebreakers, the eight nuclear share and the 2030 report are new in the 2026 edition. The 2025 edition gives no fleet count.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "changed-10",
@@ -701,7 +701,7 @@ const ataDraftPage: ChangePage = {
         "The previous edition describes leverage still to be gained; the new edition describes an intention not to stop and a confidence in the outcome.",
       significance:
         "The difference is between an assessment of Russia's position and an assessment of its intent, which a reader watching for negotiations should treat differently.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "changed-11",
@@ -743,7 +743,7 @@ const ataDraftPage: ChangePage = {
         "The two texts answer different questions about Iran, so the 2025 judgment is now an open question rather than a stated assessment.",
       reviewerNote:
         "The 2026 text was searched for a restatement of the 2025 judgment on Iran's nuclear program, using nuclear weapon, not building, Khamenei and reauthorized. The judgment is not restated, and the report says it is monitoring Iranian WMD-related capabilities and actions after Operation Epic Fury. Recorded as not found rather than dropped, because the 2026 text still assesses Iran's weapons posture.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "changed-12",
@@ -778,7 +778,7 @@ const ataDraftPage: ChangePage = {
         "The assessment shifts from capability and willingness to a statement of intent that has persisted through a war.",
       significance:
         "Intent that survives a conflict is a different kind of claim from capability that is growing, and the two are not interchangeable when judging the next year.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "changed-13",
@@ -820,7 +820,7 @@ const ataDraftPage: ChangePage = {
         "Insider access is a different defensive problem from a vulnerability, which changes what a reader should expect to be at issue.",
       numericNote:
         "The 2025 edition says hundreds of millions of dollars per year stolen in cryptocurrency. The 2026 edition says at least $1 billion each year from cryptocurrency heists and other financial crimes. The 2026 figure covers a wider set of crimes, so the two amounts do not measure the same thing.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "changed-14",
@@ -855,7 +855,7 @@ const ataDraftPage: ChangePage = {
         "The edition moves from named incidents to a judgment about the pace of attacks and what that pace does to defenders.",
       significance:
         "A pace judgment is something a reader can act on, and the two editions support different kinds of statement.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "changed-15",
@@ -887,7 +887,7 @@ const ataDraftPage: ChangePage = {
         "The capability is the same, but it is now framed as part of a competition the report says will invite escalation, rather than as a single national program.",
       significance:
         "The same program now carries a stated escalation risk, which is a different kind of judgment about its significance.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "changed-21",
@@ -927,7 +927,7 @@ const ataDraftPage: ChangePage = {
         "The benchmark is the level before sanctions imposed in 2018, not a year-on-year comparison, and the report gives no absolute amount. The 2025 edition gives no level at all.",
       reviewerNote:
         "Searched all 31 pages of the 2025 report for revenue, income, foreign currency and sanctions levels. The 2025 edition names the illicit activities but gives no level for the revenue they produce. Reclassified from an added finding to a changed finding after review, because both editions cover the topic. The 2026 quote is cited to the Senate Select Committee copy, because page 24 of the dni.gov PDF is a scanned image with no text layer.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "changed-22",
@@ -966,7 +966,7 @@ const ataDraftPage: ChangePage = {
         "The 80 percent figure in the 2025 edition is stated as of 2021 and is attributed to U.S. economic espionage cases. The 2026 edition carries no comparable figure.",
       reviewerNote:
         "Reclassified from a dropped finding to a changed finding after review. The first search of the dni.gov copy missed page 21, because that page has no text layer there, so the automated search skipped it. The page 21 sentence was confirmed in the Senate Select Committee copy, which has a text layer. In that copy, the 2026 edition has no match for intellectual property, economic espionage or trade secret, so the intellectual property and 80 percent specifics from 2025 remain absent in 2026. The earlier note that espionage appears only as foreign intelligence was wrong.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "changed-16",
@@ -990,7 +990,7 @@ const ataDraftPage: ChangePage = {
         "The organizing principle of the report changes from the actor to the region and the domain.",
       significance:
         "Every other change on this page follows from this one: topics that sit under one heading in the 2025 edition sit under another in the 2026 edition.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "changed-17",
@@ -1024,7 +1024,7 @@ const ataDraftPage: ChangePage = {
       change: "The topic moves from four country subsections to one cross-actor section that also covers nonstate actors.",
       significance:
         "A reader looking for the cyber assessment has to look in two different places in the two editions, and ransomware is now assessed with the state actors.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "changed-18",
@@ -1054,7 +1054,7 @@ const ataDraftPage: ChangePage = {
       change: "Two topics move from a country profile to a cross-cutting section of the report.",
       significance:
         "The same subject is now written for the reader who wants to know about the technology, not the reader who wants to know about China.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "changed-19",
@@ -1079,7 +1079,7 @@ const ataDraftPage: ChangePage = {
         "The placement tells a reader how the report weighs the subject, independently of what it says about it.",
       numericNote:
         "The only numbers in this finding are the pages each edition gives the subject, which is what the finding compares.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "changed-20",
@@ -1104,7 +1104,7 @@ const ataDraftPage: ChangePage = {
         "The change here is organizational, and it is paired with a new assessment of Russia's arms control behavior, which is recorded separately.",
       numericNote:
         "The only numbers in this finding are the pages each edition gives the subject, which is what the finding compares.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "added-1",
@@ -1143,7 +1143,7 @@ const ataDraftPage: ChangePage = {
         "The 2026 edition names five countries investing billions of dollars without a total, and says the timeframe for the transition is unclear. The 2025 edition gives no figures on quantum computing.",
       reviewerNote:
         "Searched all 31 pages of the 2025 report for quantum, cryptographically relevant quantum computer, encryption and qubit. The only occurrence is in the list of China's prioritized technology sectors on page 13; the 2025 report makes no assessment of quantum computing.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "added-2",
@@ -1181,7 +1181,7 @@ const ataDraftPage: ChangePage = {
         "The projection runs from the current figure of more than 3,000 missiles to more than 16,000 by 2035. The report does not state which systems are counted in either figure, so the two numbers cannot be checked against missile inventories published elsewhere.",
       reviewerNote:
         "Searched all 31 pages of the 2025 report for missile totals and projections, using missiles, 3,000, 16,000 and 2035. The 2025 edition describes delivery systems but carries no total and no projection.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "added-3",
@@ -1214,7 +1214,7 @@ const ataDraftPage: ChangePage = {
         "Both figures are ranges, given as probably has, and neither carries an as-of date beyond the report's own information cutoff of 14 March 2026. The 2025 edition gives no comparable figure, so there is nothing to compare them against yet.",
       reviewerNote:
         "Searched all 31 pages of the 2025 report for membership estimates, using members, membership, 15,000, 28,000, 12,000 and 18,000. The 2025 edition gives no estimate for either organization.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "added-5",
@@ -1253,7 +1253,7 @@ const ataDraftPage: ChangePage = {
         "Both figures are for calendar year 2024 and are attributed to the Peace Research Institute of Oslo. The conflict count is 61 active state-based conflicts; the deaths figure is about 129,000 and is described as the fourth highest since the Cold War. Neither figure is broken down by region or actor.",
       reviewerNote:
         "Searched all 31 pages of the 2025 report for armed conflict as a subject, using conflicts, battle-related deaths, 61, 129,000 and Peace Research Institute. The 2025 edition has no military or armed conflict section; conflict appears only through the actors involved in it.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "added-6",
@@ -1290,7 +1290,7 @@ const ataDraftPage: ChangePage = {
         "This is the kind of conditional the tracker exists to surface: a change in who could be building these weapons, not only in what they are building.",
       reviewerNote:
         "Searched all 31 pages of the 2025 report for proliferation and for states without these capabilities acquiring them. The 2025 edition assesses the programs of the five nuclear states and does not consider other states acquiring them.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "added-7",
@@ -1328,7 +1328,7 @@ const ataDraftPage: ChangePage = {
         "Treaty status is the kind of fact a reader can track without reading the whole report.",
       reviewerNote:
         "Searched all 31 pages of the 2025 report for arms control, New START, Comprehensive Nuclear Test Ban, Outer Space Treaty and Belarus. None appears in the 2025 text.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "added-8",
@@ -1365,7 +1365,7 @@ const ataDraftPage: ChangePage = {
         "This connects a U.S. program to an adversary's own planning, a link the previous edition did not draw.",
       reviewerNote:
         "Searched all 31 pages of the 2025 report for Golden Dome, missile defense and adversaries' reading of U.S. missile defense plans. The 2025 edition discusses adversaries' delivery systems but does not mention the program.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "dropped-1",
@@ -1403,7 +1403,7 @@ const ataDraftPage: ChangePage = {
         "The 2025 figure is more than one million American deaths, and multiples more worldwide. A comparable figure was not found by text match in the 2026 report.",
       reviewerNote:
         "Searched all 34 pages of the 2026 report for COVID, coronavirus, pandemic, vaccine, Wuhan, biosecurity, laboratory, disease, pathogen and origin. The only occurrence of COVID is on page 26, describing Europe's COVID-era fiscal policies, and the WMD section on page 19 keeps a general point about dual-use biotechnology. Re-checked on Dec 11, 2026 against the Senate Select Committee copy, which has a text layer on pages 2 to 33 (the dni.gov copy has pages with no text layer, which the first search skipped). No new matches. Not found in the material reviewed.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "dropped-2",
@@ -1444,7 +1444,7 @@ const ataDraftPage: ChangePage = {
         "A reader tracking influence operations per actor loses the per-actor assessment, though a cross-cutting mention remains for Russia.",
       reviewerNote:
         "Searched all 34 pages of the 2026 report for malign, malign influence, influence activities, influence operations, disinformation, information operations, propaganda and social media. Influence operations appear once, on page 27, inside a list of Russia's gray zone tools, and propaganda appears in the terrorism discussion. Re-checked on Dec 11, 2026 against the Senate Select Committee copy, which has a text layer on pages 2 to 33 (the dni.gov copy has pages with no text layer, which the first search skipped). No new matches. No per-actor assessment was found in the material reviewed.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "dropped-4",
@@ -1475,7 +1475,7 @@ const ataDraftPage: ChangePage = {
         "The 2025 assessment treats health and genetic data as a national strategic resource; a statement that health and genetic data are a national strategic resource was not found by text match in the 2026 report.",
       reviewerNote:
         "Searched all 34 pages of the 2026 report for biotechnology, biotech, genetic data, gene bank, health data, biomanufacturing and genetic sequencing. The only occurrence is on page 19, in the WMD section, about dual-use biotechnology risks. Re-checked on Dec 11, 2026 against the Senate Select Committee copy, which has a text layer on pages 2 to 33 (the dni.gov copy has pages with no text layer, which the first search skipped). No new matches. Not found in the material reviewed.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "changed-23",
@@ -1522,7 +1522,7 @@ const ataDraftPage: ChangePage = {
         "A reader comparing Iran's outlook across the two editions is comparing a judgment made before the campaign with one made during it.",
       reviewerNote:
         "Draft. Compared the Iran and Middle East conflict passages of the 2025 report (pp. 22 to 25) with the Middle East and Iran passages of the 2026 report (pp. 29 to 32). Iran's weapons status (changed-11), Iran's cyber intent (changed-12) and the Syria, HAMAS and Hizballah comparison (changed-24) are separate findings and are not repeated here. Page 29 of the 2026 report has no text layer in the dni.gov copy, so that quote cites the Senate Select Committee copy.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "changed-24",
@@ -1579,7 +1579,7 @@ const ataDraftPage: ChangePage = {
         "Both editions assess the same actors, so this is a change in the assessment over time, not a new topic. A reader can check the 2025 expectation that HAMAS could fight again against the 2026 statement that it has restored some capabilities.",
       reviewerNote:
         "Draft. Compared 2025 pp. 23 and 25 with 2026 pp. 30 and 31. ISIS and al-Qa'ida in Syria (2026 p. 31) is part of the membership and reconstitution finding (added-3) and is not repeated here. The 2026 quotes are on pages that have a text layer in the dni.gov copy.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "added-9",
@@ -1616,7 +1616,7 @@ const ataDraftPage: ChangePage = {
         "A reader looking for the report's view on European defense spending, migration or integration will find it only in the 2026 edition.",
       reviewerNote:
         "Searched pages 2 to 30 of the 2025 report (the text layer of the archive.dni.gov PDF; pages 1 and 31 are image-only covers with no text) for: defense spending, defence spending, European defense, immigrant, integration, assimilation, radicalization, Muslim Brotherhood, pension, demographic, migrant and EU. None was found by text match as an assessment of Europe. Hits that are about something else: defense spending once (p. 19, Russia's), demographic once (p. 16, China's leaders), migrant on pp. 4 and 8 (migration to the United States). Europe appears only in passing on pp. 6, 13, 15, 19, 22, 23 and 25. The 2025 contents page (p. 3) lists no Europe section. Both 2026 quotes are on p. 25, which has a text layer in the dni.gov copy.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "changed-25",
@@ -1668,7 +1668,7 @@ const ataDraftPage: ChangePage = {
         "The 2026 report ties the minerals to advanced weapon and computer processing technology, areas in which it says China is seeking to become a global leader. That is a technology-competition point, not a terrorism one.",
       reviewerNote:
         "Searched pages 2 to 30 of the 2025 report (pages 1 and 31 are image-only covers) for critical mineral, cobalt, lithium, bauxite, graphite, manganese, Ebola, Mpox, infectious, spillover and spill over. None was found by text match. Disease appears twice, both on p. 14, about the origin of COVID-19. Africa appears on pp. 6 and 7 (terrorism), p. 17 (South Africa, in the BRICS group) and p. 23 (Iran's ties to African states). The 2025 contents page (p. 3) lists no Africa section. The coverage row currently says added; this finding is filed as changed because both editions assess jihadist activity in Africa, the same reasoning Mike gave for moving added-4 to changed-21. Both 2026 quotes on p. 32 have no text layer in the dni.gov copy, so they cite the Senate Select Committee copy.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "added-10",
@@ -1715,7 +1715,7 @@ const ataDraftPage: ChangePage = {
         "A reader looking for the report's view on India-Pakistan risk or the Pakistan-Taliban fighting will find it only in the 2026 edition.",
       reviewerNote:
         "Searched pages 2 to 30 of the 2025 report (pages 1 and 31 are image-only covers) for India-Pakistan, India and Pakistan, Kashmir, Pahalgam, nuclear conflict, Pakistan, Taliban, Afghan, India and Lashkar. Not found by text match: India-Pakistan, India and Pakistan, Kashmir, Pahalgam, nuclear conflict. Found, but about something else: Pakistan once (p. 7, TTP targets the Pakistani government), Taliban once (p. 7, inside Tehrik-e-Taliban), Afghan once (p. 6, an Afghan national arrested for planning an election day attack in the United States), India on p. 6 (fentanyl precursors), p. 7 (anti-India groups) and p. 17 (BRICS). The existing coverage note says the 2025 edition mentions the Taliban and Pakistan only in the North Korea and Russia sections; the text search shows the hits are on p. 7, in the terrorism section, so that note should be corrected. ISIS-K and South Asia stays an unchanged row and is not repeated here. The 2026 quotes on p. 24 have no text layer in the dni.gov copy, so they cite the Senate Select Committee copy; the p. 25 quotes are in both copies.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "added-11",
@@ -1757,7 +1757,7 @@ const ataDraftPage: ChangePage = {
         "A reader looking for the report's view on Venezuela, trade uncertainty in Latin America or foreign engagement there will find it only in the 2026 edition.",
       reviewerNote:
         "Searched pages 2 to 30 of the 2025 report (pages 1 and 31 are image-only covers) for Venezuela, Maduro, Latin America, Caribbean, USMCA, Cuba, Nicaragua, Western Hemisphere, amnesty, political prisoner and hotspots of volatility. Not found by text match: Maduro, Latin America, Caribbean, USMCA, Cuba, amnesty, political prisoner, hotspots of volatility. Found, but about something else: Venezuela once (p. 8, nationalities at the border), Nicaragua twice (p. 8, visa rules and migration), Western Hemisphere on p. 5 (drug trafficking) and p. 8 (migration). Drug trafficking and migration are already covered by the illegal drugs rows and changed-4 and are not repeated here. All three 2026 quotes are on p. 20, which has a text layer in the dni.gov copy.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
   ],
   stated: [
@@ -3792,7 +3792,7 @@ const cisaDraftPage: ChangePage = {
       id: "changed-9",
       block: "changed",
       title: "The 2024 dedicated AI account is not a matching 2025 mission heading",
-      summary: "The 2024 review has a dedicated Artificial Intelligence section covering risk assessments, exercises and a Chief AI Officer. The 2025 review mentions AI in vulnerability-disclosure and threat contexts but has no matching AI heading.",
+      summary: "The 2024 review has a dedicated Artificial Intelligence section covering risk assessments, exercises and a Chief AI Officer. The 2025 review mentions AI in vulnerability-disclosure and threat contexts, and a matching AI heading was not found by text match.",
       category: "structure",
       quotes: [
         sectionEvidence(
@@ -3814,7 +3814,7 @@ const cisaDraftPage: ChangePage = {
       subtopic: "Report organization",
       dimensions: ["framing", "policy"],
       previousAssessment: "The 2024 review dedicates a section to AI risk, exercises, a Chief AI Officer and an AI security evaluation partnership.",
-      currentAssessment: "The 2025 review does not have a matching standalone AI heading in the extracted text and mentions AI within a broader vulnerability-disclosure account.",
+      currentAssessment: "A matching standalone AI heading was not found by text match in the 2025 review's extracted text, and the 2025 review mentions AI within a broader vulnerability-disclosure account.",
       change: "The organization differs. This finding does not establish that CISA reduced or ended its AI work.",
       significance: "A reader cannot infer a program change from a heading change; the 2025 page needs semantic full-text review of AI links and services.",
       reviewerNote: "Not found by text match: a dedicated 2025 AI mission heading. Human review should search all 2025 text and linked services.",
@@ -3878,7 +3878,7 @@ const cisaDraftPage: ChangePage = {
       subtopic: "Named actors and campaigns",
       dimensions: ["actor-intent", "framing"],
       previousAssessment: "The 2024 review gives nation-state threats their own section. It names China, Russia, North Korea and Iran, describes Volt Typhoon and other PRC activity, and reports the Cyber Storm IX exercise.",
-      currentAssessment: "The 2025 review describes nation-state activity through its response to Operation THUNDERSTRUCK and Emergency Directive 25-03, and mentions advanced persistent threats in its endpoint-detection account. It does not have a matching nation-state section.",
+      currentAssessment: "The 2025 review describes nation-state activity through its response to Operation THUNDERSTRUCK and Emergency Directive 25-03, and mentions advanced persistent threats in its endpoint-detection account. A matching nation-state section was not found by text match in the 2025 review.",
       change: "The way nation-state threats are presented changes. The named countries, Volt Typhoon and Cyber Storm were not found by text match on the 2025 page. This finding does not establish a change in CISA's assessment of any actor.",
       significance: "A reader looking for the 2024 country-by-country account will not find it in the 2025 review, so any comparison of actors has to rely on other CISA sources.",
       reviewerNote: "Searched the main content of the 2025 Year in Review page (https://www.cisa.gov/about/2025YIR, fetched Dec 16, 2026), the 38 official cisa.gov pages linked from it and the 2025 release notice, all fetched Dec 16, 2026, case-insensitive, for: nation-state, nation state, China, PRC, Russia, Iran, North Korea, Volt Typhoon, Cyber Storm and advanced persistent. On the 2025 page: one match for nation-state (Operation THUNDERSTRUCK) and one for advanced persistent (Endpoint Detection and Response). No match for any named country, Volt Typhoon or Cyber Storm. On linked pages the country names appear only in a filter list on the advisories page and in a 2024 related-article title; the Cloud Identity page mentions nation-state affiliated actors and the State and Local Cybersecurity Grant Program page mentions nation-state actors; the CISA Exercises page names Cyber Storm as a national exercise, and the grant-funding release lists a 2026 Cyber Storm X article under related articles. Linked pages were fetched live and may differ from their state at the February 11, 2026 release. Human review required.",
@@ -3914,7 +3914,7 @@ const cisaDraftPage: ChangePage = {
       topic: "Forging global alliances",
       subtopic: "International partnerships",
       dimensions: ["geography", "framing"],
-      previousAssessment: "The 2024 review gives international partnerships their own section, with more than 45 capacity-development engagements, more than 400 activities with international partners, the first International Strategic Plan, the London attaché and the Critical Five.",
+      previousAssessment: "The 2024 review gives international partnerships their own section, with more than 45 capacity-development engagements, more than 400 activities with international partners, the first International Strategic Plan, the Attaché to the United Kingdom and the Critical Five.",
       currentAssessment: "The 2025 review mentions international partners in its products account: 23 of 42 joint products were with both federal and international partners, and the software bill of materials guide was launched with 19 international partners.",
       change: "International work appears in both editions, but the 2025 review reports it through joint products rather than a dedicated section. The 2024 engagement counts and the strategic plan were not found by text match in 2025.",
       significance: "The two editions count different things, engagements in 2024 and joint products in 2025, so a reader cannot compare the scale of international work across them.",
@@ -4015,7 +4015,7 @@ const cisaDraftPage: ChangePage = {
       currentAssessment: "The 2025 review says the Industry Engagement Platform gives industry a direct channel to share cybersecurity and infrastructure solutions with CISA, and reports first-month use.",
       change: "A named channel for industry that was not found by text match in the 2024 review is described in 2025.",
       significance: "It shows a new way for companies to reach CISA, but the review gives only first-month figures.",
-      numericNote: "134 access requests approved, 113 organization profiles and 16 capability briefings, all in the platform's first month after its December 4, 2025 launch. There is no 2024 figure to compare.",
+      numericNote: "134 access requests approved, 113 organization profiles and 16 capability briefings, all in the platform's first month after its December 4, 2025 launch. A comparable 2024 figure was not found by text match.",
       reviewerNote: "Searched the main content of the 2024 Year in Review page (https://www.cisa.gov/about/2024YIR, fetched Dec 16, 2026), case-insensitive, for industry engagement and engagement platform. No match for engagement platform; industry engagement matches one phrase about engagement to mitigate PRC threats, not the platform. The 2024 review describes industry partnerships, for example through JCDC, which is a different program. The platform's own page (myservices.cisa.gov) was not fetched because it is a sign-in service. Human review required.",
       findingStatus: "draft",
     },
@@ -4047,8 +4047,8 @@ const cisaDraftPage: ChangePage = {
       previousAssessment: null,
       currentAssessment: "The 2025 review describes CISANet, built on lessons from the 2020 SolarWinds campaign, and a move by 54 agencies to a CDM Dashboard-as-a-Service model that it says lowers hosting costs.",
       change: "A cost and modernization account that was not found by text match in the 2024 review is described in 2025.",
-      significance: "The 2025 review presents cost and efficiency as part of CISA's mission, which the 2024 review does not do in a matching section.",
-      numericNote: "54 is the number of agencies that migrated to the CDM Dashboard-as-a-Service model; the review does not give the time window or the total number of CDM agencies. There is no 2024 figure to compare.",
+      significance: "The 2025 review presents cost and efficiency as part of CISA's mission; a matching section was not found by text match in the 2024 review.",
+      numericNote: "54 is the number of agencies that migrated to the CDM Dashboard-as-a-Service model; the review does not give the time window or the total number of CDM agencies. A comparable 2024 figure was not found by text match.",
       reviewerNote: "Searched the main content of the 2024 Year in Review page (https://www.cisa.gov/about/2024YIR, fetched Dec 16, 2026), case-insensitive, for CISANet, Continuous Diagnostics, CDM, dashboard, SolarWinds and moderniz. No match. The CDM program itself predates 2025 (the 2025 review links to its program page), so this finding records that the account is new to the report, not that the program is new. Human review required.",
       findingStatus: "draft",
     },
@@ -4119,34 +4119,6 @@ const cisaDraftPage: ChangePage = {
       findingStatus: "draft",
     },
     {
-      id: "dropped-3",
-      block: "dropped",
-      title: "The CISA Live! event series",
-      summary: "The 2024 review has a CISA Goes Live! section reporting 12 CISA Live! events in 2024. The event series was not found by text match in the 2025 review.",
-      category: "scope",
-      quotes: [
-        sectionEvidence(
-          "previous",
-          "CISA hosted 12 CISA Live! events in 2024, offering thousands of live participants across LinkedIn, Facebook, X, and YouTube a chance to learn more about CISA's mission and ask questions of key experts and leaders",
-          "CISA Goes Live!",
-        ),
-      ],
-      terms: ["CISA Live!", "LinkedIn Live"],
-      question: "Did the CISA Live! series continue in 2025, and if so, why is it not in the review?",
-      placeholder: false,
-      classification: "structural",
-      topic: "CISA Goes Live",
-      subtopic: "Public live events",
-      dimensions: ["framing"],
-      previousAssessment: "The 2024 review describes a new series of 30-minute live events, with 12 CISA Live! events in 2024 across LinkedIn, Facebook, X and YouTube.",
-      currentAssessment: null,
-      change: "The live-event series and a comparable event count were not found by text match in the 2025 review.",
-      significance: "This is a public-outreach account rather than a security assessment, so its absence says little about CISA's security work.",
-      numericNote: "12 is the number of CISA Live! events hosted in 2024. A comparable 2025 figure was not found by text match.",
-      reviewerNote: "Searched the main content of the 2025 Year in Review page (https://www.cisa.gov/about/2025YIR, fetched Dec 16, 2026), the 38 official cisa.gov pages linked from it and the 2025 release notice, all fetched Dec 16, 2026, case-insensitive, for: CISA Live, Goes Live, LinkedIn Live, cisa.gov/live and live event. No match on the 2025 page for any term. On linked pages, CISA Live! appears only as a site menu item on the two emergency directive pages. Not found in the material reviewed. Linked pages were fetched live and may differ from their state at the February 11, 2026 release. Human review required.",
-      findingStatus: "draft",
-    },
-    {
       id: "dropped-4",
       block: "dropped",
       title: "The Secure Our World awareness campaign",
@@ -4184,9 +4156,9 @@ const cisaDraftPage: ChangePage = {
     { topic: "Exercises", subtopic: "Tabletop and training delivery", previousPages: [], currentPages: [], result: "changed", itemId: "changed-6", reviewed: false, note: "The 2024 accumulation and 2025 FY25 count use different scopes." },
     { topic: "Emergency communications", subtopic: "Priority telecommunications", previousPages: [], currentPages: [], result: "changed", itemId: "changed-7", reviewed: false, note: "Subscriber additions are not directly comparable with calls and new users." },
     { topic: "Secure by Design", previousPages: [], currentPages: [], result: "structural", itemId: "changed-8", reviewed: false, note: "Confirm whether pledge work continues under CPG 2.0 or a separate 2025 account." },
-    { topic: "Artificial intelligence", subtopic: "Report organization", previousPages: [], currentPages: [], result: "structural", itemId: "changed-9", reviewed: false, note: "No matching 2025 AI heading found; linked AI pages remain open." },
+    { topic: "Artificial intelligence", subtopic: "Report organization", previousPages: [], currentPages: [], result: "structural", itemId: "changed-9", reviewed: false, note: "A matching 2025 AI heading was not found by text match; linked AI pages remain open." },
     { topic: "Community resilience", subtopic: "Training, education and preparedness", previousPages: [], currentPages: [], result: "structural", itemId: "changed-10", reviewed: false, note: "Match 2024 regional-support activity with 2025 community, school and event accounts." },
-    { topic: "CISA Goes Live", subtopic: "Public live events", previousPages: [], currentPages: [], result: "dropped", itemId: "dropped-3", reviewed: false, note: "Not found by text match on the 2025 page; linked pages show CISA Live! only as a menu item. Confirm whether the series continued." },
+    { topic: "CISA Goes Live", subtopic: "Public live events", previousPages: [], currentPages: [], result: "dropped", reviewed: false, note: "Coverage audit only, no standalone finding (Mike, Dec 19, 2026: \"Move dropped-3 (CISA Live!) to coverage-audit-only and drop it as a standalone finding\"). The 2024 CISA Goes Live! section reports 12 CISA Live! events. Not found by text match on the 2025 page; linked pages show CISA Live! only as a menu item (Dec 16, 2026). Confirm whether the series continued." },
     { topic: "Secure Our World", subtopic: "Public awareness campaign", previousPages: [], currentPages: [], result: "dropped", itemId: "dropped-4", reviewed: false, note: "Not found by text match on the 2025 page or its 38 linked cisa.gov pages (Dec 16, 2026). Confirm whether the program continues under another name." },
     { topic: "Mitigating nation-state threats", subtopic: "Named actors and campaigns", previousPages: [], currentPages: [], result: "structural", itemId: "changed-11", reviewed: false, note: "Named countries, Volt Typhoon and Cyber Storm not found by text match on the 2025 page; 2025 describes Operation THUNDERSTRUCK. Confirm the 2025 actor coverage." },
     { topic: "Forging global alliances", subtopic: "International partnerships", previousPages: [], currentPages: [], result: "structural", itemId: "changed-12", reviewed: false, note: "2024 engagement counts and 2025 joint-product counts measure different things; the strategic plan and Critical Five were not found by text match in 2025." },
@@ -4194,6 +4166,9 @@ const cisaDraftPage: ChangePage = {
     { topic: "Incident response tools", subtopic: "Adversary eviction and malware analysis", previousPages: [], currentPages: [], result: "added", itemId: "added-2", reviewed: false, note: "From the 2025 Innovating to Fuel the Mission section. Eviction Strategies Tool and Thorium not found by text match in the 2024 page." },
     { topic: "Industry engagement", subtopic: "Channel for industry solutions", previousPages: [], currentPages: [], result: "added", itemId: "added-3", reviewed: false, note: "From the 2025 Innovating to Fuel the Mission section. Confirm how it relates to 2024 industry partnerships such as JCDC." },
     { topic: "Modernization", subtopic: "Internal network and federal dashboards", previousPages: [], currentPages: [], result: "added", itemId: "added-4", reviewed: false, note: "From the 2025 Modernizing to Scale Security and Shrink Costs section. The CDM program predates 2025; the account is new to the report." },
+    { topic: "Target Rich, Cyber Poor Outreach", subtopic: "Water, K-12 education and healthcare outreach", previousPages: [], currentPages: [], result: "not-found", reviewed: false, note: "2024 top-level section on outreach to Water and Wastewater Systems, the K-12 community and Healthcare and Public Health. Added to the audit after QA (Dec 19, 2026). The section heading was not found by text match in the 2025 page (fetched Dec 19, 2026); the 2025 page does mention K-12 education (Protecting K-12 Education, SchoolSafety.gov) and water and wastewater sectors. A person should compare those 2025 accounts with the 2024 section before this row gets a result beyond not-found." },
+    { topic: "Reducing Risk Together", subtopic: "Resilience planning, risk analysis and supply chains", previousPages: [], currentPages: [], result: "not-found", reviewed: false, note: "2024 top-level section on planning for resilience, risk-informed decisions and partnering with industry on supply chains. Added to the audit after QA (Dec 19, 2026). The section heading was not found by text match in the 2025 page (fetched Dec 19, 2026); the 2025 page does mention supply chains, including information and communications technology supply chains. A person should compare those 2025 accounts with the 2024 section before this row gets a result beyond not-found." },
+    { topic: "CIRCIA", subtopic: "Cyber incident reporting rulemaking", previousPages: [], currentPages: [], result: "not-found", reviewed: false, note: "2024 subsection on the CIRCIA Notice of Proposed Rulemaking published April 4, 2024. Added to the audit after QA (Dec 19, 2026). CIRCIA, its full name and incident reporting were not found by text match in the 2025 page (fetched Dec 19, 2026); incident reporting appears on the 38 linked cisa.gov pages only in CPG 2.0 practices (Dec 16, 2026). A person should confirm before this row is read as dropped." },
   ],
   stated: [
     {

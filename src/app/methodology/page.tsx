@@ -52,7 +52,11 @@ export default function MethodologyPage() {
           </p>
 
           <h2>Corrections</h2>
-          <p>A public corrections log is planned. Until then, nothing here should be treated as reviewed.</p>
+          <p>
+            A public corrections log is planned. Each change page shows its review status: a page marked reviewed, such as the
+            ODNI Annual Threat Assessment 2025 to 2026 comparison, has been checked by a person, while draft pages are
+            published for review and should not be treated as reviewed.
+          </p>
         </div>
       </div>
     </main>

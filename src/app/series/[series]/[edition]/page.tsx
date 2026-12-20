@@ -238,7 +238,13 @@ export default async function EditionPage({ params }: Props) {
                     </li>
                     <li style={{ display: "flex", alignItems: "center", gap: 8, minHeight: 44, flexWrap: "wrap" }}>
                       <span>Every quote checked against its source section:</span>
-                      {example ? <ExampleTag>Example, not yet done</ExampleTag> : <Tag tone="teal">Done</Tag>}
+                      {example ? (
+                        <ExampleTag>Example, not yet done</ExampleTag>
+                      ) : page.reviewStatus === "reviewed" ? (
+                        <Tag tone="teal">Done</Tag>
+                      ) : (
+                        <Tag>Not yet done: this page is a draft</Tag>
+                      )}
                     </li>
                   </ul>
                 </div>

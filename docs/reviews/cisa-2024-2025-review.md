@@ -40,8 +40,11 @@ Both editions now carry `publishedLabel` and the press release as a second sourc
 
 ## What the comparison found
 
-19 draft findings: **11 Changed, 4 Added, 4 Dropped**. Before this pass the page had 9 Changed,
-0 Added and 0 Dropped.
+18 draft findings: **11 Changed, 4 Added, 3 Dropped**. Before the Dec 16, 2026 pass the page had 9 Changed,
+0 Added and 0 Dropped. That pass had 19 findings (11 Changed, 4 Added, 4 Dropped); on Dec 19, 2026
+dropped-3 (CISA Live!) was moved to the coverage audit only and dropped as a standalone finding
+(Mike: "Move dropped-3 (CISA Live!) to coverage-audit-only and drop it as a standalone finding",
+relayed by Product Lead).
 
 | ID | Topic | Block | Classification | Draft result |
 |---|---|---|---|---|
@@ -62,7 +65,7 @@ Both editions now carry `publishedLabel` and the press release as a second sourc
 | added-4 | Modernization | Added | Substantive | New: CISANet and CDM Dashboard-as-a-Service |
 | dropped-1 | Ransomware (pre-ransomware notifications) | Dropped | Substantive | New: PRNI figures not found by text match in 2025 |
 | dropped-2 | Election security | Dropped | Substantive | New: election-security section not found by text match in 2025 |
-| dropped-3 | CISA Goes Live | Dropped | Structural | New: CISA Live! series not found by text match in 2025 |
+| dropped-3 | CISA Goes Live | Dropped | Structural | Removed as a standalone finding on Dec 19, 2026; kept in the coverage audit only |
 | dropped-4 | Secure Our World | Dropped | Substantive | New: Secure Our World campaign not found by text match in 2025 |
 
 No Changed finding was moved to another block. The nine existing Changed findings keep their
@@ -78,7 +81,8 @@ changed-7 (GETS/WPS sentence, which also starts mid-sentence with a lowercase "t
 changed-10 (1,057 courses). The changed-9 2025 quote left out part of a list ("information
 technology, ... Internet of Things,") without marking it; it now quotes the full sentence.
 
-The page still has fewer than the protocol's 12 substantive findings: 8 of the 19 are structural and 11 are substantive.
+The page still has fewer than the protocol's 12 substantive findings: 7 of the 18 are structural and 11 are substantive.
+Mike accepted this on Dec 19, 2026: "Accept 11 substantive findings as valid without padding to 12" (relayed by Product Lead).
 The limit is the source pair. These are agency scorecards with different section structures and
 few comparable measures, so most differences are about organization rather than assessment.
 
@@ -160,7 +164,12 @@ physical security assessments for election stakeholders across the country." The
 training totals stay in changed-6. Question: is CISA's election-security work reported somewhere
 other than the 2025 review, and if not, why is it not covered?
 
-### dropped-3: CISA Goes Live
+### dropped-3: CISA Goes Live (coverage audit only since Dec 19, 2026)
+
+Moved to the coverage audit only and dropped as a standalone finding (Mike, Dec 19, 2026:
+"Move dropped-3 (CISA Live!) to coverage-audit-only and drop it as a standalone finding", relayed by
+Product Lead). The id dropped-3 is not reused. The absence check below is kept as the record for the
+coverage row.
 
 The 2024 `CISA Goes Live!` section: "CISA hosted 12 CISA Live! events in 2024, offering thousands of
 live participants across LinkedIn, Facebook, X, and YouTube a chance to learn more about CISA's
@@ -191,7 +200,7 @@ name in 2025, and if not, why is it not covered?
 | Secure by Design | Dedicated section and pledge | CPG 2.0 and supply-chain guidance | Structural | changed-8 | No |
 | Artificial intelligence | Dedicated section | Mentioned in vulnerability disclosure | Structural | changed-9 | No |
 | Community resilience | Regional support and emergency communications | Detailed community, school, event and assessment accounts | Structural | changed-10 | No |
-| CISA Goes Live | 12 CISA Live! events | Not found by text match; menu item only on linked pages | Dropped (question) | dropped-3 | No |
+| CISA Goes Live | 12 CISA Live! events | Not found by text match; menu item only on linked pages | Dropped (question), coverage audit only | None (dropped-3 removed Dec 19, 2026) | No |
 | Secure Our World | Awareness program and second PSA | Not found by text match on the 2025 page or its linked pages | Dropped (question) | dropped-4 | No |
 | Mitigating nation-state threats | Named countries, Volt Typhoon, Cyber Storm IX | Operation THUNDERSTRUCK; no named countries | Structural | changed-11 | No |
 | Forging global alliances | 45+ engagements, strategic plan, Critical Five | 23 of 42 joint products with international partners | Structural | changed-12 | No |
@@ -199,6 +208,13 @@ name in 2025, and if not, why is it not covered?
 | Innovation: incident response tools | Not found by text match | Eviction Strategies Tool, Thorium | Added | added-2 | No |
 | Innovation: industry engagement | Not found by text match (platform) | Industry Engagement Platform | Added | added-3 | No |
 | Modernization | Not found by text match | CISANet, CDM Dashboard-as-a-Service | Added | added-4 | No |
+| Target Rich, Cyber Poor Outreach | Water and wastewater, K-12 education, healthcare outreach | Section heading not found by text match (Dec 19, 2026); 2025 mentions K-12 education and water and wastewater sectors | Not found | None | No |
+| Reducing Risk Together | Resilience planning, risk analysis, supply chains | Section heading not found by text match (Dec 19, 2026); 2025 mentions supply chains | Not found | None | No |
+| CIRCIA | CIRCIA Notice of Proposed Rulemaking, April 4, 2024 | Not found by text match (Dec 19, 2026) | Not found | None | No |
+
+The last three rows were added on Dec 19, 2026 after QA found that two top-level 2024 sections
+(Target Rich, Cyber Poor Outreach and Reducing Risk Together) and the CIRCIA subsection had no
+coverage row. The audit now has 22 rows, all `reviewed: false`.
 
 The "Innovation and modernization" topic from the first pass is split into four rows (unmanned
 aircraft systems, incident response tools, industry engagement, modernization), one per added
@@ -239,6 +255,32 @@ Be Air Aware; Thorium; About CISA; CDM Program.
 Added findings were checked against the main content of the 2024 page only (search terms in each
 finding's reviewer note). The 2024 page's linked pages were not searched.
 
+## QA fixes and Mike's decisions (Dec 19, 2026)
+
+QA Release Bot reviewed the draft on Dec 19, 2026 (`main` at `3011192`) and reported two MEDIUM
+defects and wording items. Fixed in this PR:
+
+- MEDIUM 1: changed-12's previous assessment said "the London attaché". The 2024 page says "CISA also
+  maintains an Attaché to the United Kingdom", and "London" was not found by text match on the 2024
+  page (re-fetched Dec 19, 2026, HTTP 200). It now says "the Attaché to the United Kingdom".
+- MEDIUM 2: coverage rows added for Target Rich, Cyber Poor Outreach, Reducing Risk Together and
+  CIRCIA (see the audit above). Both editions were re-fetched on Dec 19, 2026 (HTTP 200). On the
+  2025 page, "target rich", "cyber poor", "reducing risk together", "CIRCIA", "Cyber Incident
+  Reporting for Critical" and "incident reporting" were not found by text match. On the 38 linked
+  cisa.gov pages fetched Dec 16, 2026, "incident reporting" appears only in CPG 2.0 practices.
+- LOW 3: flat absence wording changed to "not found by text match" in added-3 and added-4
+  (numericNote), changed-9 (summary and current assessment), changed-11 (current assessment),
+  added-4 (significance) and the Artificial intelligence coverage row note.
+
+Mike's decisions (Dec 19, 2026, relayed by Product Lead):
+
+1. "Move dropped-3 (CISA Live!) to coverage-audit-only and drop it as a standalone finding"
+2. "Keep added-4 (CISANet / CDM Dashboard-as-a-Service) as Added (substantive) with its existing caveat"
+3. "Accept 11 substantive findings as valid without padding to 12"
+
+The page stays `reviewStatus: "draft"`, every coverage row stays `reviewed: false`, and there is no
+Our Take.
+
 ## Open questions for Mike
 
 1. Confirm whether 861 researcher-enabled remediations in 2024 and 1,099 valid remediations in
@@ -253,8 +295,8 @@ finding's reviewer note). The 2024 page's linked pages were not searched.
    found by text match on the 2025 page or its linked cisa.gov pages. Should a person check other
    CISA sources (for example the program pages themselves) before these stay as Dropped questions?
 6. Should dropped-3 (CISA Live! events, an outreach account) stay on the page or move to the
-   coverage audit only?
+   coverage audit only? **Decided Dec 19, 2026:** "Move dropped-3 (CISA Live!) to coverage-audit-only and drop it as a standalone finding".
 7. Should added-4 stay Added, given the CDM program predates 2025 and only the account is new to
-   the report?
+   the report? **Decided Dec 19, 2026:** "Keep added-4 (CISANet / CDM Dashboard-as-a-Service) as Added (substantive) with its existing caveat".
 8. The page has 11 substantive findings, short of the protocol's 12-finding target. Is that
-   acceptable for this pair?
+   acceptable for this pair? **Decided Dec 19, 2026:** "Accept 11 substantive findings as valid without padding to 12".
