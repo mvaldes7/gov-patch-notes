@@ -1244,17 +1244,19 @@ describe("IC3 2023-2025 QA cleanup (Dec 19, 2026)", () => {
   });
 
   it("adds the structural Charity and Crimes Against Children finding with coverage rows", () => {
-    const c = find(p2425, "changed-21");
+    // Reclassified from changed-21 to added-3 on Dec 20, 2026 (see the Dec 20 cleanup suite below).
+    const c = find(p2425, "added-3");
+    expect(c.block).toBe("added");
     expect(c.classification).toBe("structural");
     expect(c.quotes.some((q) => q.side === "previous")).toBe(true);
     expect(c.quotes.map((q) => q.text)).toContain("Charity 662");
     expect(c.reviewerNote).toMatch(/Absence check: searched all 47 pages of the 2024 report/);
     for (const topic of ["Crime-type taxonomy: Charity and Crimes Against Children", "Charity", "Crimes against children"]) {
-      expect(row(p2425, topic).itemId, topic).toBe("changed-21");
+      expect(row(p2425, topic).itemId, topic).toBe("added-3");
     }
     expect(p2425.changes).toHaveLength(21);
     expect(p2425.changes.filter((c) => c.classification === "structural")).toHaveLength(7);
-    for (const t of p2425.topChanges) expect(t.anchor).not.toBe("changed-21");
+    for (const t of p2425.topChanges) expect(t.anchor).not.toBe("added-3");
   });
 
   it("accounts for every crime type and the major contents sections in the IC3 2024-2025 coverage audit", () => {
@@ -1301,14 +1303,15 @@ describe("IC3 2023-2025 QA cleanup (Dec 19, 2026)", () => {
   });
 
   it("words the 2024 AI absence as not found by text match and records the search", () => {
-    const c = find(p2425, "changed-16");
+    // Reclassified from changed-16 to added-1 on Dec 20, 2026.
+    const c = find(p2425, "added-1");
     expect(c.previousAssessment).toMatch(/not found by text match/);
     expect(c.previousAssessment).not.toMatch(/does not have/);
     expect(c.reviewerNote).toMatch(/Absence check: searched all 47 pages of the 2024 report/);
   });
 
   it("asks neutral questions on the IC3 2024-2025 findings", () => {
-    for (const id of ["changed-5", "changed-6", "changed-8", "changed-9", "changed-10", "changed-11", "changed-13", "changed-14", "changed-15", "changed-17", "changed-18", "changed-19", "changed-20"]) {
+    for (const id of ["changed-5", "changed-6", "changed-8", "changed-9", "changed-10", "changed-11", "changed-13", "changed-14", "changed-15", "added-2", "changed-18", "changed-19", "added-4"]) {
       const q = find(p2425, id).question ?? "";
       expect(q, id).toMatch(/\?$/);
       expect(q, id).not.toMatch(/^(Confirm|Preserve|Keep|Present|Verify|Distinguish|Do not|Remember)\b/);
@@ -1328,5 +1331,92 @@ describe("IC3 2023-2025 QA cleanup (Dec 19, 2026)", () => {
     expect(change.indexOf("9 percent")).toBeLessThan(change.indexOf("11.7 percent*"));
     const numeric = find(p2324, "changed-20").numericNote ?? "";
     expect(numeric.indexOf("66% Increase in Losses")).toBeLessThan(numeric.indexOf("144.7 percent*"));
+  });
+});
+
+describe("IC3 Added reclassification, reviewer-note cleanup and deploy log (Dec 20, 2026)", () => {
+  const p2324 = getChangePage("fbi-ic3-2024")!;
+  const p2425 = getChangePage("fbi-ic3-2025")!;
+  const cisa = getChangePage("cisa-yir-2025")!;
+  const find = (page: ChangePage, id: string) => page.changes.find((c) => c.id === id)!;
+  const row = (page: ChangePage, topic: string) => (page.coverage ?? []).find((r) => r.topic === topic)!;
+
+  it("lists the four new 2025 report additions under Added, still tagged structural", () => {
+    const expected: [string, string][] = [
+      ["added-1", "AI and AI-related fraud"],
+      ["added-2", "Complainants under 20 / 17 or younger"],
+      ["added-3", "Crime-type taxonomy: Charity and Crimes Against Children"],
+      ["added-4", "PSAs, educational materials, and industry alerts"],
+    ];
+    const added = p2425.changes.filter((c) => c.block === "added");
+    expect(added.map((c) => c.id)).toEqual(expected.map(([id]) => id));
+    for (const [id, topic] of expected) {
+      const c = find(p2425, id);
+      expect(c.topic, id).toBe(topic);
+      expect(c.classification, id).toBe("structural");
+      expect(c.category, id).toBeTruthy();
+      expect(c.findingStatus, id).toBe("draft");
+      expect(c.quotes.some((q) => q.side === "current"), id).toBe(true);
+      expect(c.reviewerNote ?? "", id).toMatch(/^What is new is /);
+    }
+    for (const old of ["changed-16", "changed-17", "changed-20", "changed-21"]) {
+      expect(p2425.changes.some((c) => c.id === old), old).toBe(false);
+      for (const r of p2425.coverage ?? []) expect(r.itemId, old).not.toBe(old);
+    }
+    expect(p2425.changes).toHaveLength(21);
+    expect(p2425.changes.filter((c) => c.classification === "structural")).toHaveLength(7);
+    expect(p2425.changes.filter((c) => c.block === "changed")).toHaveLength(17);
+    for (const t of p2425.topChanges) expect(expected.map(([id]) => id)).not.toContain(t.anchor);
+    expect(validateCorpus(corpus)).toEqual([]);
+  });
+
+  it("marks the matching coverage rows added and links them to the Added findings", () => {
+    expect(row(p2425, "AI and AI-related fraud")).toMatchObject({ result: "added", itemId: "added-1" });
+    expect(row(p2425, "Complainants under 20 / 17 or younger")).toMatchObject({ result: "added", itemId: "added-2" });
+    expect(row(p2425, "Crime-type taxonomy: Charity and Crimes Against Children")).toMatchObject({ result: "added", itemId: "added-3" });
+    expect(row(p2425, "Charity")).toMatchObject({ result: "added", itemId: "added-3" });
+    expect(row(p2425, "PSAs, educational materials, and industry alerts")).toMatchObject({ result: "added", itemId: "added-4" });
+    expect(row(p2425, "Crimes against children")).toMatchObject({ result: "structural", itemId: "added-3" });
+    expect(row(p2425, "AI and AI-related fraud").note).toMatch(/not found by text match/);
+    expect(row(p2425, "Complainants under 20 / 17 or younger").note).toMatch(/Under 20 age-group row/);
+    expect(row(p2425, "PSAs, educational materials, and industry alerts").note).toMatch(/Educational Materials/);
+    expect(p2425.coverage).toHaveLength(49);
+  });
+
+  it("keeps the recorded absence checks and caveats on the Added findings", () => {
+    expect(find(p2425, "added-1").reviewerNote).toMatch(/Absence check: searched all 47 pages of the 2024 report/);
+    expect(find(p2425, "added-1").reviewerNote).toMatch(/two public-service announcement titles in Appendix D/);
+    expect(find(p2425, "added-1").previousAssessment).toMatch(/not found by text match/);
+    expect(find(p2425, "added-3").reviewerNote).toMatch(/Absence check: searched all 47 pages of the 2024 report/);
+    expect(find(p2425, "added-4").reviewerNote).toMatch(/Appendix E: Educational Materials Published/);
+  });
+
+  it("renders the Added section on the IC3 2024-2025 page with the four items", () => {
+    const previous = editions.find((e) => e.id === "fbi-ic3-2024")!;
+    const current = editions.find((e) => e.id === "fbi-ic3-2025")!;
+    const html = renderToStaticMarkup(
+      <ChangeSection block="added" items={p2425.changes.filter((c) => c.block === "added")} previous={previous} current={current} />,
+    );
+    for (const id of ["added-1", "added-2", "added-3", "added-4"]) expect(html).toContain('id="' + id + '"');
+    expect(html).not.toContain("Nothing entered yet.");
+    expect(html).toContain("Structural change");
+  });
+
+  it("keeps internal workflow and draft chatter out of public reviewer notes", () => {
+    const leak = /Provisional highlight|pending Mike|pdftotext|earlier draft|V6 rules|Product Lead|Check with Mike|with Mike|Preserve full category|S-06|body draft|this PR\b|reclassif/i;
+    for (const page of [p2425, p2324, cisa]) {
+      for (const c of page.changes) expect(c.reviewerNote ?? "", page.editionId + " " + c.id).not.toMatch(leak);
+    }
+  });
+
+  it("keeps both IC3 pages draft, every IC3 coverage row unreviewed, and no Our Take", () => {
+    for (const page of [p2324, p2425]) {
+      expect(page.reviewStatus).toBe("draft");
+      for (const r of page.coverage ?? []) expect(r.reviewed).toBe(false);
+      expect(page.stated.every((s) => s.reading === null)).toBe(true);
+    }
+    expect(p2324.changes.every((c) => c.quoteLayout === "rows")).toBe(true);
+    expect(p2425.changes.every((c) => c.quoteLayout === undefined)).toBe(true);
+    expect(p2425.themes).toContain("artificial-intelligence");
   });
 });

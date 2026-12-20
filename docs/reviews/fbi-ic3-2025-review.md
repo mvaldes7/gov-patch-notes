@@ -355,13 +355,13 @@ does not mean the underlying statement has human approval.
 | Operation Level Up | 14 | 3, 20 | Changed (F-15) | No — distinguish annual and cumulative figures |
 | Call-center investigations and enforcement | 14 | 21 | Present in both; detailed comparison open | No — outcomes are not identical measures |
 | Complainants aged 60+ | 8, 26–33 | 6, 18, 44–50 | Changed (F-06); source conflict (C-02) | No — confirm age exclusions and disputed table values |
-| Complainants under 20 / 17 or younger | 8, 24–25, 42, 45 | 6, 34–38 | Structural / cohort scope (S-02) | No — Under 20 is not 17 or younger |
-| AI and AI-related fraud | 45–46 | 39–42, 61 | Structural / reporting scope (S-01) | No — 2024 has AI PSAs; revisit `added-1` classification |
+| Complainants under 20 / 17 or younger | 8, 24–25, 42, 45 | 6, 34–38 | Added (structural cohort scope, S-02; added-2 since Dec 20, 2026) | No — Under 20 is not 17 or younger |
+| AI and AI-related fraud | 45–46 | 39–42, 61 | Added (structural reporting scope, S-01; added-1 since Dec 20, 2026) | No — 2024 has AI PSAs |
 | Cryptocurrency descriptor | 9–10, 35 | 52, 54–55, 61 | Changed (F-07) | No — descriptor, not a crime type |
 | Cryptocurrency investment fraud | 12, 36–38 | 11–12, 20, 53–55 | Changed (F-08) | No — check category and loss comparability |
 | Country/state geography | 16–23, 32–33, 39–40 | 24, 27–31, 37–38, 49–50, 56–57 | Present in both; detailed comparison open | No — rankings, denominators, and tables not reconciled |
 | Definitions and data limitations | 41–44 | 58–62 | Methodology continuity with additions | No — verify all relevant language and category changes |
-| PSAs, educational materials, and industry alerts | 45–47 | 63–66 | Structural / publication scope (S-05) | No — no item-by-item comparison |
+| PSAs, educational materials, and industry alerts | 45–47 | 63–66 | Added (structural publication scope, S-05; added-4 since Dec 20, 2026) | No — no item-by-item comparison |
 
 ## Questions and handoff
 
@@ -408,3 +408,71 @@ Changes on this page:
 Text-layer note: the 2025 PDF pages 43 and 51 are section divider images ("2025 Elder Fraud" and "2025 Cryptocurrency Fraud"); their only text is the running header. They carry no findings or table data.
 
 The coverage audit now has 49 rows, none reviewed. Quote check, re-run on Dec 19, 2026 with `scripts/verify-quotes/verify_ic3_quotes.py`: 159 quotes across both IC3 pages match their cited pages, and one image-text quote is listed for a person to check.
+
+## Added reclassification and public reviewer-note cleanup (Dec 20, 2026)
+
+Mike approved this cleanup on Dec 20, 2026, relayed by Product Lead (`t116u`). Mike, verbatim: "yes".
+The page stays `reviewStatus: "draft"`, every coverage row stays `reviewed: false`, and no Our Take is
+drafted. The page keeps the default quote layout (`quoteLayout: "rows"` stays on IC3 2023-2024 only) and
+its Artificial intelligence topic tag. V1-2 and M2-2 stay In review, draft pending Mike's human review
+and Our Takes.
+
+### Four new 2025 report additions moved from Changed to Added
+
+On Dec 12, 2026 the AI section was reclassified from `added-1` to structural `changed-16`, and handoff
+question 4 above asked for the AI and 17-or-younger sections to be structural/scope changes rather than
+`added` findings. On Dec 20, 2026 Mike approved moving the genuinely new 2025 report additions into
+Added. Each one keeps `classification: "structural"` and a neutral category, and its reviewer note says
+that the report section, category or appendix is new, not the underlying crime or activity. This matches
+how the CISA 2024-2025 Added findings carry a caveat that the account is new to the report, not that the
+underlying program is new. Quotes are unchanged.
+
+| Old id | New id | Finding | Why it is Added (structural) |
+|---|---|---|---|
+| changed-16 | added-1 | AI receives a dedicated section and descriptor in 2025 | The 2025 report adds the standalone "Artificial Intelligence (AI) Used in Cybercrime" section (pp. 39-42) and the "AI Related" descriptor. An AI section or an AI descriptor was not found by text match in the 2024 report; the recorded absence check stays in the reviewer note, including the two 2024 Appendix D generative AI PSA titles (pp. 45-46). What is new is the report section and descriptor, not AI-related crime itself. |
+| changed-17 | added-2 | Minors 17 or younger receive a standalone section in 2025 | The 2025 report adds the standalone "Complainants 17 Years Old or Younger" section (pp. 34-38). The 2024 report had only an Under 20 age-group row (p. 8). What is new is the report section, not crimes against minors. |
+| changed-21 | added-3 | Charity is a crime type in 2025, and Crimes Against Children is listed as a descriptor | The 2025 crime-type tables list Charity as a crime type (p. 7: 662 complaints; p. 8: $7,907,609 in losses; defined in Appendix B, p. 59). A Charity crime type was not found by text match in the 2024 report. Crimes Against Children appears in both editions and moves from a crime type in 2024 to a descriptor in 2025. What is new is the Charity crime type in the report, not charity fraud itself. |
+| changed-20 | added-4 | Industry Alerts appear as a distinct appendix in 2025 | The 2025 report adds "Appendix E: Industry Alerts Published in 2025" (p. 65, continued on p. 66). The 2024 report had "Appendix E: Educational Materials Published" (p. 47) instead. What is new is the distinct appendix, not the alerts themselves. |
+
+The four findings now sit at the end of the page's findings list, in that order, and render in the Added
+section. Because the structural grouping on the page applies to the Changed section only, each Added item
+shows its own "Structural change" tag.
+
+Coverage rows updated (the coverage table does not display row notes):
+
+- "AI and AI-related fraud": `structural` / changed-16 becomes `added` / added-1.
+- "Complainants under 20 / 17 or younger": `structural` / changed-17 becomes `added` / added-2.
+- "Crime-type taxonomy: Charity and Crimes Against Children" and "Charity": `structural` / changed-21 become `added` / added-3.
+- "Crimes against children": stays `structural`, because Crimes Against Children is present in both editions and only its classification changes; it now links to added-3.
+- "PSAs, educational materials, and industry alerts": `structural` / changed-20 becomes `added` / added-4.
+
+The page still has 21 findings: 17 in Changed (14 substantive and 3 structural) and 4 in Added (all
+structural), so 14 substantive and 7 structural overall. The coverage audit still has 49 rows, none
+reviewed. The three Top changes are unchanged and still point at substantive Changed findings.
+
+History kept here, removed from the public reviewer note: added-3 was added on Dec 19, 2026 as structural
+finding changed-21. Mike: "Add a structural finding in IC3 2024-2025 for the new 2025 Charity crime type
+and Crimes Against Children moving to a descriptor, plus coverage rows" (relayed by Product Lead).
+
+### Internal workflow notes removed from public reviewer notes
+
+`reviewerNote` renders on the page as "Reviewer note:", so internal workflow and draft notes were removed
+from it. They are kept here:
+
+- changed-1: "Provisional highlight #1 pending Mike's review."
+- changed-3: "Check with Mike whether to display both counts and losses." (the note is now omitted)
+- changed-4: "Preserve full category name." (the note is now omitted)
+- changed-5: "Confirm coding continuity with Mike. The prior S-06 label observation is merged here to avoid duplicate topic entries."
+- changed-7: "Provisional highlight #3 pending Mike's review." The C-02 caveat and the starred $149,200* calculation footnote stay.
+- changed-9: "Confirm whether the page should cite the 2025 exact single-year figure or rounded panel headline." (the note is now omitted)
+- changed-11: "This corrects an earlier pdftotext draft error that misread the 'Other' loss row ($512,146,819) as Personal Data Breach." The verification of the $1,314,923,988 figure stays.
+- changed-16 (now added-1): "Reclassified from added-1 to structural changed-16 per AGENTS.md comparative analysis protocol section 4. Reclassifies the earlier draft's 'added' block as a structural reporting-scope change under V6 rules." The recorded 2024 absence check stays.
+- changed-21 (now added-3): the Dec 19, 2026 approval sentence quoted above.
+
+Spot-check of the other draft pages:
+
+- IC3 2023-2024 (`/series/fbi-ic3/2024/`): changed-13's reviewer note said "A figure of 2,705 that an earlier draft used for this category belongs to the Overpayment row on the same page." That draft-history sentence was removed. No other workflow chatter was found there.
+- CISA 2024-2025 (`/series/cisa-yir/2025/`): one reviewer note said "Not found in the 2024 body draft"; "body draft" is now "review text". Several CISA reviewer notes say "Human review should ..." or "Human review required." These are open review questions for a person, not workflow or draft chatter, and were left as they are.
+
+Quote check, re-run on Dec 20, 2026 with `scripts/verify-quotes/verify_ic3_quotes.py`: 159 quotes across
+both IC3 pages match their cited pages, and one image-text quote is listed for a person to check.
