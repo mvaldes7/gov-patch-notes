@@ -229,7 +229,7 @@ a:hover .arrow,.btn:hover .arrow{transform:translateX(3px)}
 .block{padding:0 0 56px}
 .block-head{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;padding-bottom:14px;border-bottom:2px solid var(--ink);margin-bottom:8px}
 .block-head h2{font-size:1.625rem}
-.block-head .sub{grid-column:1/-1;margin:0;color:var(--ink-2);font-size:.9375rem;max-width:40rem}
+.block-head .sub{grid-column:1/-1;margin:0;color:var(--ink-2);font-size:.9375rem}
 .block-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:4px;font:800 1.125rem/1 var(--font-ui)}
 .block.changed .block-mark{background:var(--ochre-tint);color:#5c3a07}
 .block.added .block-mark{background:var(--green-tint);color:var(--green)}
@@ -241,7 +241,10 @@ a:hover .arrow,.btn:hover .arrow{transform:translateX(3px)}
 .item-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:10px}
 .item-top .tag{white-space:normal;max-width:100%;line-height:1.25}
 .item h3{margin-bottom:8px}
-.item .summary{color:var(--ink);max-width:40rem}
+.item .summary{color:var(--ink)}
+/* One line per edition when a summary or Top-changes text separates the years with a newline */
+.summary-line{display:block}
+.summary-line + .summary-line{margin-top:.25em}
 .item .summary.ex{color:var(--ink-2)}
 
 /* Quotes */
@@ -273,7 +276,11 @@ a:hover .arrow,.btn:hover .arrow{transform:translateX(3px)}
 .reviewer-note{margin:10px 0 0;font-size:.875rem;color:var(--ink-2)}
 .structural-group{margin-top:8px}
 .group-head{margin:28px 0 6px;padding-top:20px;border-top:2px solid var(--rule);font-size:1.125rem}
-.group-sub{margin:0 0 4px;max-width:40rem;color:var(--ink-2);font-size:.9375rem}
+.group-sub{margin:0 0 4px;color:var(--ink-2);font-size:.9375rem}
+.coverage-table .page-ref{white-space:nowrap}
+/* Let a coverage table that is wider than its column scroll inside its own box instead of widening the page */
+.table-scroll{overflow-x:auto}
+.table-scroll:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .coverage-table .sub-topic{display:block;font-weight:400;color:var(--ink-2);font-size:.8125rem}
 .open-flag{display:inline-block;margin-left:8px;padding:4px 6px;border-radius:3px;background:transparent;color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--rule-strong);font:700 .6875rem/1 var(--font-ui);letter-spacing:.06em;text-transform:uppercase}
 

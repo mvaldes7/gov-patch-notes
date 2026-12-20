@@ -1,5 +1,6 @@
 import type { ChangePage } from "@/content/types";
 import { visibleTopChanges } from "@/lib/content";
+import { SummaryLines } from "./ChangeBlocks";
 import { BlockTag, ExampleTag } from "./Tags";
 
 /**
@@ -25,7 +26,7 @@ export function ExecutiveSummary({ page }: { page: ChangePage }) {
                 <BlockTag block={t.kind} />
               </div>
               <h3>{t.title}</h3>
-              <p>{t.text}</p>
+              <p><SummaryLines text={t.text} /></p>
               <a className="go" href={`#${t.anchor}`}>
                 See the detail <span aria-hidden="true">&darr;</span>
               </a>

@@ -476,3 +476,28 @@ Spot-check of the other draft pages:
 
 Quote check, re-run on Dec 20, 2026 with `scripts/verify-quotes/verify_ic3_quotes.py`: 159 quotes across
 both IC3 pages match their cited pages, and one image-text quote is listed for a person to check.
+
+## Layout and copy cleanup (Dec 20, 2026)
+
+Mike's approvals, verbatim, Dec 20, 2026, relayed by Product Lead (card `t122s755`): "Remove max-width: 40rem on .item .summary, .block-head .sub, and .group-sub (full 880px column site-wide; leave header .lede and .exec-summary as-is)"; "Use older-to-newer order on Changed, Dropped, and Top-changes cards, and let Added findings lead with the newer edition (line 1 new, line 2 prior year)"; "Have Builder open one PR now covering M1-M3, all 5 low polish items (side-by-side quotes, strip remaining internal notes, style consistency, empty Dropped copy, coverage wrapping), and the 124a8a2f deploy log".
+
+On `/series/fbi-ic3/2025/`:
+
+- Summaries and Top-changes cards: Changed summaries and the three Top-changes cards now read 2024 first and 2025 second. Added summaries lead with 2025 on line 1 and give the 2024 baseline on line 2 (added-4 was reordered for this). Each two-edition summary is split into one line per edition. The compact "from X in 2024 to Y in 2025" summaries (changed-3, 4, 8, 9, 10, 11, 12 and 13) are rewritten as "2024: ..." and "2025: ..." lines with the same figures.
+- Side-by-side quotes: `quoteLayout: "rows"` is set on the changed findings except changed-18, and on added-1, added-2 and added-4. Findings whose quotes were stored as all 2024 quotes followed by all 2025 quotes are reordered so each row pairs the same figure (changed-2, 3, 4, 5, 7, 8, 10, 11, 12, 13, 14 and 15). changed-15 now reads: 3,020 Complaints beside 3,900 Incidents; 66% Success Rate beside 58% Success Rate; then the 2025 Attempted Theft and Frozen labels alone. changed-18 and added-3 stay stacked, because their quotes do not pair one to one.
+- Empty Dropped section: now says "No dropped topics are recorded for this comparison between the 2024 and 2025 editions."
+- Internal wording removed from public fields, kept here:
+  - changed-1 reviewer note: "(roadmap L-2)" after the publication dates. L-2 is the roadmap item for confirming publication dates, done in PR #26.
+  - changed-2 reviewer note: "(Mike, Dec 19, 2026)" after "which the FBI states in prose". Mike's Dec 19, 2026 decision: "Lead with the 2024 FBI prose figures (9% ransomware, 66% crypto) and keep 11.7%* and 145%* as starred calculation notes".
+  - changed-7 numbers note: "Note C-02 internal table discrepancy for Tech/Customer Support on 2025 pp. 45–48." is now a reader-facing caveat. C-02 is the review's source callout for the 2025 elder-fraud table inconsistencies.
+  - changed-7 reviewer note: "Source conflict C-02 verified" and "Mike decided on Dec 19, 2026: keep the disputed 2025 elder-fraud sub-table cells (C-02) out of quotes and keep the caveat on headline totals" are replaced with reader-facing wording. Mike's decision, verbatim: "Keep the disputed 2025 elder-fraud sub-table cells (C-02) out of quotes and keep the caveat on headline totals".
+  - changed-7 and changed-9 significance: "one of the three candidate highlights for the executive summary". See "Candidate executive highlights" above.
+  - added-4 significance: "individual alert contents remain open in the coverage audit".
+  - changed-15 and changed-18 reviewer notes, and added-3 reviewer note: "not ranked in Top changes". The changed-18 note held only that sentence and is removed.
+  - Finding ids in public notes and questions: changed-3 numbers note "(changed-9)", changed-9 numbers note "(changed-8)" and "(changed-3)", changed-9 question "in changed-8", changed-8 numbers note "includes changed-9", changed-19 reviewer note "changed-2 (Ransomware scale)".
+  - changed-11 reviewer note: "Verified against pypdf extraction" is now "Checked against the 2025 report tables".
+  - added-1 reviewer note: "A person should confirm." removed.
+- Style: prose now writes "percent" instead of "%" (quoted report text keeps "%"), "60 and older" instead of "60+", "versus" instead of "vs", and "$848.4 million", "$469.1 million" and "$92.5 million" instead of "$848.4M", "$469.1M" and "$92.5M". Terse or imperative significance notes are rewritten as complete reader-facing sentences. The coverage topic "Complainants aged 60+" is now "Complainants aged 60 and older".
+- The page executive summary is a headline about the 2025 edition and is unchanged apart from "60 and older".
+
+The page stays `reviewStatus: "draft"`, every coverage row stays `reviewed: false`, and there is no Our Take.

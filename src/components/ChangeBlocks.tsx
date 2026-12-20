@@ -52,9 +52,26 @@ export function quoteRows(quotes: Quote[], layout?: ChangeItem["quoteLayout"]): 
   return rows;
 }
 
+/**
+ * Splits a summary or Top-changes text into one line per edition. Content separates the years with "\n";
+ * text without a newline stays a single line, exactly as before.
+ */
+export function SummaryLines({ text }: { text: string }) {
+  return (
+    <>
+      {text.split("\n").map((line, i) => (
+        <span key={i} className="summary-line">
+          {line}
+        </span>
+      ))}
+    </>
+  );
+}
+
 function ChangeItemView({ item, previous, current }: { item: ChangeItem; previous: Edition; current: Edition }) {
   const byEdition = (side: "previous" | "current") => (side === "previous" ? previous : current);
   const structural = item.classification === "structural";
+  const quoteTone = item.block === "added" ? "added" : item.block === "dropped" ? "dropped" : undefined;
   return (
     <article className="item" id={item.id}>
       <div className="item-top">
@@ -74,7 +91,7 @@ function ChangeItemView({ item, previous, current }: { item: ChangeItem; previou
         {item.placeholder ? <ExampleTag /> : null}
       </div>
       <h3>{item.title}</h3>
-      <p className={`summary${item.placeholder ? " ex" : ""}`}>{item.summary}</p>
+      <p className={`summary${item.placeholder ? " ex" : ""}`}><SummaryLines text={item.summary} /></p>
       {item.previousAssessment || item.currentAssessment ? (
         <div className="assessments">
           {item.previousAssessment ? (
@@ -105,17 +122,17 @@ function ChangeItemView({ item, previous, current }: { item: ChangeItem; previou
           ))}
         </ul>
       ) : null}
-      {item.block === "changed" ? (
+      {item.block === "changed" || item.quoteLayout === "rows" ? (
         quoteRows(item.quotes, item.quoteLayout).map((row, r) =>
           row.length === 2 ? (
             <div className="pair" key={r}>
               {row.map((q, i) => (
-                <QuoteBlock key={`${q.side}-${i}`} quote={q} edition={byEdition(q.side)} />
+                <QuoteBlock key={`${q.side}-${i}`} quote={q} edition={byEdition(q.side)} tone={quoteTone} />
               ))}
             </div>
           ) : (
             <div key={r} style={{ marginTop: 16 }}>
-              <QuoteBlock quote={row[0]} edition={byEdition(row[0].side)} />
+              <QuoteBlock quote={row[0]} edition={byEdition(row[0].side)} tone={quoteTone} />
             </div>
           ),
         )
@@ -155,12 +172,23 @@ export function ChangeSection({
   items,
   previous,
   current,
+  reviewStatus,
 }: {
   block: ChangeBlock;
   items: ChangeItem[];
   previous: Edition;
   current: Edition;
+  /** Placeholder pages keep "Nothing entered yet."; drafted pages say what an empty section means. */
+  reviewStatus?: ChangePage["reviewStatus"];
 }) {
+  const emptyText =
+    reviewStatus === "placeholder"
+      ? "Nothing entered yet."
+      : block === "dropped"
+        ? `No dropped topics are recorded for this comparison between the ${previous.label} and ${current.label} editions.`
+        : block === "added"
+          ? `No added topics are recorded for this comparison between the ${previous.label} and ${current.label} editions.`
+          : "No changed topics are recorded for this comparison.";
   // Structural findings are an editorial or organizational change, not a change in the assessment.
   const structural = block === "changed" ? items.filter((item) => item.classification === "structural") : [];
   const main = block === "changed" ? items.filter((item) => item.classification !== "structural") : items;
@@ -174,7 +202,7 @@ export function ChangeSection({
         <p className="sub">{SUBS[block](previous.label, current.label)}</p>
       </div>
       {items.length === 0 ? (
-        <p className="caveat">Nothing entered yet.</p>
+        <p className="caveat">{emptyText}</p>
       ) : (
         <>
           {main.length === 0 ? <p className="caveat">Nothing entered yet.</p> : null}
@@ -241,6 +269,28 @@ export function pagesLabel(pages: number[] | undefined): string {
  * edition and what the comparison found. Topics with no material change are listed here rather
  * than left out, and rows a person has not checked yet are marked as open.
  */
+/**
+ * Coverage page list. Each "pp." prefix stays with its first page and each range stays whole, and a line may
+ * break only after a comma, so a trailing page number is not split from its range marker ("pp." / "8").
+ */
+function PageRefs({ pages }: { pages: number[] | undefined }) {
+  const label = pagesLabel(pages);
+  if (!pages || pages.length === 0) return <>{label}</>;
+  const prefix = label.startsWith("pp. ") ? "pp. " : "p. ";
+  const parts = label.replace(/^pp?\. /, "").split(", ");
+  return (
+    <>
+      {parts.map((part, i) => (
+        <span key={i} className="page-ref">
+          {i === 0 ? prefix : ""}
+          {part}
+          {i < parts.length - 1 ? ", " : ""}
+        </span>
+      ))}
+    </>
+  );
+}
+
 export function CoverageSection({ page, previous, current }: { page: ChangePage; previous: Edition; current: Edition }) {
   const rows = page.coverage ?? [];
   if (rows.length === 0) return null;
@@ -256,7 +306,8 @@ export function CoverageSection({ page, previous, current }: { page: ChangePage;
           material change are listed here instead of being left out.
         </p>
       </div>
-      <div className="table-scroll">
+      {/* Focusable so keyboard users can scroll the table when it is wider than its column. */}
+      <div className="table-scroll" role="region" aria-label={`Topic coverage for the ${previous.label} and ${current.label} editions`} tabIndex={0}>
         <table className="cmp coverage-table">
           <caption className="sr-only">
             Topic coverage for the {previous.label} and {current.label} editions
@@ -276,8 +327,12 @@ export function CoverageSection({ page, previous, current }: { page: ChangePage;
                   {row.topic}
                   {row.subtopic ? <span className="sub-topic">{row.subtopic}</span> : null}
                 </th>
-                <td data-label={previous.label}>{pagesLabel(row.previousPages)}</td>
-                <td data-label={current.label}>{pagesLabel(row.currentPages)}</td>
+                <td data-label={previous.label}>
+                  <PageRefs pages={row.previousPages} />
+                </td>
+                <td data-label={current.label}>
+                  <PageRefs pages={row.currentPages} />
+                </td>
                 <td data-label="Result">
                   {row.result === "changed" || row.result === "added" || row.result === "dropped" ? (
                     <BlockTag block={row.result}>{COVERAGE_LABELS[row.result]}</BlockTag>

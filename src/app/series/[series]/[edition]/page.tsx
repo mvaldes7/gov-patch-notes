@@ -202,9 +202,9 @@ export default async function EditionPage({ params }: Props) {
         <div className="cp-layout">
           <OnThisPage entries={toc} />
           <div>
-            <ChangeSection block="changed" items={changed} previous={prev} current={e} />
-            <ChangeSection block="added" items={added} previous={prev} current={e} />
-            <ChangeSection block="dropped" items={dropped} previous={prev} current={e} />
+            <ChangeSection block="changed" items={changed} previous={prev} current={e} reviewStatus={page.reviewStatus} />
+            <ChangeSection block="added" items={added} previous={prev} current={e} reviewStatus={page.reviewStatus} />
+            <ChangeSection block="dropped" items={dropped} previous={prev} current={e} reviewStatus={page.reviewStatus} />
             <ImpactsSection items={page.stated} current={e} />
             <CoverageSection page={page} previous={prev} current={e} />
 
