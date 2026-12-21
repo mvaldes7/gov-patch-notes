@@ -7,6 +7,7 @@ const LINKS = [
   { href: "/", label: "Series", match: (p: string) => p === "/" || p.startsWith("/series") },
   { href: "/themes/", label: "Themes", match: (p: string) => p.startsWith("/themes") },
   { href: "/methodology/", label: "Method", match: (p: string) => p.startsWith("/methodology") },
+  { href: "/contact/", label: "Contact", match: (p: string) => p.startsWith("/contact") },
 ];
 
 export function NavLinks() {

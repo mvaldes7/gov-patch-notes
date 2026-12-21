@@ -78,6 +78,9 @@ export function SiteFooter() {
               <li>
                 <Link href="/methodology/">Method and limits</Link>
               </li>
+              <li>
+                <Link href="/contact/">Contact</Link>
+              </li>
             </ul>
           </div>
         </div>

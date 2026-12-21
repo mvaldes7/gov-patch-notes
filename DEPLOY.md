@@ -43,6 +43,14 @@ The free Pages project `gov-patch-notes` is live. There is no custom domain, no 
 | Dec 20, 2026, 11:32 AM PT | `9ea00d71-3571-4e97-91ff-611128e54fd3` | https://9ea00d71.gov-patch-notes.pages.dev | `607fdf8f57f179f861a1a2d6072ab0069bf0e961` | `66099a60-771d-484d-b70d-8f328db8d8b1` | Not recorded in the repo (PR #29); previous production |
 | Dec 20, 2026, 11:50 AM PT | `124a8a2f-c64c-4f12-94a8-ceafa7c9e068` | https://124a8a2f.gov-patch-notes.pages.dev | `4ce270ce36f0fc99a5a1831f4bdb8b0c51dbe73f` | `9ea00d71-3571-4e97-91ff-611128e54fd3` | Not recorded in the repo (PR #30); current production |
 
+## Contact form access key (V2-13)
+
+The `/contact/` page sends recommendations and feedback through the Web3Forms free tier, which forwards them to the configured Web3Forms destination. The destination email is hidden from visitors.
+
+- The form reads `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` at build time. `NEXT_PUBLIC_` values are written into the static files, so the key is visible to anyone who reads the site's JavaScript; that is how Web3Forms client-side forms work. Do not commit the key or any `.env` file (`.gitignore` ignores `.env*`).
+- If the variable is unset when `pnpm build` runs, as in CI and local builds today, `/contact/` still builds and shows "Form submission is not configured in this build." and sends nothing.
+- Setting the key for a production build, or changing the Web3Forms destination, is an environment change and needs Mike's OK, like any deploy.
+
 ## Every deploy needs Mike's OK
 
 Each production (or preview) deploy needs **Mike's own OK**, and one OK covers exactly one deploy. Do not deploy because CI is green, because a PR merged, or because verification found a bug. Report and wait. Do not create temporary or workaround resources (gists, preview deployments, buckets, extra branches). If a deploy is blocked, stop and report.
