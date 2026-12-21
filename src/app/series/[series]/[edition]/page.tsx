@@ -18,6 +18,7 @@ import {
   itemsOf,
 } from "@/lib/content";
 import { primarySource } from "@/components/QuoteBlock";
+import { contactLinkFor } from "@/lib/contact";
 
 export const dynamicParams = false;
 
@@ -109,6 +110,9 @@ export default async function EditionPage({ params }: Props) {
             <div className="section-head">
               <h2 id="next-h">Compare with the next edition</h2>
             </div>
+            <p className="issue-link">
+              <Link href={contactLinkFor(`/series/${s.id}/${e.label}/`)}>Spot an issue or suggest a report?</Link>
+            </p>
             <p>
               <Link className="btn ghost" href={`/series/${s.id}/`}>
                 Back to {s.shortTitle}
@@ -249,6 +253,9 @@ export default async function EditionPage({ params }: Props) {
                   </ul>
                 </div>
               </div>
+              <p className="issue-link">
+                <Link href={contactLinkFor(`/series/${s.id}/${e.label}/`)}>Spot an issue or suggest a report?</Link>
+              </p>
               <div className="pn">
                 <Link href={`/series/${s.id}/`}>
                   <small>Back to series</small>
