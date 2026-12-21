@@ -105,7 +105,7 @@ describe("sample corpus", () => {
     expect(ic3_2024.changes.length).toBeGreaterThan(0);
     expect(ic3_2025.reviewStatus).toBe("draft");
     expect(ic3_2025.changes.length).toBeGreaterThan(0);
-    expect(cisa.reviewStatus).toBe("draft");
+    expect(cisa.reviewStatus).toBe("reviewed");
     expect(cisa.changes.length).toBeGreaterThan(0);
     for (const page of [ata, ic3_2024, ic3_2025, cisa]) {
       for (const item of page.changes) {
@@ -130,9 +130,12 @@ describe("sample corpus", () => {
     expect(ic3_2025.stated[0].placeholder).toBe(false);
     expect(ic3_2025.stated[0].quote?.page).toBeGreaterThan(0);
     expect(ic3_2025.stated[0].reading).toBeNull();
-    expect(cisa.stated).toHaveLength(1);
-    expect(cisa.stated[0].placeholder).toBe(false);
-    expect(cisa.stated[0].quote?.section).toBeTruthy();
+    // impacts-1 has no approved Our Take; impacts-2 to impacts-5 carry Mike's four approved CISA Our Takes (Dec 20, 2026).
+    expect(cisa.stated).toHaveLength(5);
+    for (const item of cisa.stated) {
+      expect(item.placeholder).toBe(false);
+      expect(item.quote?.section).toBeTruthy();
+    }
     expect(cisa.stated[0].reading).toBeNull();
 
     for (const p of corpus.changePages.filter((page) => page !== ata && page !== ic3_2024 && page !== ic3_2025 && page !== cisa)) {
@@ -1139,7 +1142,7 @@ describe("validateCorpus: overlap, reviewed pages and placeholders (Architect RE
   });
 
   it("does not require draft findings on a draft page to be reviewed", () => {
-    for (const id of ["fbi-ic3-2024", "fbi-ic3-2025", "cisa-yir-2025"]) {
+    for (const id of ["fbi-ic3-2024", "fbi-ic3-2025"]) {
       const page = getChangePage(id)!;
       expect(page.reviewStatus).toBe("draft");
       for (const item of page.changes) expect(item.findingStatus).toBe("draft");
@@ -1165,14 +1168,10 @@ describe("validateCorpus: overlap, reviewed pages and placeholders (Architect RE
 describe("CISA Year in Review 2024 to 2025 draft (QA fixes and Mike's Dec 19, 2026 decisions)", () => {
   const page = getChangePage("cisa-yir-2025")!;
 
-  it("has 18 draft findings: 11 changed, 4 added and 3 dropped; 11 substantive and 7 structural", () => {
-    const count = (block: string) => page.changes.filter((c) => c.block === block).length;
-    expect(page.changes).toHaveLength(18);
-    expect(count("changed")).toBe(11);
-    expect(count("added")).toBe(4);
-    expect(count("dropped")).toBe(3);
-    expect(page.changes.filter((c) => c.classification === "substantive")).toHaveLength(11);
-    expect(page.changes.filter((c) => c.classification === "structural")).toHaveLength(7);
+  it("had 18 draft findings before Mike's Dec 20, 2026 review removed changed-1 and changed-6", () => {
+    // After the Dec 20, 2026 review the page has 16 findings; see the reviewed-page tests below.
+    expect(page.changes.map((c) => c.id)).not.toContain("changed-1");
+    expect(page.changes.map((c) => c.id)).not.toContain("changed-6");
   });
 
   it("keeps CISA Live! in the coverage audit only, with no standalone dropped-3 finding", () => {
@@ -1181,7 +1180,7 @@ describe("CISA Year in Review 2024 to 2025 draft (QA fixes and Mike's Dec 19, 20
     expect(row).toBeDefined();
     expect(row.itemId).toBeUndefined();
     expect(row.note).toContain("Coverage audit only");
-    expect(row.reviewed).toBe(false);
+    expect(row.reviewed).toBe(true);
   });
 
   it("keeps added-4 as an Added substantive finding", () => {
@@ -1200,7 +1199,7 @@ describe("CISA Year in Review 2024 to 2025 draft (QA fixes and Mike's Dec 19, 20
     for (const topic of ["Target Rich, Cyber Poor Outreach", "Reducing Risk Together", "CIRCIA"]) {
       const row = (page.coverage ?? []).find((r) => r.topic === topic);
       expect(row, topic).toBeDefined();
-      expect(row!.reviewed).toBe(false);
+      expect(row!.reviewed).toBe(true);
       expect(row!.note).toContain("not found by text match");
     }
     expect(page.coverage).toHaveLength(22);
@@ -1214,8 +1213,7 @@ describe("CISA Year in Review 2024 to 2025 draft (QA fixes and Mike's Dec 19, 20
     expect(text).not.toContain("does not have a matching nation-state section");
     expect(text).not.toContain("does not do in a matching section");
     expect(text).not.toContain("No matching 2025 AI heading found");
-    expect(page.reviewStatus).toBe("draft");
-    expect(page.stated.every((s) => s.reading === null)).toBe(true);
+    expect(page.reviewStatus).toBe("reviewed");
   });
 });
 
@@ -1684,6 +1682,106 @@ describe("IC3 layout and copy cleanup (Dec 20, 2026)", () => {
       expect(page.reviewStatus).toBe("draft");
       for (const r of page.coverage ?? []) expect(r.reviewed).toBe(false);
       expect(page.stated.every((s) => s.reading === null)).toBe(true);
+    }
+  });
+});
+
+describe("CISA Year in Review 2024 to 2025 reviewed (Mike's Dec 20, 2026 human review)", () => {
+  const page = getChangePage("cisa-yir-2025")!;
+  const find = (id: string) => page.changes.find((c) => c.id === id)!;
+  const row = (topic: string) => (page.coverage ?? []).find((r) => r.topic === topic)!;
+
+  it("is reviewed, with every finding and all 22 coverage rows reviewed", () => {
+    expect(page.reviewStatus).toBe("reviewed");
+    expect(page.changes).toHaveLength(16);
+    const count = (block: string) => page.changes.filter((c) => c.block === block).length;
+    expect([count("changed"), count("added"), count("dropped")]).toEqual([9, 4, 3]);
+    expect(page.changes.filter((c) => c.classification === "substantive")).toHaveLength(10);
+    expect(page.changes.filter((c) => c.classification === "structural")).toHaveLength(6);
+    for (const c of page.changes) expect(c.findingStatus, c.id).toBe("reviewed");
+    expect(page.coverage).toHaveLength(22);
+    for (const r of page.coverage ?? []) expect(r.reviewed, r.topic).toBe(true);
+    expect(validateCorpus(corpus)).toEqual([]);
+  });
+
+  it("keeps the heading shift as a note after removing changed-1, with no dangling reference", () => {
+    expect(page.summary).toContain("mission outcomes");
+    expect(page.summary).toContain("program areas");
+    const r = row("Report structure");
+    expect(r.result).toBe("structural");
+    expect(r.itemId ?? null).toBeNull();
+    expect(r.note).toContain("program-area headings");
+    expect(r.note).toContain("mission-outcome headings");
+  });
+
+  it("keeps the exercises row as not compared after removing changed-6", () => {
+    const r = row("Exercises");
+    expect(r.result).toBe("not-applicable");
+    expect(r.itemId ?? null).toBeNull();
+    expect(r.note).toContain("unrelated scopes");
+    expect(r.note).toContain("not compared as a change");
+    expect(JSON.stringify(page)).not.toContain("changed-6");
+    expect(find("dropped-2").change).toContain("not compared as a change");
+  });
+
+  it("describes the malicious-connection figures as independent scopes", () => {
+    const c = find("changed-4");
+    expect(c.summary).toContain("independent scopes");
+    expect(c.change).toContain("independent scopes");
+    expect(c.change).toContain("1.26 billion");
+    expect(c.change).toContain("2.62 billion");
+    expect(c.change).toContain("371 million");
+    expect(c.change).not.toContain("larger federal-network figure");
+  });
+
+  it("cites the changed-12 October 29 quote by its subheading", () => {
+    const q = find("changed-12").quotes.find((x) => x.text?.startsWith("On October 29"))!;
+    expect(q.section).toBe("Forging Global Alliances — CISA's First International Strategic Plan");
+  });
+
+  it("expands the impacts-1 quote to the Emergency Directive 25-03 sentences", () => {
+    expect(page.stated[0].quote?.text).toBe(
+      "In response, CISA issued Emergency Directive 25-03, which required federal agencies to identify, analyze, and mitigate potential compromises immediately. As a result, 93% of more than 7,000 in-scope devices across 53 federal agencies were patched or disconnected within 54 days.",
+    );
+    expect(page.stated[0].reading).toBeNull();
+  });
+
+  it("publishes Mike's four approved CISA Our Takes", () => {
+    const expected: [string, string][] = [
+      ["impacts-2", "From broad mission language to concrete field output."],
+      ["impacts-3", "From naming adversaries to showing an operational response."],
+      ["impacts-4", "The most conspicuous omission between the two editions."],
+      ["impacts-5", "A key early-warning metric disappears without replacement."],
+    ];
+    expect(page.stated.map((s) => s.id)).toEqual(["impacts-1", ...expected.map(([id]) => id)]);
+    for (const [id, start] of expected) {
+      const item = page.stated.find((s) => s.id === id)!;
+      expect(item.reading, id).toMatchObject({ approved: true, approvedBy: "Mike Valdes", approvedOn: "2026-12-20" });
+      expect(item.reading!.text.startsWith(start), id).toBe(true);
+      expect(publishableReading(item.reading), id).not.toBeNull();
+    }
+    const previous = editions.find((e) => e.id === "cisa-yir-2025")!;
+    const html = renderToStaticMarkup(<ImpactsSection items={page.stated} current={previous} />);
+    expect(html.split("Approved by Mike Valdes").length - 1).toBe(4);
+    expect(html).toContain("2026-12-20");
+  });
+
+  it("keeps stale human-review prompts and internal attributions out of public CISA fields", () => {
+    const stale = /Human review|human review|A person should|\(Mike,|Confirm whether|Confirm how|Confirm the/;
+    for (const c of page.changes) {
+      for (const t of [c.title, c.summary, c.previousAssessment, c.currentAssessment, c.change, c.significance, c.numericNote, c.reviewerNote, c.question]) {
+        expect(t ?? "", c.id).not.toMatch(stale);
+      }
+    }
+    for (const r of page.coverage ?? []) expect(r.note ?? "", r.topic).not.toMatch(stale);
+  });
+
+  it("leaves both IC3 pages draft, unreviewed and without an Our Take", () => {
+    for (const id of ["fbi-ic3-2024", "fbi-ic3-2025"]) {
+      const p = getChangePage(id)!;
+      expect(p.reviewStatus, id).toBe("draft");
+      for (const r of p.coverage ?? []) expect(r.reviewed, id + " " + r.topic).toBe(false);
+      expect(p.stated.every((s) => s.reading === null), id).toBe(true);
     }
   });
 });

@@ -53,8 +53,8 @@ test("home lists the four series, the legend and the independence strip", async 
   await expect(page.getByRole("complementary", { name: "How to read a change page" })).toBeVisible();
   await expect(page.getByText("Independent project. Not affiliated with, or endorsed by, any U.S. government agency.")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Cyber threat picture" })).toBeVisible();
-  await expect(page.locator(".row").getByText("Draft", { exact: true })).toHaveCount(2);
-  await expect(page.locator(".row").getByText("Reviewed", { exact: true })).toHaveCount(1);
+  await expect(page.locator(".row").getByText("Draft", { exact: true })).toHaveCount(1);
+  await expect(page.locator(".row").getByText("Reviewed", { exact: true })).toHaveCount(2);
   await expect(page.locator(".row").getByText("Example", { exact: true })).toHaveCount(1);
 });
 
@@ -147,7 +147,9 @@ test("the quote-check line says Done only on reviewed pages", async ({ page }) =
   const line = page.locator("li", { hasText: "Every quote checked against its source section:" });
   await page.goto("/series/odni-ata/2026/");
   await expect(line).toContainText("Done");
-  for (const path of ["/series/fbi-ic3/2024/", "/series/fbi-ic3/2025/", "/series/cisa-yir/2025/"]) {
+  await page.goto("/series/cisa-yir/2025/");
+  await expect(line).toContainText("Done");
+  for (const path of ["/series/fbi-ic3/2024/", "/series/fbi-ic3/2025/"]) {
     await page.goto(path);
     await expect(line).toContainText("Not yet done: this page is a draft");
     await expect(line.getByText("Done", { exact: true })).toHaveCount(0);
@@ -433,4 +435,27 @@ test.describe("fonts and motion", () => {
     await page.goto("/");
     expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe("rgb(234, 232, 222)");
   });
+});
+
+test("CISA 2024 to 2025 page is reviewed and shows its four approved Our Takes", async ({ page }) => {
+  await page.goto("/series/cisa-yir/2025/");
+  const line = page.locator("li", { hasText: "Every quote checked against its source section:" });
+  await expect(line).toContainText("Done");
+  const impacts = page.locator("#impacts");
+  await expect(impacts.getByText("Approved by Mike Valdes")).toHaveCount(4);
+  for (const text of [
+    "From broad mission language to concrete field output.",
+    "From naming adversaries to showing an operational response.",
+    "The most conspicuous omission between the two editions.",
+    "A key early-warning metric disappears without replacement.",
+  ]) {
+    await expect(impacts.getByText(text)).toBeVisible();
+  }
+  await expect(impacts.getByText("In response, CISA issued Emergency Directive 25-03")).toBeVisible();
+  await expect(page.locator("#changed-1")).toHaveCount(0);
+  await expect(page.locator("#changed-6")).toHaveCount(0);
+  await expect(page.locator("#changed-4")).toBeVisible();
+  const body = await page.locator("body").innerText();
+  expect(body).not.toMatch(/Human review|human review remains open/);
+  for (const text of unapprovedReadingTexts) await expect(page.getByText(text)).toHaveCount(0);
 });

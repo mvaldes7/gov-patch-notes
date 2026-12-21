@@ -3,9 +3,11 @@
 Internal review output for the change page at `/series/cisa-yir/2025/` (roadmap M2-3, V6-13).
 This file carries the work behind the draft page.
 
-Status: the page is **draft**. Every finding and coverage row is unapproved (`reviewed: false`).
-No quote, finding, section match or absence claim has been checked by a person, no Our Take is
-drafted or approved, and nothing on this page is authorized for deployment by this review.
+Status: the page is **reviewed** (Mike's human review, Dec 20, 2026; see "Mike's human review (Dec 20,
+2026)" at the end of this file). Every finding is `findingStatus: "reviewed"` and all 22 coverage rows are
+`reviewed: true`. Four Our Takes are approved by Mike Valdes on Dec 20, 2026. The sections below record the
+draft history before that review. Marking the page reviewed does not authorize a deployment; every deploy
+needs Mike's own OK.
 
 ## What was reviewed
 
@@ -300,3 +302,41 @@ Our Take.
    the report? **Decided Dec 19, 2026:** "Keep added-4 (CISANet / CDM Dashboard-as-a-Service) as Added (substantive) with its existing caveat".
 8. The page has 11 substantive findings, short of the protocol's 12-finding target. Is that
    acceptable for this pair? **Decided Dec 19, 2026:** "Accept 11 substantive findings as valid without padding to 12".
+
+## Mike's human review (Dec 20, 2026)
+
+Mike completed the human review of the CISA Year in Review 2024-2025 page. His approvals, verbatim,
+Dec 20, 2026, relayed by Product Lead:
+
+- "Approve all 5 CISA finding edits (drop changed-1 and changed-6, tighten changed-4, keep changed-12 with subheading, expand impacts-1) and mark CISA 2024-2025 reviewed once applied"
+- "Approve CISA Our Take 1 (changed-10 Community resilience)"
+- "Approve CISA Our Take 2 (changed-11 Nation-state threats)"
+- "Approve CISA Our Take 3 (dropped-2 Election security)"
+- "Approve CISA Our Take 4 (dropped-1 Ransomware)"
+
+Finding edits applied:
+
+1. changed-1 (report structure) is removed as a standalone finding. The page summary still says the 2025 review is organized around mission outcomes and the 2024 review around program areas, and the Report structure coverage row records the heading shift from program-area headings to mission-outcome headings. The row no longer points at a finding.
+2. changed-6 (exercises) is removed as a Changed finding. The Exercises coverage row is now `not-applicable` with no finding, and notes that the 2024 election-specific trainings and the 2025 combined cyber and physical security exercises use unrelated scopes and are not compared as a change. The dropped-2 text that pointed at changed-6 now says the same.
+3. changed-4 (malicious connections) is tightened. Its title, summary, change text and Top changes block now say the two editions report independent scopes: 1.26 billion protective-DNS blocks for federal agencies in 2024, and 2.62 billion on federal civilian networks plus 371 million within critical infrastructure in 2025. The earlier wording ("shifts scope", "gives a larger federal-network figure") is gone.
+4. changed-12 is kept. The 2024 October 29 quote is now cited by its subheading, "Forging Global Alliances — CISA's First International Strategic Plan".
+5. impacts-1 now quotes both 2025 sentences: "In response, CISA issued Emergency Directive 25-03, which required federal agencies to identify, analyze, and mitigate potential compromises immediately. As a result, 93% of more than 7,000 in-scope devices across 53 federal agencies were patched or disconnected within 54 days." Checked against the Dec 16, 2026 snapshot and the live 2025 page (Dec 20, 2026); see `cisa-2024-2025-quote-check.txt`.
+
+Counts after the review: 16 findings, **9 Changed, 4 Added, 3 Dropped**; 10 substantive and 6 structural. 41 published quotes, all exact. 22 coverage rows, all `reviewed: true`. Five stated items: impacts-1 (no Our Take) and impacts-2 to impacts-5 (the four approved Our Takes).
+
+Reviewed status: the page is `reviewStatus: "reviewed"`, every finding is `findingStatus: "reviewed"`, and all 22 coverage rows are `reviewed: true`, matching ODNI ATA 2025-2026.
+
+Stale review prompts: reviewer notes and coverage notes that still asked for human review ("Human review should ...", "Human review required.", "A person should ...", "Confirm whether ...") were rewritten as reader-facing notes that describe what the two editions show. The internal attribution "(Mike, Dec 19, 2026: ...)" was removed from the public CISA Goes Live coverage row note; the decision stays recorded in this file.
+
+Approved Our Takes (Impacts and risks section, `approved: true`, `approvedBy: "Mike Valdes"`, `approvedOn: "2026-12-20"`):
+
+| Stated item | Topic (finding) | Kind | Source quote |
+|---|---|---|---|
+| impacts-2 | Community resilience (changed-10) | Impact | 2025, Securing America: "CISA delivered 1,057 counter-improvised explosive device and risk mitigation training courses to more than 25,000 participants" |
+| impacts-3 | Nation-state threats (changed-11) | Impact | 2025, Real World Response: Ready When You Need Us: "CISA led efforts to reduce risks of disruption and espionage to U.S. government networks during Operation THUNDERSTRUCK, a global nation-state adversary campaign targeting Cisco ASA devices." |
+| impacts-4 | Election security (dropped-2) | Risk | 2024, Election Security: "Since January 2023, CISA conducted over 700 cyber assessments and nearly 1300 physical security assessments for election stakeholders across the country." |
+| impacts-5 | Ransomware (dropped-1) | Risk | 2024, Cybersecurity: "CISA has conducted 3,368 Pre-Ransomware Notifications since the inception of the initiative 2 years ago, with 2,131 conducted this year as of November 2024." |
+
+The Our Take texts are Mike's approved wording, stored unchanged in the `reading` field of each stated item.
+
+The IC3 2023-2024 and IC3 2024-2025 pages are not part of this review and stay `reviewStatus: "draft"`, with every coverage row `reviewed: false` and no Our Take.
