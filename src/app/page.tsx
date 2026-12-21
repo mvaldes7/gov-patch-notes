@@ -63,7 +63,7 @@ export default function HomePage() {
               </li>
               <li>
                 <Tag tone="teal">Impacts &amp; risks</Tag>
-                <span>What the report says, then Our Take, approved by a named person.</span>
+                <span>What the report says, then Our Take, approved by the team.</span>
               </li>
             </ul>
           </aside>
@@ -165,10 +165,10 @@ export default function HomePage() {
               <p>Every claim carries an exact quote and a page number that opens the PDF. No quote, no claim.</p>
             </li>
             <li>
-              <h3>A person approves Our Take</h3>
+              <h3>The team approves Our Take</h3>
               <p>
-                Impacts and risks have two parts: what the report says, and Our Take. Our Take is hidden until a
-                named reviewer approves it.
+                Impacts and risks have two parts: what the report says, and Our Take. Our Take is hidden until the
+                team approves it.
               </p>
             </li>
           </ol>

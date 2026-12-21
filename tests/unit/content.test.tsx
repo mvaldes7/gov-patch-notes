@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { runContentCheck } from "../../scripts/check-content";
 import { ExecutiveSummary } from "@/components/ExecutiveSummary";
-import { ChangeSection, CoverageSection, ImpactsSection, pagesLabel, quoteRows } from "@/components/ChangeBlocks";
+import { ChangeSection, CoverageSection, ImpactsSection, formatApprovalDate, pagesLabel, quoteRows } from "@/components/ChangeBlocks";
 import { editions, series } from "@/content/sample";
 import type { ChangeItem, ChangePage, Corpus, CoverageEntry, Reading, StatedItem, TopChange } from "@/content/types";
 import {
@@ -130,13 +130,13 @@ describe("sample corpus", () => {
     expect(ic3_2025.stated[0].placeholder).toBe(false);
     expect(ic3_2025.stated[0].quote?.page).toBeGreaterThan(0);
     expect(ic3_2025.stated[0].reading).toBeNull();
-    // impacts-1 has no approved Our Take; impacts-2 to impacts-5 carry Mike's four approved CISA Our Takes (Dec 20, 2026).
+    // impacts-1 to impacts-5 carry the team's approved CISA Our Takes (Dec 20, 2026).
     expect(cisa.stated).toHaveLength(5);
     for (const item of cisa.stated) {
       expect(item.placeholder).toBe(false);
       expect(item.quote?.section).toBeTruthy();
     }
-    expect(cisa.stated[0].reading).toBeNull();
+    expect(cisa.stated[0].reading).toMatchObject({ approved: true, approvedBy: "Team", approvedOn: "2026-12-20" });
 
     for (const p of corpus.changePages.filter((page) => page !== ata && page !== ic3_2024 && page !== ic3_2025 && page !== cisa)) {
       expect(p.reviewStatus).toBe("placeholder");
@@ -351,11 +351,11 @@ describe("Our Take approval gate", () => {
     expect(hasPendingReading(null)).toBe(false);
   });
 
-  it("ships approved readings only from a labeled example reviewer, never a real name", () => {
+  it("ships approved readings only from a labeled example reviewer or the team, never a real name", () => {
     const readings = corpus.changePages.flatMap((p) => p.stated.map((s) => s.reading)).filter((r): r is Reading => r !== null);
     const approved = readings.filter((r) => r.approved);
-    for (const r of approved) expect(["[Example reviewer]", "Mike Valdes"]).toContain(r.approvedBy);
-    for (const r of approved.filter((x) => x.approvedBy === "Mike Valdes")) expect(r.approvedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    for (const r of approved) expect(["[Example reviewer]", "Team"]).toContain(r.approvedBy);
+    for (const r of approved.filter((x) => x.approvedBy === "Team")) expect(r.approvedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 
   it("publishes an Our Take only when it carries Mike's approval", () => {
@@ -432,7 +432,10 @@ describe("impacts and risks card", () => {
     expect(out).toContain("In 2026, biotechnology has been broadened and placed in the WMD section");
     expect(out).not.toContain("No Our Take yet");
     expect(out).not.toContain("Our Take awaiting approval");
-    expect(out).toContain("Approved by Mike Valdes");
+    expect(out).toContain("Approved by Team");
+    expect(out).not.toContain("Mike Valdes");
+    expect(out).toContain('<time class="num" dateTime="2026-12-11">12/11/2026</time>');
+    expect(out).not.toContain(">2026-12-11<");
   });
 
   it("renders the Changed, Added and Dropped sections from data", () => {
@@ -717,7 +720,7 @@ describe("the ATA 2025 to 2026 comparison (roadmap V6-6)", () => {
     expect(page.reviewStatus).toBe("reviewed");
     expect(page.stated.map((item) => item.id)).toEqual(["impacts-1", "impacts-2", "impacts-3", "impacts-4", "impacts-5", "impacts-6"]);
     for (const item of page.stated) {
-      expect(item.reading).toMatchObject({ approved: true, approvedBy: "Mike Valdes", approvedOn: "2026-12-11" });
+      expect(item.reading).toMatchObject({ approved: true, approvedBy: "Team", approvedOn: "2026-12-11" });
       expect(publishableReading(item.reading)).not.toBeNull();
     }
   });
@@ -1743,10 +1746,10 @@ describe("CISA Year in Review 2024 to 2025 reviewed (Mike's Dec 20, 2026 human r
     expect(page.stated[0].quote?.text).toBe(
       "In response, CISA issued Emergency Directive 25-03, which required federal agencies to identify, analyze, and mitigate potential compromises immediately. As a result, 93% of more than 7,000 in-scope devices across 53 federal agencies were patched or disconnected within 54 days.",
     );
-    expect(page.stated[0].reading).toBeNull();
+    expect(page.stated[0].reading).toMatchObject({ approved: true, approvedBy: "Team", approvedOn: "2026-12-20" });
   });
 
-  it("publishes Mike's four approved CISA Our Takes", () => {
+  it("publishes the team's five approved CISA Our Takes, including impacts-1", () => {
     const expected: [string, string][] = [
       ["impacts-2", "From broad mission language to concrete field output."],
       ["impacts-3", "From naming adversaries to showing an operational response."],
@@ -1754,16 +1757,27 @@ describe("CISA Year in Review 2024 to 2025 reviewed (Mike's Dec 20, 2026 human r
       ["impacts-5", "A key early-warning metric disappears without replacement."],
     ];
     expect(page.stated.map((s) => s.id)).toEqual(["impacts-1", ...expected.map(([id]) => id)]);
+    const impacts1 = page.stated[0];
+    expect(impacts1.reading).toEqual({
+      text: "Strong compliance on a concrete deadline, with a visible tail left unexplained. Patching or disconnecting 93% of more than 7,000 in-scope devices across 53 federal agencies in 54 days shows CISA's Emergency Directive authority can drive rapid federal remediation at scale. Still, the report does not say what happened to the remaining in-scope devices or how many were patched versus disconnected — details that matter for judging residual risk.",
+      approved: true,
+      approvedBy: "Team",
+      approvedOn: "2026-12-20",
+    });
+    expect(publishableReading(impacts1.reading)).not.toBeNull();
     for (const [id, start] of expected) {
       const item = page.stated.find((s) => s.id === id)!;
-      expect(item.reading, id).toMatchObject({ approved: true, approvedBy: "Mike Valdes", approvedOn: "2026-12-20" });
+      expect(item.reading, id).toMatchObject({ approved: true, approvedBy: "Team", approvedOn: "2026-12-20" });
       expect(item.reading!.text.startsWith(start), id).toBe(true);
       expect(publishableReading(item.reading), id).not.toBeNull();
     }
     const previous = editions.find((e) => e.id === "cisa-yir-2025")!;
     const html = renderToStaticMarkup(<ImpactsSection items={page.stated} current={previous} />);
-    expect(html.split("Approved by Mike Valdes").length - 1).toBe(4);
-    expect(html).toContain("2026-12-20");
+    expect(html.split("Approved by Team").length - 1).toBe(5);
+    expect(html).toContain("Strong compliance on a concrete deadline, with a visible tail left unexplained.");
+    expect(html).not.toContain("Mike Valdes");
+    expect(html.split('<time class="num" dateTime="2026-12-20">12/20/2026</time>').length - 1).toBe(5);
+    expect(html).not.toContain(">2026-12-20<");
   });
 
   it("keeps stale human-review prompts and internal attributions out of public CISA fields", () => {
@@ -1783,5 +1797,38 @@ describe("CISA Year in Review 2024 to 2025 reviewed (Mike's Dec 20, 2026 human r
       for (const r of p.coverage ?? []) expect(r.reviewed, id + " " + r.topic).toBe(false);
       expect(p.stated.every((s) => s.reading === null), id).toBe(true);
     }
+  });
+});
+
+describe("Approved by Team badges and American approval dates (Mike, Dec 20, 2026)", () => {
+  it("formats ISO approval dates as MM/DD/YYYY and leaves other values unchanged", () => {
+    expect(formatApprovalDate("2026-12-20")).toBe("12/20/2026");
+    expect(formatApprovalDate("2026-12-11")).toBe("12/11/2026");
+    expect(formatApprovalDate("2027-01-05")).toBe("01/05/2027");
+    expect(formatApprovalDate("[Example date]")).toBe("[Example date]");
+    expect(formatApprovalDate("")).toBe("");
+  });
+
+  it("keeps ISO YYYY-MM-DD in content, which content:check still accepts", () => {
+    for (const p of corpus.changePages) {
+      for (const item of p.stated) {
+        if (item.reading?.approved && item.reading.approvedOn && item.reading.approvedBy !== "[Example reviewer]") {
+          expect(item.reading.approvedOn, item.id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+        }
+      }
+    }
+  });
+
+  it("renders Approved by Team, never Mike Valdes, on every published Our Take", () => {
+    let badges = 0;
+    for (const p of corpus.changePages) {
+      const current = editions.find((e) => e.id === p.editionId)!;
+      const html = renderToStaticMarkup(<ImpactsSection items={p.stated} current={current} />);
+      expect(html).not.toContain("Mike Valdes");
+      expect(html).not.toContain("named reviewer");
+      expect(html).not.toMatch(/>\d{4}-\d{2}-\d{2}</);
+      badges += html.split("Approved by Team").length - 1;
+    }
+    expect(badges).toBe(11);
   });
 });

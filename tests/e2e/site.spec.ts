@@ -72,7 +72,8 @@ test("series to edition to change page", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "What the report says" }).first()).toBeVisible();
   await expect(page.getByRole("heading", { name: "Our Take" }).first()).toBeVisible();
   await expect(page.getByRole("heading", { name: /Tracker.s reading/ })).toHaveCount(0);
-  await expect(page.getByText("Approved by Mike Valdes").first()).toBeVisible();
+  await expect(page.getByText("Approved by Team").first()).toBeVisible();
+  await expect(page.getByText("12/11/2026").first()).toBeVisible();
 });
 
 test("baseline edition has no comparison", async ({ page }) => {
@@ -94,7 +95,7 @@ test("ATA page shows its approved Our Takes, and the IC3 page shows none before 
   await expect(page.getByText("Tracker\u2019s reading")).toHaveCount(0);
   await page.goto("/series/fbi-ic3/2024/");
   await expect(page.getByText("No Our Take yet").first()).toBeVisible();
-  await expect(page.getByText("Approved by Mike Valdes")).toHaveCount(0);
+  await expect(page.getByText("Approved by Team")).toHaveCount(0);
 });
 
 test("unapproved reading text is absent from the static export", () => {
@@ -300,7 +301,7 @@ test.describe("change page layout", () => {
     await expect(items.first().getByText("What the report says")).toBeVisible();
     await expect(items.first().getByText("CRQC could break the current encryption methods")).toBeVisible();
     await expect(items.first().getByRole("heading", { name: "Our Take" })).toBeVisible();
-    await expect(items.first().getByText("Approved by Mike Valdes")).toBeVisible();
+    await expect(items.first().getByText("Approved by Team")).toBeVisible();
     await expect(items.first().getByText("No Our Take yet")).toHaveCount(0);
     for (const text of unapprovedReadingTexts) await expect(items.first().getByText(text)).toHaveCount(0);
   });
@@ -437,12 +438,15 @@ test.describe("fonts and motion", () => {
   });
 });
 
-test("CISA 2024 to 2025 page is reviewed and shows its four approved Our Takes", async ({ page }) => {
+test("CISA 2024 to 2025 page is reviewed and shows its five approved Our Takes", async ({ page }) => {
   await page.goto("/series/cisa-yir/2025/");
   const line = page.locator("li", { hasText: "Every quote checked against its source section:" });
   await expect(line).toContainText("Done");
   const impacts = page.locator("#impacts");
-  await expect(impacts.getByText("Approved by Mike Valdes")).toHaveCount(4);
+  await expect(impacts.getByText("Approved by Team")).toHaveCount(5);
+  await expect(impacts.locator("#impacts-1").getByText("Strong compliance on a concrete deadline, with a visible tail left unexplained.")).toBeVisible();
+  await expect(impacts.locator("#impacts-1").getByText("Approved by Team")).toBeVisible();
+  await expect(impacts.locator("time.num", { hasText: "12/20/2026" })).toHaveCount(5);
   for (const text of [
     "From broad mission language to concrete field output.",
     "From naming adversaries to showing an operational response.",
@@ -458,4 +462,37 @@ test("CISA 2024 to 2025 page is reviewed and shows its four approved Our Takes",
   const body = await page.locator("body").innerText();
   expect(body).not.toMatch(/Human review|human review remains open/);
   for (const text of unapprovedReadingTexts) await expect(page.getByText(text)).toHaveCount(0);
+});
+
+test("approval badges say Approved by Team, show MM/DD/YYYY dates, and never show Mike Valdes", async ({ page }) => {
+  const paths = ["/", "/methodology/", "/series/odni-ata/2026/", "/series/cisa-yir/2025/", "/series/fbi-ic3/2024/", "/series/fbi-ic3/2025/", "/contact/"];
+  for (const path of paths) {
+    await page.goto(path);
+    const body = await page.locator("body").innerText();
+    expect(body, path).not.toMatch(/Mike Valdes/i);
+    expect(body, path).not.toMatch(/\bMike\b/);
+    expect(body, path).not.toMatch(/named reviewer/i);
+    await expect(page.getByText("Approved by Mike Valdes"), path).toHaveCount(0);
+  }
+  for (const [path, count, date] of [["/series/odni-ata/2026/", 6, "12/11/2026"], ["/series/cisa-yir/2025/", 5, "12/20/2026"]] as const) {
+    await page.goto(path);
+    const impacts = page.locator("#impacts");
+    await expect(impacts.getByText("Approved by Team")).toHaveCount(count);
+    await expect(impacts.locator("time.num")).toHaveCount(count);
+    for (const t of await impacts.locator("time.num").allInnerTexts()) expect(t).toBe(date);
+    await expect(impacts.getByText(/only appears after the team approves it/)).toBeVisible();
+  }
+});
+
+test("Mike Valdes and ISO approval dates are absent from the static export", () => {
+  const files = exportedFiles();
+  expect(files.length).toBeGreaterThan(10);
+  let teamBadges = 0;
+  for (const f of files) {
+    const body = readFileSync(f, "utf8");
+    expect(body, f).not.toMatch(/Mike Valdes/i);
+    expect(body, f).not.toMatch(/\bMike\b/);
+    if (f.endsWith("index.html")) teamBadges += body.split("Approved by <!-- -->Team").length - 1;
+  }
+  expect(teamBadges).toBe(11);
 });

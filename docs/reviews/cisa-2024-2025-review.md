@@ -5,7 +5,7 @@ This file carries the work behind the draft page.
 
 Status: the page is **reviewed** (Mike's human review, Dec 20, 2026; see "Mike's human review (Dec 20,
 2026)" at the end of this file). Every finding is `findingStatus: "reviewed"` and all 22 coverage rows are
-`reviewed: true`. Four Our Takes are approved by Mike Valdes on Dec 20, 2026. The sections below record the
+`reviewed: true`. Five Our Takes are approved on Dec 20, 2026 (badges read "Approved by Team"; see "CISA impacts-1 Our Take and Approved by Team badges" at the end of this file). The sections below record the
 draft history before that review. Marking the page reviewed does not authorize a deployment; every deploy
 needs Mike's own OK.
 
@@ -340,3 +340,13 @@ Approved Our Takes (Impacts and risks section, `approved: true`, `approvedBy: "M
 The Our Take texts are Mike's approved wording, stored unchanged in the `reading` field of each stated item.
 
 The IC3 2023-2024 and IC3 2024-2025 pages are not part of this review and stay `reviewStatus: "draft"`, with every coverage row `reviewed: false` and no Our Take.
+
+## CISA impacts-1 Our Take and Approved by Team badges (Dec 20, 2026)
+
+Approval, verbatim, Dec 20, 2026, relayed by Product Lead: Mike: "Approve the drafted Our Take for CISA impacts-1 (Emergency Directive 25-03), switch all badges to Approved by Team, and use MM/DD/YYYY (12/20/2026) American date format".
+
+- impacts-1 ("Emergency directives can reach patching or disconnection targets") now has an approved Our Take, `approved: true`, `approvedBy: "Team"`, `approvedOn: "2026-12-20"`, stored unchanged: "Strong compliance on a concrete deadline, with a visible tail left unexplained. Patching or disconnecting 93% of more than 7,000 in-scope devices across 53 federal agencies in 54 days shows CISA's Emergency Directive authority can drive rapid federal remediation at scale. Still, the report does not say what happened to the remaining in-scope devices or how many were patched versus disconnected — details that matter for judging residual risk."
+- The four Our Takes on impacts-2 to impacts-5 now also carry `approvedBy: "Team"`. Every published approval badge reads "Approved by Team".
+- Approval dates stay ISO in content (`2026-12-20`) and display as MM/DD/YYYY (`12/20/2026`).
+
+Approved Our Takes now: impacts-1, impacts-2, impacts-3, impacts-4 and impacts-5. The earlier line "Five stated items: impacts-1 (no Our Take) and impacts-2 to impacts-5 (the four approved Our Takes)" describes the state before this change.

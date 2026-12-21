@@ -14,6 +14,16 @@ const SUBS: Record<ChangeBlock, (prev: string, next: string) => string> = {
 
 const TITLES: Record<ChangeBlock, string> = { changed: "Changed", added: "Added", dropped: "Dropped" };
 
+/**
+ * Formats an ISO approval date (YYYY-MM-DD, as stored in content and checked by content:check)
+ * as the American MM/DD/YYYY display date, for example "2026-12-20" becomes "12/20/2026".
+ * Any other value (such as a labeled example date) is returned unchanged.
+ */
+export function formatApprovalDate(iso: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  return m ? `${m[2]}/${m[3]}/${m[1]}` : iso;
+}
+
 const CATEGORY_LABELS = { structure: "Structure", scope: "Scope", vocabulary: "Vocabulary", numbers: "Numbers" } as const;
 
 /** Plain labels for the change dimensions of the comparative analysis protocol (section 3). */
@@ -388,7 +398,9 @@ function ImpactItem({ item, current }: { item: StatedItem; current: Edition }) {
                   <CheckIcon />
                   Approved by {reading.approvedBy}
                 </span>
-                <span className="num">{reading.approvedOn}</span>
+                <time className="num" dateTime={/^\d{4}-\d{2}-\d{2}$/.test(reading.approvedOn ?? "") ? reading.approvedOn : undefined}>
+                  {formatApprovalDate(reading.approvedOn ?? "")}
+                </time>
               </div>
             </>
           ) : (
@@ -419,7 +431,7 @@ export function ImpactsSection({ items, current }: { items: StatedItem[]; curren
         <h2 id="impacts-h">Impacts and risks</h2>
         <p className="sub">
           Each item has two parts. The left side is the report&rsquo;s own words. The right side is Our Take, which
-          only appears after a named reviewer approves it.
+          only appears after the team approves it.
         </p>
       </div>
       {items.length === 0 ? <p className="caveat">Nothing entered yet.</p> : items.map((i) => <ImpactItem key={i.id} item={i} current={current} />)}

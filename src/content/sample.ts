@@ -1667,7 +1667,7 @@ const ataDraftPage: ChangePage = {
       significance:
         "The 2026 report ties the minerals to advanced weapon and computer processing technology, areas in which it says China is seeking to become a global leader. That is a technology-competition point, not a terrorism one.",
       reviewerNote:
-        "Searched pages 2 to 30 of the 2025 report (pages 1 and 31 are image-only covers) for critical mineral, cobalt, lithium, bauxite, graphite, manganese, Ebola, Mpox, infectious, spillover and spill over. None was found by text match. Disease appears twice, both on p. 14, about the origin of COVID-19. Africa appears on pp. 6 and 7 (terrorism), p. 17 (South Africa, in the BRICS group) and p. 23 (Iran's ties to African states). The 2025 contents page (p. 3) lists no Africa section. The coverage row currently says added; this finding is filed as changed because both editions assess jihadist activity in Africa, the same reasoning Mike gave for moving added-4 to changed-21. Both 2026 quotes on p. 32 have no text layer in the dni.gov copy, so they cite the Senate Select Committee copy.",
+        "Searched pages 2 to 30 of the 2025 report (pages 1 and 31 are image-only covers) for critical mineral, cobalt, lithium, bauxite, graphite, manganese, Ebola, Mpox, infectious, spillover and spill over. None was found by text match. Disease appears twice, both on p. 14, about the origin of COVID-19. Africa appears on pp. 6 and 7 (terrorism), p. 17 (South Africa, in the BRICS group) and p. 23 (Iran's ties to African states). The 2025 contents page (p. 3) lists no Africa section. The coverage row currently says added; this finding is filed as changed because both editions assess jihadist activity in Africa, the same reasoning used for moving added-4 to changed-21. Both 2026 quotes on p. 32 have no text layer in the dni.gov copy, so they cite the Senate Select Committee copy.",
       findingStatus: "reviewed",
     },
     {
@@ -1773,7 +1773,7 @@ const ataDraftPage: ChangePage = {
       reading: {
         text: "Quantum has moved from a footnote to a named threat. The 2025 report mentions quantum only once, in a list of Chinese tech priorities. The 2026 report treats it as a direct risk to the encryption that protects finance, health care and government data, even though no one has built the machine yet. We expect later editions to keep it on the list and get more specific. Anyone holding sensitive data that has to stay secret for years should start moving to quantum-resistant encryption now, not wait for a date the report itself calls unclear.",
         approved: true,
-        approvedBy: "Mike Valdes",
+        approvedBy: "Team",
         approvedOn: "2026-12-11",
       },
       placeholder: false,
@@ -1790,7 +1790,7 @@ const ataDraftPage: ChangePage = {
       reading: {
         text: "The report calls an escalatory spiral the most dangerous thing Russia poses to the U.S., and we think that is the right place to put it. The risk was already in the 2025 report, and the 2026 report says the war's continuation increases it. We expect later editions to keep it first and to name more concrete triggers, because the report already cites Russian sabotage in Europe and nuclear threats as evidence. Plan for escalation as a real possibility, not a remote one.",
         approved: true,
-        approvedBy: "Mike Valdes",
+        approvedBy: "Team",
         approvedOn: "2026-12-11",
       },
       placeholder: false,
@@ -1807,7 +1807,7 @@ const ataDraftPage: ChangePage = {
       reading: {
         text: "The most useful point here is who the risk comes from. Calls to avenge Khamenei are religious decrees, the kind of message that reaches individuals more easily than organized teams, and the same report says U.S.-based lone offenders are the most likely terrorist attack scenario in the Homeland. It also says Iran has proven capable of lethal operations against Americans and probably will try again if the current government stays in power and can rebuild, and that Tehran almost certainly will seek revenge for Khamenei's death if the regime survives. We expect this to be a standing risk in the next edition, framed around inspired individuals as well as directed plots, for as long as the regime survives. Security planning for U.S. targets should cover both.",
         approved: true,
-        approvedBy: "Mike Valdes",
+        approvedBy: "Team",
         approvedOn: "2026-12-11",
       },
       placeholder: false,
@@ -1824,7 +1824,7 @@ const ataDraftPage: ChangePage = {
       reading: {
         text: "The word that matters is \"already.\" The report states that AI has been used in recent conflicts to influence targeting and streamline decisionmaking, and calls that a significant shift in the nature of modern warfare. Next to its other AI points, that China is the most capable competitor and aims to displace the U.S. as the global AI leader by 2030, and that AI autonomy carries risks that need careful human engineering before broad deployment, we read this as the report treating AI as an operational issue, not only a competitiveness one. We expect the next edition to tie AI more closely to specific conflicts and to cyber operations, which the report already says AI could influence. Anyone building or buying AI for high-stakes decisions should expect human control to be the question they get asked.",
         approved: true,
-        approvedBy: "Mike Valdes",
+        approvedBy: "Team",
         approvedOn: "2026-12-11",
       },
       placeholder: false,
@@ -1841,7 +1841,7 @@ const ataDraftPage: ChangePage = {
       reading: {
         text: "This is the report's broadest statement on WMD threats, and it points one way: more weapons, more ways to deliver them, and less warning. The 2026 report projects the missile threats to the Homeland growing to more than 16,000 by 2035 from more than 3,000 now, says countries without WMD may choose to pursue them as global norms deteriorate, and says China and Russia are developing nuclear-capable systems meant to bypass U.S. missile defenses. We expect later editions to keep widening this section, with missile defense and arms control in the foreground. Readers should treat the direction of travel as the finding: each edition is more likely to add to this list than to shorten it.",
         approved: true,
-        approvedBy: "Mike Valdes",
+        approvedBy: "Team",
         approvedOn: "2026-12-11",
       },
       placeholder: false,
@@ -1858,7 +1858,7 @@ const ataDraftPage: ChangePage = {
       reading: {
         text: "Biotechnology has changed roles in this report. In 2025 it sat in the China profile, where the report assessed Beijing's collection of health and genetic data. In 2026, biotechnology has been broadened and placed in the WMD section, as dual-use technology, from synthetic biology to genomic editing, that could lead to novel biological threats or an accidental release of pathogens. We read that as the report treating biotechnology as a weapons-safety problem, and a hard one: it also says dual-use technologies make it harder for the Intelligence Community to collect on and detect weapons development. We expect later editions to keep biotechnology in the WMD frame and to name more specific technologies as they mature. Labs and companies working in synthetic biology or genomic editing should expect scrutiny to focus on the technology itself, not on one country.",
         approved: true,
-        approvedBy: "Mike Valdes",
+        approvedBy: "Team",
         approvedOn: "2026-12-11",
       },
       placeholder: false,
@@ -4325,7 +4325,12 @@ const cisaDraftPage: ChangePage = {
         "In response, CISA issued Emergency Directive 25-03, which required federal agencies to identify, analyze, and mitigate potential compromises immediately. As a result, 93% of more than 7,000 in-scope devices across 53 federal agencies were patched or disconnected within 54 days.",
         "Real World Response: Ready When You Need Us",
       ),
-      reading: null,
+      reading: {
+        text: "Strong compliance on a concrete deadline, with a visible tail left unexplained. Patching or disconnecting 93% of more than 7,000 in-scope devices across 53 federal agencies in 54 days shows CISA's Emergency Directive authority can drive rapid federal remediation at scale. Still, the report does not say what happened to the remaining in-scope devices or how many were patched versus disconnected — details that matter for judging residual risk.",
+        approved: true,
+        approvedBy: "Team",
+        approvedOn: "2026-12-20",
+      },
       placeholder: false,
     },
     {
@@ -4340,7 +4345,7 @@ const cisaDraftPage: ChangePage = {
       reading: {
         text: "From broad mission language to concrete field output. In 2024, CISA described regional support in general terms (\"understand and address unique risks inherent to different areas of the country\"). In 2025, it shifts to countable delivery: 1,057 counter-IED and risk-mitigation courses for more than 25,000 participants, plus named school-safety and World Cup preparations. Whether field activity grew or was simply reported differently, CISA is now choosing to show tangible operational output rather than broad intent.",
         approved: true,
-        approvedBy: "Mike Valdes",
+        approvedBy: "Team",
         approvedOn: "2026-12-20",
       },
       placeholder: false,
@@ -4357,7 +4362,7 @@ const cisaDraftPage: ChangePage = {
       reading: {
         text: "From naming adversaries to showing an operational response. The 2024 edition named China, Russia, North Korea, and Iran as persistent threats; the 2025 edition drops the named-country roll call and leads instead with an operation it ran — Operation THUNDERSTRUCK and Emergency Directive 25-03 (patching or disconnecting 93% of 7,000+ in-scope federal devices across 53 agencies within 54 days). That reframes the story around executed defense, though readers lose the year-over-year country scorecard.",
         approved: true,
-        approvedBy: "Mike Valdes",
+        approvedBy: "Team",
         approvedOn: "2026-12-20",
       },
       placeholder: false,
@@ -4374,7 +4379,7 @@ const cisaDraftPage: ChangePage = {
       reading: {
         text: "The most conspicuous omission between the two editions. Election Security opened the 2024 mission sections (700+ cyber and nearly 1,300 physical assessments since January 2023), yet neither the section nor the word \"election\" appears on the 2025 page. Even in an off-year after the 2024 presidential cycle, leaving out any continuity update means readers cannot tell from the flagship review what CISA's baseline election-infrastructure posture looks like heading into 2026.",
         approved: true,
-        approvedBy: "Mike Valdes",
+        approvedBy: "Team",
         approvedOn: "2026-12-20",
       },
       placeholder: false,
@@ -4391,7 +4396,7 @@ const cisaDraftPage: ChangePage = {
       reading: {
         text: "A key early-warning metric disappears without replacement. In 2024, CISA highlighted 3,368 cumulative Pre-Ransomware Notifications (2,131 in 2024 alone) as its headline ransomware figure. In 2025, neither the initiative nor the word \"ransomware\" appears on the main page or its linked CISA pages, leaving a blind spot on one of the highest-impact threats to U.S. organizations.",
         approved: true,
-        approvedBy: "Mike Valdes",
+        approvedBy: "Team",
         approvedOn: "2026-12-20",
       },
       placeholder: false,
