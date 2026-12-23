@@ -496,3 +496,62 @@ test("Mike Valdes and ISO approval dates are absent from the static export", () 
   }
   expect(teamBadges).toBe(11);
 });
+
+test("the static export carries the Cloudflare Pages _headers file with the security headers", () => {
+  const headers = readFileSync(join(process.cwd(), "out", "_headers"), "utf8");
+  expect(headers).toMatch(/^\/\*\s*$/m);
+  const csp = headers.match(/^\s*Content-Security-Policy:\s*(.+)$/m)?.[1] ?? "";
+  for (const directive of [
+    "default-src 'self'",
+    "script-src 'self'",
+    "connect-src 'self' https://api.web3forms.com",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+  ]) {
+    expect(csp, directive).toContain(directive);
+  }
+  expect(csp).not.toContain("'unsafe-eval'");
+  expect(headers).toMatch(/^\s*X-Frame-Options:\s*DENY\s*$/m);
+  expect(headers).toMatch(/^\s*Permissions-Policy:\s*.+$/m);
+  expect(headers).toMatch(/^\s*Strict-Transport-Security:\s*max-age=\d+/m);
+  expect(headers).toMatch(/^\s*Referrer-Policy:\s*strict-origin-when-cross-origin\s*$/m);
+  expect(headers).toMatch(/^\s*X-Content-Type-Options:\s*nosniff\s*$/m);
+  expect(headers).not.toMatch(/access[_-]?key|grokbot/i);
+});
+
+test("the static export includes the prefetch segment files for methodology and themes (M3-8)", () => {
+  for (const f of [
+    "methodology/__next._tree.txt",
+    "methodology/__next.methodology.__PAGE__.txt",
+    "methodology/index.txt",
+    "themes/__next._tree.txt",
+    "themes/__next.themes.__PAGE__.txt",
+    "themes/index.txt",
+  ]) {
+    expect(statSync(join(process.cwd(), "out", f)).size, f).toBeGreaterThan(0);
+  }
+});
+
+test("prefetching methodology and themes causes no failed or 404 requests (M3-8)", async ({ page }) => {
+  const bad: string[] = [];
+  page.on("response", (res) => {
+    if (res.status() >= 400) bad.push(`${res.status()} ${new URL(res.url()).pathname}`);
+  });
+  page.on("requestfailed", (req) => bad.push(`failed ${new URL(req.url()).pathname}`));
+  for (const path of ["/", "/themes/ransomware/", "/series/cisa-yir/2025/"]) {
+    await page.goto(path);
+    await page.waitForLoadState("networkidle");
+    const links = page.locator('a[href^="/"]');
+    for (let i = 0; i < (await links.count()); i++) {
+      try {
+        await links.nth(i).hover({ timeout: 1500 });
+      } catch {
+        // Hidden links (for example inside closed menus) cannot be hovered.
+      }
+    }
+    await page.waitForTimeout(500);
+  }
+  expect(bad.filter((b) => !b.includes("favicon.ico"))).toEqual([]);
+});
