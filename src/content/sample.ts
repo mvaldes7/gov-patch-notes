@@ -68,6 +68,8 @@ export const series: Series[] = [
     kind: "Policy statement",
     formatNote: "PDF, with page numbers",
     purpose: "The administration's statement of cyber policy. Not annual, so each new edition is an event.",
+    readerNote:
+      "The jump from the March 2023 strategy to the March 2026 strategy is expected. No new national cyber strategy was released in 2024 or 2025. Related documents did come out, such as the May 2024 Implementation Plan Version 2, but they are not strategy editions.",
     topics: ["federal-cyber-policy", "critical-infrastructure"],
     topicsArePlaceholder: true,
   },

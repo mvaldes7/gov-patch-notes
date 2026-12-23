@@ -58,6 +58,11 @@ export interface Series {
   purpose: string;
   /** Visible tag for series that are unclassified public versions of classified work. */
   classificationNote?: string;
+  /**
+   * Optional note for readers about this series only, for example why the tracked editions are years apart.
+   * Shown on the series page and on the series' comparison pages.
+   */
+  readerNote?: string;
   topics: ThemeId[];
   /** True while the topic tags are the tracker's own and have not been confirmed against the reports. */
   topicsArePlaceholder: boolean;

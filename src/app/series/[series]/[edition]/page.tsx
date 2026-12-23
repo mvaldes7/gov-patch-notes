@@ -168,6 +168,7 @@ export default async function EditionPage({ params }: Props) {
             </div>
             <EditionCard edition={e} kind="Newer edition" isNew />
           </div>
+          {s.readerNote ? <p className="gap-note series-note">{s.readerNote}</p> : null}
           <nav className="glance" aria-label="Summary of this change page">
             <a href="#changed">
               <strong>{changed.length}</strong>

@@ -465,3 +465,4 @@ table.cmp{width:100%;border-collapse:collapse;font-size:.9375rem;background:var(
 @media (max-width:1080px){.contact-layout{grid-template-columns:minmax(0,1fr);gap:32px}}
 @media (max-width:760px){.field-pair{grid-template-columns:minmax(0,1fr)}.mode-tab{flex-basis:100%;text-align:left;justify-content:flex-start;display:flex;align-items:center}.contact-layout{padding-top:28px}}
 @media (prefers-reduced-motion:reduce){.spinner{animation:none;border-top-color:rgb(255 255 255 / .4);border-right-color:#fff}}
+.series-note{text-wrap:pretty}

@@ -51,6 +51,7 @@ export default async function SeriesPage({ params }: Props) {
               Gaps are shown, not hidden. Earlier editions are not tracked yet.{" "}
               {s.id === "fbi-ic3" || s.id === "odni-ata" ? null : <ExampleTag>Example text</ExampleTag>}
             </p>
+            {s.readerNote ? <p className="gap-note series-note">{s.readerNote}</p> : null}
             <ol className="timeline">
               {newestFirst.map((e, i) => {
                 const prev = e.previousEditionId ? corpus.editions.find((x) => x.id === e.previousEditionId) : undefined;

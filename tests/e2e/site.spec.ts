@@ -573,3 +573,37 @@ test("National Cyber Strategy 2023 to 2026 draft page (V1-4 / M2-4)", async ({ p
   await expect(page.getByText("[Example")).toHaveCount(0);
   await expect(page.getByText("Approved by")).toHaveCount(0);
 });
+
+const GAP_NOTE =
+  "The jump from the March 2023 strategy to the March 2026 strategy is expected. No new national cyber strategy was released in 2024 or 2025. Related documents did come out, such as the May 2024 Implementation Plan Version 2, but they are not strategy editions.";
+
+test("the planned-gap note shows on the National cyber strategy series and comparison pages only", async ({ page }) => {
+  for (const path of ["/series/national-cyber-strategy/", "/series/national-cyber-strategy/2026/"]) {
+    await page.goto(path);
+    const note = page.locator("p.series-note");
+    await expect(note, path).toHaveCount(1);
+    await expect(note, path).toHaveText(GAP_NOTE);
+    await expect(note, path).toBeVisible();
+  }
+  // The shared gap line on the series page is unchanged.
+  await page.goto("/series/national-cyber-strategy/");
+  await expect(page.locator("p.gap-note").first()).toContainText("Gaps are shown, not hidden. Earlier editions are not tracked yet.");
+
+  const others = [
+    "/",
+    "/series/",
+    "/series/odni-ata/",
+    "/series/odni-ata/2026/",
+    "/series/fbi-ic3/",
+    "/series/fbi-ic3/2024/",
+    "/series/fbi-ic3/2025/",
+    "/series/cisa-yir/",
+    "/series/cisa-yir/2025/",
+    "/series/national-cyber-strategy/2023/",
+  ];
+  for (const path of others) {
+    await page.goto(path);
+    await expect(page.locator("p.series-note"), path).toHaveCount(0);
+    await expect(page.getByText("No new national cyber strategy was released"), path).toHaveCount(0);
+  }
+});
