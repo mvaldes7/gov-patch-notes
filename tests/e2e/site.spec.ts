@@ -53,9 +53,9 @@ test("home lists the four series, the legend and the independence strip", async 
   await expect(page.getByRole("complementary", { name: "How to read a change page" })).toBeVisible();
   await expect(page.getByText("Independent project. Not affiliated with, or endorsed by, any U.S. government agency.")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Cyber threat picture" })).toBeVisible();
-  await expect(page.locator(".row").getByText("Draft", { exact: true })).toHaveCount(1);
+  await expect(page.locator(".row").getByText("Draft", { exact: true })).toHaveCount(2);
   await expect(page.locator(".row").getByText("Reviewed", { exact: true })).toHaveCount(2);
-  await expect(page.locator(".row").getByText("Example", { exact: true })).toHaveCount(1);
+  await expect(page.locator(".row").getByText("Example", { exact: true })).toHaveCount(0);
 });
 
 test("series to edition to change page", async ({ page }) => {
@@ -150,13 +150,11 @@ test("the quote-check line says Done only on reviewed pages", async ({ page }) =
   await expect(line).toContainText("Done");
   await page.goto("/series/cisa-yir/2025/");
   await expect(line).toContainText("Done");
-  for (const path of ["/series/fbi-ic3/2024/", "/series/fbi-ic3/2025/"]) {
+  for (const path of ["/series/fbi-ic3/2024/", "/series/fbi-ic3/2025/", "/series/national-cyber-strategy/2026/"]) {
     await page.goto(path);
     await expect(line).toContainText("Not yet done: this page is a draft");
     await expect(line.getByText("Done", { exact: true })).toHaveCount(0);
   }
-  await page.goto("/series/national-cyber-strategy/2026/");
-  await expect(line).toContainText("Example, not yet done");
 });
 
 test("the methodology page says reviewed pages exist and draft pages are unreviewed", async ({ page }) => {
@@ -226,7 +224,8 @@ test.describe("executive summary", () => {
         path === "/series/odni-ata/2026/" ||
         path === "/series/fbi-ic3/2024/" ||
         path === "/series/fbi-ic3/2025/" ||
-        path === "/series/cisa-yir/2025/";
+        path === "/series/cisa-yir/2025/" ||
+        path === "/series/national-cyber-strategy/2026/";
       if (isDraft) {
         await expect(page.locator("#top-changes")).not.toContainText("[Example");
       } else {
@@ -554,4 +553,23 @@ test("prefetching methodology and themes causes no failed or 404 requests (M3-8)
     await page.waitForTimeout(500);
   }
   expect(bad.filter((b) => !b.includes("favicon.ico"))).toEqual([]);
+});
+
+test("National Cyber Strategy 2023 to 2026 draft page (V1-4 / M2-4)", async ({ page }) => {
+  await page.goto("/series/national-cyber-strategy/2026/");
+  await expect(page.locator("#top-changes").getByRole("listitem")).toHaveCount(3);
+  for (const id of ["changed-1", "changed-3", "changed-4"]) {
+    await expect(page.locator(`#top-changes a[href="#${id}"]`)).toHaveCount(1);
+  }
+  for (const id of ["changed-11", "added-4", "dropped-1", "dropped-5", "changed-12", "changed-14"]) {
+    await expect(page.locator(`#${id}`)).toHaveCount(1);
+  }
+  await expect(page.locator("#changed-3")).toContainText("image with no text layer");
+  await expect(page.locator("#changed-14")).toContainText("image with no text layer");
+  await expect(page.locator("#dropped-1")).toContainText("not found by text match");
+  await expect(page.locator("#coverage")).toContainText("Threat intelligence sharing, victim notification and U.S. infrastructure abuse");
+  await expect(page.locator("#coverage tbody tr", { hasText: "Threat intelligence sharing, victim notification and U.S. infrastructure abuse" })).toContainText("Not found");
+  await expect(page.locator("#impacts .item")).toHaveCount(0);
+  await expect(page.getByText("[Example")).toHaveCount(0);
+  await expect(page.getByText("Approved by")).toHaveCount(0);
 });

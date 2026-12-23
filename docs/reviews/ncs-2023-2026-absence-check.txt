@@ -1,0 +1,161 @@
+== changed-2 (2026) (7 pages)
+   software liability: not found
+   safe harbor: not found
+   duty of care: not found
+   disclaim liability: not found
+   shift liability: not found
+   rebalance: not found
+== changed-5 (2026) (7 pages)
+   AML: not found
+   CFT: not found
+   KYC: not found
+   know-your-customer: not found
+   virtual currency: not found
+   virtual asset: not found
+== changed-6 (2026) (7 pages)
+   United Nations: not found
+   UN: not found
+   NATO: not found
+   DFI: not found
+   Declaration for the Future: not found
+   Freedom Online: not found
+   Budapest: not found
+   Quad: not found
+   IPEF: not found
+   APEP: not found
+   AUKUS: not found
+   TTC: not found
+   Christchurch: not found
+   human rights: not found
+== changed-8 (2026) (7 pages)
+   False Claims: not found
+   Civil Cyber-Fraud: not found
+   CCFI: not found
+== changed-9 (2026) (7 pages)
+   diversity: not found
+   diversify: not found
+   equitable: not found
+   equity: not found
+   inclusive: not found
+   underrepresented: not found
+   women: not found
+   people of color: not found
+   LGBTQI: not found
+   disabilities: not found
+== changed-11 (2026) (7 pages)
+   China: not found
+   PRC: not found
+   Beijing: not found
+   Russia: not found
+   Russian: not found
+   Moscow: not found
+   Ukraine: not found
+   North Korea: not found
+   DPRK: not found
+   ransomware: not found
+== added-1 (2023) (39 pages)
+   data center: not found
+   data centers: not found
+   datacenter: not found
+== added-2 (2023) (39 pages)
+   foreign AI: not found
+   low cost: not found
+   ideological: not found
+   cultural subversion: not found
+== added-3 (2023) (39 pages)
+   board room: not found
+   boardroom: not found
+   board of directors: not found
+== added-4 (2023) (39 pages)
+   scammer: not found
+   scammers: not found
+   $15 billion: not found
+   Maduro: not found
+   Venezuela: not found
+   narco-terrorist: not found
+== dropped-1 (2026) (7 pages)
+   ransomware: not found
+   Counter-Ransomware: not found
+   CRI: not found
+   JRTF: not found
+   ransom: not found
+== dropped-2 (2026) (7 pages)
+   SBOM: not found
+   SBOMs: not found
+   Bill of Material: not found
+   memory-safe: not found
+   open-source: not found
+   open source: not found
+   secure-by-design: not found
+   IoT: not found
+   Internet of Things: not found
+   labeling: not found
+   insurance: not found
+   backstop: not found
+== dropped-3 (2026) (7 pages)
+   clean energy: not found
+   renewable: not found
+   decarboniz*: not found
+   electric vehicle: not found
+   smart grid: not found
+   zero-emission: not found
+== dropped-4 (2026) (7 pages)
+   BGP: not found
+   Border Gateway: not found
+   DNS: not found
+   Domain Name System: not found
+   IPv6: not found
+   SDO: not found
+   Standards Developing: not found
+   digital identity: not found
+   mobile driver: not found
+   credential: not found
+== dropped-5 (2026) (7 pages)
+   CIRCIA: not found
+   CSRB: not found
+   Cyber Safety Review Board: not found
+   NCIRP: not found
+   PPD: not found
+   Bipartisan Infrastructure: not found
+   Inflation Reduction: not found
+   CHIPS: not found
+   grant: not found
+   grants: not found
+== changed-13 (2026) (7 pages)
+   ONCD: not found
+   CISA: not found
+   OMB: not found
+   NIST: not found
+   NSA: not found
+   FBI: not found
+   DOJ: not found
+   DHS: not found
+   DOE: not found
+   DoD: not found
+   Cyber Command: not found
+   State Department: not found
+   Treasury: not found
+   NSF: not found
+   NTIA: not found
+   SRMA: not found
+   JCDC: not found
+   NCIJTF: not found
+   CTIIC: not found
+   ISAC: not found
+   ISAO: not found
+   EO 14028: not found
+   NSM-5: not found
+   NSM-8: not found
+   NSM-10: not found
+   CIRCIA: not found
+   BIL: not found
+   IRA: not found
+   CHIPS: not found
+== open row (2026) (7 pages)
+   intelligence sharing: not found
+   information sharing: not found
+   victim notification: not found
+   notify: not found
+   notification: not found
+   infrastructure abuse: not found
+   bulletproof: not found

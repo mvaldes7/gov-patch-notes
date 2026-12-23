@@ -24,8 +24,59 @@ import {
   visibleTopChanges,
 } from "@/lib/content";
 
+// No published change page is a placeholder any more, so the validator tests for placeholder rules
+// use this labeled example page, which is not part of the corpus.
+const placeholderFixture = (): ChangePage => ({
+  editionId: "national-cyber-strategy-2026",
+  themes: ["federal-cyber-policy"],
+  summary: null,
+  topChanges: [
+    { kind: "changed", title: "[Example title] A topic is organized differently", text: "[Example text] Layout only.", anchor: "changed-1", placeholder: true },
+    { kind: "added", title: "[Example title] A new section appears", text: "[Example text] Layout only.", anchor: "added-1", placeholder: true },
+    { kind: "dropped", title: "[Example title] A term no longer matches", text: "[Example text] Layout only.", anchor: "dropped-1", placeholder: true },
+  ],
+  changes: [
+    {
+      id: "changed-1",
+      block: "changed",
+      title: "[Example title] How the topic is organized",
+      summary: "[Example summary] A short, neutral description of the difference.",
+      category: "structure",
+      quotes: [{ side: "previous", text: null, page: null }, { side: "current", text: null, page: null }],
+      terms: [],
+      question: null,
+      placeholder: true,
+    },
+    {
+      id: "added-1",
+      block: "added",
+      title: "[Example title] A new section",
+      summary: "[Example summary] What the new section covers.",
+      category: null,
+      quotes: [{ side: "current", text: null, page: null }],
+      terms: [],
+      question: null,
+      placeholder: true,
+    },
+    {
+      id: "dropped-1",
+      block: "dropped",
+      title: "[Example title] A term with no text match",
+      summary: "[Example summary] Shown with a neutral question.",
+      category: null,
+      quotes: [{ side: "previous", text: null, page: null }],
+      terms: [],
+      question: "[Example question] Is this a change in emphasis, or only in wording?",
+      placeholder: true,
+    },
+  ],
+  stated: [],
+  reviewStatus: "placeholder",
+});
+
 const clone = (): Corpus => {
   const copy = structuredClone(corpus);
+  if (!copy.changePages.some((page) => page.reviewStatus === "placeholder")) copy.changePages.unshift(placeholderFixture());
   const placeholderIndex = copy.changePages.findIndex((page) => page.reviewStatus === "placeholder");
   if (placeholderIndex > 0) [copy.changePages[0], copy.changePages[placeholderIndex]] = [copy.changePages[placeholderIndex], copy.changePages[0]];
   return copy;
@@ -99,6 +150,7 @@ describe("sample corpus", () => {
     const ic3_2024 = getChangePage("fbi-ic3-2024")!;
     const ic3_2025 = getChangePage("fbi-ic3-2025")!;
     const cisa = getChangePage("cisa-yir-2025")!;
+    const ncs = getChangePage("national-cyber-strategy-2026")!;
     expect(ata.reviewStatus).toBe("reviewed");
     expect(ata.changes.length).toBeGreaterThan(0);
     expect(ic3_2024.reviewStatus).toBe("draft");
@@ -137,8 +189,18 @@ describe("sample corpus", () => {
       expect(item.quote?.section).toBeTruthy();
     }
     expect(cisa.stated[0].reading).toMatchObject({ approved: true, approvedBy: "Team", approvedOn: "2026-12-20" });
+    expect(ncs.reviewStatus).toBe("draft");
+    expect(ncs.changes.length).toBeGreaterThan(0);
+    for (const item of ncs.changes) {
+      expect(item.placeholder).toBe(false);
+      expect(item.quotes.length).toBeGreaterThan(0);
+      for (const q of item.quotes) {
+        expect(q.text).toBeTruthy();
+        expect(q.page).toBeGreaterThan(0);
+      }
+    }
 
-    for (const p of corpus.changePages.filter((page) => page !== ata && page !== ic3_2024 && page !== ic3_2025 && page !== cisa)) {
+    for (const p of corpus.changePages.filter((page) => page !== ata && page !== ic3_2024 && page !== ic3_2025 && page !== cisa && page !== ncs)) {
       expect(p.reviewStatus).toBe("placeholder");
       for (const item of p.changes) {
         expect(item.placeholder).toBe(true);
@@ -241,7 +303,7 @@ describe("validateCorpus", () => {
 
   it("rejects an edition with no change page", () => {
     const c = clone();
-    c.changePages = c.changePages.slice(1);
+    c.changePages = c.changePages.filter((page) => page.editionId !== "fbi-ic3-2025");
     expect(validateCorpus(c).join("\n")).toMatch(/no change page/);
   });
 });
@@ -1830,5 +1892,57 @@ describe("Approved by Team badges and American approval dates (Mike, Dec 20, 202
       badges += html.split("Approved by Team").length - 1;
     }
     expect(badges).toBe(11);
+  });
+});
+
+describe("National Cyber Strategy 2023 to March 2026 draft (V1-4 / M2-4)", () => {
+  const page = getChangePage("national-cyber-strategy-2026")!;
+  const byBlock = (block: ChangeItem["block"]) => page.changes.filter((c) => c.block === block);
+
+  it("is a draft with 23 findings, 29 unreviewed coverage rows and no Our Take", () => {
+    expect(page.reviewStatus).toBe("draft");
+    expect(page.changes).toHaveLength(23);
+    expect(byBlock("changed").filter((c) => c.classification !== "structural")).toHaveLength(11);
+    expect(byBlock("added")).toHaveLength(4);
+    expect(byBlock("dropped")).toHaveLength(5);
+    expect(page.changes.filter((c) => c.classification === "structural").map((c) => c.id)).toEqual(["changed-12", "changed-13", "changed-14"]);
+    expect(page.changes.every((c) => c.findingStatus === "draft" && !c.placeholder)).toBe(true);
+    expect(page.coverage).toHaveLength(29);
+    expect(page.coverage!.every((r) => !r.reviewed)).toBe(true);
+    expect(page.stated).toHaveLength(0);
+    expect(page.topChanges.map((t) => t.anchor)).toEqual(["changed-1", "changed-3", "changed-4"]);
+    expect(getEditionById("national-cyber-strategy-2026")!.publishedLabel).toBe("March 2026");
+  });
+
+  it("keeps dropped-1 to dropped-5 as questions worded not found by text match, with the absence check recorded", () => {
+    for (const c of byBlock("dropped")) {
+      expect(c.question, c.id).toMatch(/\?$/);
+      expect(c.title + " " + c.summary, c.id).toContain("not found by text match");
+      expect(c.reviewerNote, c.id).toContain("Absence check: searched all 7 PDF pages of the 2026 strategy");
+      expect(c.reviewerNote, c.id).toContain("image with no text layer");
+    }
+  });
+
+  it("uses the two image-only p. 2 letter quotes with a source note", () => {
+    const imageQuotes = page.changes.flatMap((c) => c.quotes.filter((q) => q.inTextLayer === false).map((q) => [c.id, q.page, q.note]));
+    expect(imageQuotes.map((q) => q[0])).toEqual(["changed-3", "changed-14"]);
+    for (const [, p, note] of imageQuotes) {
+      expect(p).toBe(2);
+      expect(note).toContain("image with no text layer");
+    }
+  });
+
+  it("leaves the threat intelligence sharing coverage row open and not a finding", () => {
+    const row = page.coverage!.find((r) => r.topic === "Threat intelligence sharing, victim notification and U.S. infrastructure abuse")!;
+    expect(row.itemId ?? null).toBeNull();
+    expect(row.reviewed).toBe(false);
+    expect(row.note).toContain("stays open until human review");
+  });
+
+  it("marks every calculated figure on the page with a star and the footnote", () => {
+    const texts = page.changes.flatMap((c) => [c.change ?? "", c.numericNote ?? ""]);
+    const starred = texts.filter((t) => /\d(\.\d)?%\*|words\*/.test(t));
+    expect(starred.length).toBeGreaterThan(0);
+    for (const t of starred) expect(t).toContain("* Our calculation from the printed figures; the report does not state it.");
   });
 });
