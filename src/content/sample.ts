@@ -1,7 +1,7 @@
-import type { ChangeItem, ChangePage, Edition, Quote, Series, SourceLink, TopChange } from "./types";
+import type { ChangePage, Edition, Quote, Series, SourceLink } from "./types";
 
-// The ODNI 2025-2026 change page is reviewed; the IC3 2023-2025 and CISA change pages are drafts based on checked source quotes.
-// Other change pages remain placeholders until their reports are reviewed.
+// The ODNI 2025-2026 and CISA 2024-2025 change pages are reviewed; the IC3 and National Cyber Strategy change pages are drafts based on checked source quotes.
+// Every change page now carries checked source quotes; none is a placeholder.
 
 const CHECKED = "2026-12-08";
 
@@ -68,6 +68,8 @@ export const series: Series[] = [
     kind: "Policy statement",
     formatNote: "PDF, with page numbers",
     purpose: "The administration's statement of cyber policy. Not annual, so each new edition is an event.",
+    readerNote:
+      "The jump from the March 2023 strategy to the March 2026 strategy is expected. No new national cyber strategy was released in 2024 or 2025. Related documents did come out, such as the May 2024 Implementation Plan Version 2, but they are not strategy editions.",
     topics: ["federal-cyber-policy", "critical-infrastructure"],
     topicsArePlaceholder: true,
   },
@@ -225,7 +227,6 @@ export const editions: Edition[] = [
 // layout placeholder written for the design. Nothing here comes from a report, and no document has been reviewed.
 // Placeholder items keep their quote and page null. The validator requires the "[Example" label on every placeholder.
 
-const quote = (side: Quote["side"]): Quote => ({ side, text: null, page: null });
 const evidence = (side: Quote["side"], text: string, page: number, source?: Quote["source"]): Quote =>
   source ? { side, text, page, source } : { side, text, page };
 // A quote carries a short note shown beside its page, for example which column of a table it is from.
@@ -245,50 +246,16 @@ const imageEvidence = (side: Quote["side"], text: string, page: number, note: st
   inTextLayer: false,
   note,
 });
-const sectionEvidence = (side: Quote["side"], text: string, section: string): Quote => ({ side, text, page: null, section });
-
-const item = (
-  block: ChangeItem["block"],
-  n: number,
-  title: string,
-  summary: string,
-  extra: Partial<ChangeItem> = {},
-): ChangeItem => ({
-  id: `${block}-${n}`,
-  block,
-  title: `[Example title] ${title}`,
-  summary: `[Example summary] ${summary}`,
-  category: null,
-  quotes: [],
-  terms: [],
-  question: null,
-  placeholder: true,
-  ...extra,
+// Text printed inside an image, such as the signed introductory letter on p. 2 of the 2026 Cyber Strategy PDF,
+// which has no text layer. A text search cannot find it, so a person checks it on the rendered page.
+const letterImage = (side: Quote["side"], text: string, page: number, note: string): Quote => ({
+  side,
+  text,
+  page,
+  inTextLayer: false,
+  note,
 });
-
-const topChanges = (): TopChange[] => [
-  {
-    kind: "changed",
-    title: "[Example title] A topic is organized differently",
-    text: "[Example text] One or two plain sentences on the most important difference, written for layout only.",
-    anchor: "changed-1",
-    placeholder: true,
-  },
-  {
-    kind: "added",
-    title: "[Example title] A new section appears",
-    text: "[Example text] One or two plain sentences on something the newer edition adds. Not a finding.",
-    anchor: "added-1",
-    placeholder: true,
-  },
-  {
-    kind: "dropped",
-    title: "[Example title] A term no longer matches",
-    text: "[Example text] One or two plain sentences on something with no text match in the newer edition. Not a finding.",
-    anchor: "dropped-1",
-    placeholder: true,
-  },
-];
+const sectionEvidence = (side: Quote["side"], text: string, section: string): Quote => ({ side, text, page: null, section });
 
 // The ODNI Annual Threat Assessment 2025 to 2026 comparison, rebuilt with the comparative
 // analysis protocol in AGENTS.md (roadmap V6-6). Every quote below was checked against the
@@ -4405,31 +4372,793 @@ const cisaDraftPage: ChangePage = {
   reviewStatus: "reviewed",
 };
 
-/** The lighter example: one item per block and nothing in impacts yet. */
-const lightPage = (editionId: string, themes: ChangePage["themes"], summary: string | null): ChangePage => ({
-  editionId,
-  themes,
-  summary,
-  topChanges: topChanges(),
+// The National Cybersecurity Strategy 2023 to the March 2026 Cyber Strategy comparison (roadmap V1-4 / M2-4),
+// built with the comparative analysis protocol in AGENTS.md from a draft source analysis. Every quote below
+// was checked against the official PDFs: the 2023 edition (39 PDF pages) and the 2026 edition (7 PDF pages).
+// Page numbers are PDF page numbers. In the 2023 PDF the printed page is the PDF page minus 4.
+// The 2026 PDF p. 2, the signed introductory letter, is an image with no text layer; its quotes were checked by eye.
+// Draft: pending human review. No Our Take is drafted.
+const ncsDraftPage: ChangePage = {
+  editionId: "national-cyber-strategy-2026",
+  themes: ["federal-cyber-policy", "critical-infrastructure", "artificial-intelligence", "ransomware"],
+  summary: null,
+  topChanges: [
+    {
+      kind: "changed",
+      title: "Regulation moves from mandatory requirements to streamlining",
+      text:
+        "The 2023 strategy says the lack of mandatory requirements has resulted in inadequate and inconsistent outcomes.\nThe 2026 strategy says it will remove burdensome, ineffective regulations and streamline cyber regulations to reduce compliance burdens.",
+      anchor: "changed-1",
+      placeholder: false,
+    },
+    {
+      kind: "changed",
+      title: "Offensive cyber operations and private-sector disruption",
+      text:
+        "The 2023 strategy describes defending forward and nonprofit hubs for operational collaboration.\nThe 2026 strategy calls for the full suite of defensive and offensive cyber operations and incentives to unleash the private sector to identify and disrupt adversary networks.",
+      anchor: "changed-3",
+      placeholder: false,
+    },
+    {
+      kind: "changed",
+      title: "Artificial intelligence takes on an operational role",
+      text:
+        "The 2023 strategy treats artificial intelligence as a source of complexity and risk and as a research area.\nThe 2026 strategy calls for AI-powered defense, agentic AI and securing the AI technology stack, including data centers.",
+      anchor: "changed-4",
+      placeholder: false,
+    },
+  ],
   changes: [
-    item("changed", 1, "How the topic is organized", "A short, neutral description of the difference.", {
+    {
+      id: "changed-1",
+      block: "changed",
+      title: "Critical infrastructure regulation shifts from mandatory sector requirements to removing and streamlining regulations",
+      summary:
+        "The 2023 strategy says the lack of mandatory requirements has led to inadequate and inconsistent outcomes, and says the Administration will work with Congress to close gaps in statutory authorities.\nThe 2026 strategy says it will remove burdensome, ineffective regulations and streamline cyber regulations to reduce compliance burdens.",
+      category: null,
+      quotes: [
+        evidence("previous", "While voluntary approaches to critical infrastructure cybersecurity have produced meaningful improvements, the lack of mandatory requirements has resulted in inadequate and inconsistent outcomes.", 12),
+        evidence("previous", "Where Federal departments and agencies have gaps in statutory authorities to implement minimum cybersecurity requirements or mitigate related market failures, the Administration will work with Congress to close them.", 12),
+        evidence("current", "We will remove burdensome, ineffective regulations so that our industry partners innovate quickly in emerging technologies.", 4),
+        evidence("current", "Cyber defense should not be reduced to a costly checklist that delays preparedness, action, and response. We will streamline cyber regulations to reduce compliance burdens, address liability, and better align regulators and industry globally.", 5),
+      ],
+      terms: [],
+      question:
+        "Will follow-on policy vehicles roll back existing sector-specific cybersecurity mandates (such as TSA pipeline, rail and aviation or EPA water rules), or focus mainly on harmonizing overlapping compliance checklists?",
+      placeholder: false,
+      classification: "substantive",
+      topic: "Critical infrastructure regulation and harmonization",
+      dimensions: ["framing","policy"],
+      previousAssessment:
+        "The 2023 strategy concludes that voluntary approaches have been insufficient and commits to cybersecurity regulations across critical infrastructure sectors, seeking new statutory authorities from Congress where gaps exist, while also calling for rules to be harmonized to reduce duplication.",
+      currentAssessment:
+        "The 2026 strategy frames regulation primarily as a compliance burden to cut and streamline. New mandatory sector rules or new statutory regulatory authorities are not mentioned in the quoted passages.",
+      change:
+        "The 2023 strategy calls for mandatory requirements and, where needed, new statutory authorities. The 2026 strategy says it will remove burdensome, ineffective regulations and streamline cyber regulations to reduce compliance burdens.",
+      significance:
+        "Regulation of critical infrastructure is one of the central policy choices in both strategies, and the two editions frame it in opposite directions.",
+      reviewerNote:
+        "Mandatory requirements and new statutory authorities are discussed on 2023 PDF p. 12 (printed p. 8). The 2026 regulatory passages are on PDF pp. 4 and 5, under Moving Forward and Pillar 2, Promote Common Sense Regulation.",
+      findingStatus: "draft",
+    },
+    {
+      id: "changed-2",
+      block: "changed",
+      title: "Responsibility and software liability shift from rebalancing responsibility and vendor-liability legislation to individual practical steps and regulatory streamlining",
+      summary:
+        "The 2023 strategy says collective cyber resilience cannot rely on the constant vigilance of the smallest organizations and individual citizens, and calls for legislation establishing liability for software products and services.\nThe 2026 strategy says every American should take practical steps to protect themselves and their families, and mentions liability once, as something to address while streamlining cyber regulations.",
+      category: null,
+      quotes: [
+        evidence("previous", "Our collective cyber resilience cannot rely on the constant vigilance of our smallest organizations and individual citizens.", 8),
+        evidence("previous", "The Administration will work with Congress and the private sector to develop legislation establishing liability for software products and services. Any such legislation should prevent manufacturers and software publishers with market power from fully disclaiming liability by contract, and establish higher standards of care for software in specific high-risk scenarios.", 25),
+        evidence("current", "Every American should take practical steps to protect themselves and their families in cyberspace, but America’s citizens do not stand alone.", 3),
+        evidence("current", "We will streamline cyber regulations to reduce compliance burdens, address liability, and better align regulators and industry globally.", 5),
+      ],
+      terms: [],
+      question:
+        "Does \"address liability\" in Pillar 2 mean limiting corporate cyber liability (for example for incident sharing or defensive disruption) rather than expanding software-vendor liability as the 2023 strategy proposed?",
+      placeholder: false,
+      classification: "substantive",
+      topic: "Responsibility allocation and software liability",
+      dimensions: ["framing","policy"],
+      previousAssessment:
+        "The 2023 strategy makes rebalancing responsibility away from individuals and small organizations one of two fundamental shifts, and calls for Congressional legislation shifting liability onto software makers, with an adaptable safe harbor.",
+      currentAssessment:
+        "The 2026 strategy expects citizens to take practical self-protection steps alongside government action, and mentions \"address liability\" once, in the context of streamlining regulations.",
+      change:
+        "Software liability legislation, a safe harbor and a duty of care are not found by text match in the 2026 strategy. The 2026 strategy places practical steps with individuals and mentions liability only within regulatory streamlining.",
+      significance:
+        "Who bears responsibility for insecure software and cyber risk is a core question for software makers, businesses and individuals.",
+      reviewerNote:
+        "Absence check for software liability legislation, a safe harbor and a duty of care: searched all 7 PDF pages of the 2026 strategy for software liability, safe harbor, duty of care, disclaim liability, shift liability and rebalance, including the image-only p. 2 letter, which was checked by eye. Not found by text match.",
+      findingStatus: "draft",
+    },
+    {
+      id: "changed-3",
+      block: "changed",
+      title: "Offensive cyber operations and private-sector disruption go beyond \"defending forward\" and nonprofit collaboration hubs",
+      summary:
+        "The 2023 strategy describes the Department of Defense's approach of defending forward and encourages private-sector partners to organize through nonprofit hubs for operational collaboration with the Federal Government.\nThe 2026 strategy calls for the full suite of defensive and offensive cyber operations and for incentives to unleash the private sector to identify and disrupt adversary networks, and its introductory letter refers to offensive and defensive missions.",
+      category: null,
+      quotes: [
+        evidence("previous", "The Department of Defense’s strategic approach of defending forward has helped generate insights on threat actors, identify and expose malware, and disrupt malicious activity before it could affect its intended targets.", 18),
+        evidence("previous", "Private sector partners are encouraged to come together and organize their efforts through one or more nonprofit organizations that can serve as hubs for operational collaboration with the Federal Government, such as the National Cyber-Forensics and Training Alliance (NCFTA).", 19),
+        letterImage("current", "It calls for unprecedented coordination across government and the private sector to invest in the best technologies and continue world-class innovation, and to make the most of America's cyber capabilities for both offensive and defensive missions.", 2, "From the signed introductory letter on p. 2 of the 2026 PDF, which is an image with no text layer. Checked by eye on the rendered page."),
+        evidence("current", "We will not confine our responses to the “cyber” realm.", 4),
+        evidence("current", "We will deploy the full suite of U.S. government defensive and offensive cyber operations. We will unleash the private sector by creating incentives to identify and disrupt adversary networks and scale our national capabilities.", 4),
+      ],
+      terms: [],
+      question:
+        "What legal authorities or guardrails will follow-on policy vehicles set for private-sector incentives to \"identify and disrupt adversary networks\"?",
+      placeholder: false,
+      classification: "substantive",
+      topic: "Offensive cyber, non-cyber response and private-sector disruption",
+      dimensions: ["capabilities","policy"],
+      previousAssessment:
+        "The 2023 strategy emphasizes law enforcement disruption and the Department of Defense's \"defending forward\" approach, with private-sector operational collaboration channeled through nonprofit hubs such as the NCFTA that work with Federal agencies.",
+      currentAssessment:
+        "The 2026 strategy highlights offensive cyber operations, says it will not confine responses to the \"cyber\" realm, and says it will create incentives to unleash the private sector to identify and disrupt adversary networks. The introductory letter on p. 2 refers to offensive and defensive missions.",
+      change:
+        "The 2023 strategy describes disruption through defending forward and nonprofit collaboration hubs. The 2026 strategy names offensive cyber operations directly and proposes incentives for private-sector disruption of adversary networks.",
+      significance:
+        "The role of offensive operations and of private companies in disrupting adversaries affects legal authorities, industry risk and allied expectations.",
+      reviewerNote:
+        "The p. 2 quote is from the image-only introductory letter and was checked by eye on the rendered page. The other 2026 quotes are on PDF p. 4, under Moving Forward and Pillar 1, Shape Adversary Behavior.",
+      findingStatus: "draft",
+    },
+    {
+      id: "changed-4",
+      block: "changed",
+      title: "Artificial intelligence moves from an emerging risk and research topic to AI-powered defense, agentic AI and AI-stack security",
+      summary:
+        "The 2023 strategy describes artificial intelligence systems as heightening complexity and risk, and lists artificial intelligence among areas for federal cybersecurity research and development.\nThe 2026 strategy says it will adopt AI-powered cybersecurity solutions, secure the AI technology stack including data centers, and rapidly adopt and promote agentic AI for network defense and disruption.",
+      category: null,
+      quotes: [
+        evidence("previous", "The widespread introduction of artificial intelligence systems—which can act in ways unexpected to even their own creators—is heightening the complexity and risk associated with many of our most important technological systems.", 6),
+        evidence("previous", "Departments and agencies will direct RD&D projects to advance cybersecurity and resilience in areas such as artificial intelligence, operational technologies and industrial control systems, cloud infrastructure, telecommunications, encryption, system transparency, and data analytics used in critical infrastructure.", 28),
+        evidence("current", "We will work to adopt AI-powered cybersecurity solutions to defend federal networks and deter intrusions at scale.", 5),
+        evidence("current", "And we will secure the AI technology stack—including our data centers—and promote innovation in AI security. We will swiftly implement AI-enabled cyber tools to detect, divert, and deceive threat actors. We will rapidly adopt and promote agentic AI in ways that securely scale network defense and disruption.", 6),
+      ],
+      terms: [],
+      question:
+        "How will agencies put \"agentic AI\" to work for network defense and disruption, and govern it, while managing the unexpected-behavior risks flagged in 2023?",
+      placeholder: false,
+      classification: "substantive",
+      topic: "Artificial intelligence and agentic AI",
+      dimensions: ["capabilities","framing"],
+      previousAssessment:
+        "The 2023 strategy treats artificial intelligence primarily as a driver of system complexity and risk, and as one area of federal cybersecurity research, development and demonstration.",
+      currentAssessment:
+        "The 2026 strategy makes AI part of federal network defense, disruption and AI-stack security, and names generative AI and agentic AI.",
+      change:
+        "The 2023 strategy discusses AI as a risk and a research area. The 2026 strategy commits to AI-powered defense, AI-enabled disruption tools, agentic AI and securing the AI technology stack.",
+      significance:
+        "AI is the thread that runs through the cyber threat picture, and the 2026 strategy gives it an operational role that the 2023 strategy does not describe.",
+      reviewerNote:
+        "The 2023 passages are on PDF p. 6 (printed p. 2) and PDF p. 28 (printed p. 24). The 2026 passages are on PDF p. 5 (Pillar 3) and PDF p. 6 (Pillar 5).",
+      findingStatus: "draft",
+    },
+    {
+      id: "changed-5",
+      block: "changed",
+      title: "Cryptocurrency and blockchain move from an illicit-finance concern to a technology whose security the strategy supports",
+      summary:
+        "The 2023 strategy describes targeting illicit cryptocurrency exchanges and supporting international AML/CFT standards to mitigate the use of cryptocurrencies for illicit activities.\nThe 2026 strategy says it will build secure technologies and supply chains that protect user privacy, including supporting the security of cryptocurrencies and blockchain technologies.",
+      category: null,
+      quotes: [
+        evidence("previous", "Our approach will also include targeting the illicit cryptocurrency exchanges on which ransomware operators rely and improving international implementation of standards for combatting virtual asset illicit finance.", 21),
+        evidence("previous", "Over the long term, the United States will support implementation of international AML/CFT standards globally to mitigate the use of cryptocurrencies for illicit activities that undermine our national interest as part of our efforts to implement EO 14067, “Ensuring Responsible Development of Digital Assets.”", 22),
+        evidence("current", "We will build secure technologies and supply chains that protect user privacy from design to deployment, including supporting the security of cryptocurrencies and blockchain technologies.", 6),
+      ],
+      terms: [],
+      question:
+        "Does the 2026 framing signal a shift in federal priority from AML/CFT enforcement on digital assets toward securing cryptocurrency and blockchain infrastructure, or do illicit-finance efforts continue in separate Treasury or Justice Department work?",
+      placeholder: false,
+      classification: "substantive",
+      topic: "Cryptocurrency and blockchain",
+      dimensions: ["framing","policy"],
+      previousAssessment:
+        "The 2023 strategy discusses cryptocurrency in the context of ransomware payments, illicit exchanges, and AML/CFT and related controls under EO 14067.",
+      currentAssessment:
+        "The 2026 strategy places cryptocurrencies and blockchain under Pillar 5 as technologies whose security the United States will support.",
+      change:
+        "The 2023 strategy frames cryptocurrency around illicit finance. The 2026 strategy frames it around security and privacy. The terms AML, CFT, KYC, know-your-customer, virtual currency and virtual asset are not found by text match in the 2026 strategy.",
+      significance:
+        "Readers in finance, law enforcement and the cryptocurrency industry would look for how each strategy treats digital assets.",
+      reviewerNote:
+        "Absence check: searched all 7 PDF pages of the 2026 strategy for AML, CFT, KYC, know-your-customer, virtual currency and virtual asset, including the image-only p. 2 letter, which was checked by eye. Not found by text match.",
+      findingStatus: "draft",
+    },
+    {
+      id: "changed-6",
+      block: "changed",
+      title: "International strategy moves from multilateral coalitions, UN norms and human rights to \"America first\" in cyberspace and fair cost-sharing with allies",
+      summary:
+        "The 2023 strategy says the Internet must remain open, free, global, interoperable, reliable and secure, anchored in values that respect human rights, and describes UN processes that developed peacetime norms.\nThe 2026 strategy says it supports the National Security Strategy by putting America first in cyberspace, and says the distribution of cost and responsibility must be fair across the U.S. and allies.",
+      category: null,
+      quotes: [
+        evidence("previous", "We must ensure the Internet remains open, free, global, interoperable, reliable, and secure—anchored in universal values that respect human rights and fundamental freedoms.", 3),
+        evidence("previous", "We have used multilateral processes such as the United Nations (UN) Group of Governmental Experts and Open-Ended Working Group to develop a framework that includes a set of peacetime norms and confidence-building measures, which all UN member states have affirmed in the UN General Assembly.", 33),
+        evidence("current", "This strategy is a continuation of President Trump’s actions, and directly supports the National Security Strategy by putting America first in cyberspace.", 3),
+        evidence("current", "Defending cyberspace and safeguarding freedom is a collective effort—the distribution of cost and responsibility must be fair across the U.S. and allies who share our democratic values.", 5),
+      ],
+      terms: [],
+      question:
+        "Will U.S. cyber diplomacy continue participating in existing multilateral coalitions (such as NATO cyber defense, the Quad or UN cyber processes) under a stricter allied cost-sharing standard, or shift primarily to bilateral arrangements?",
+      placeholder: false,
+      classification: "substantive",
+      topic: "International coalitions, norms, partner capacity and human rights",
+      dimensions: ["framing","policy"],
+      previousAssessment:
+        "The 2023 strategy devotes Pillar 5 to multilateral coalitions, partner capacity-building and an Internet anchored in human rights and fundamental freedoms.",
+      currentAssessment:
+        "The 2026 strategy frames cyber policy as putting America first in cyberspace and emphasizes fair distribution of cost and responsibility with allies.",
+      change:
+        "The 2026 strategy has no standalone international pillar. Named multilateral bodies and the term human rights are not found by text match in the 2026 strategy.",
+      significance:
+        "Allies, partners and international organizations are named throughout the 2023 strategy, so readers may look for them in the 2026 strategy.",
+      reviewerNote:
+        "Absence check: searched all 7 PDF pages of the 2026 strategy for United Nations, UN, NATO, DFI, Declaration for the Future, Freedom Online, Budapest, Quad, IPEF, APEP, AUKUS, TTC, Christchurch and human rights, including the image-only p. 2 letter, which was checked by eye. Not found by text match.",
+      findingStatus: "draft",
+    },
+    {
+      id: "changed-7",
+      block: "changed",
+      title: "Technology supply chains move from development at home or with allies to moving away from adversary vendors toward U.S. technologies",
+      summary:
+        "The 2023 strategy says critical inputs, components and systems must increasingly be developed at home or in close coordination with allies and partners.\nThe 2026 strategy says the United States must move away from adversary vendors and products, promoting and employing U.S. technologies.",
+      category: null,
+      quotes: [
+        evidence("previous", "Critical inputs, components, and systems must increasingly be developed at home or in close coordination with allies and partners who share our vision of an open, free, global, interoperable, reliable, and secure Internet.", 36),
+        evidence("current", "We must move away from adversary vendors and products, promoting and employing U.S. technologies.", 5),
+      ],
+      terms: [],
+      question:
+        "How will follow-on supply-chain rules balance \"employing U.S. technologies\" against sourcing from allied vendors in sectors such as telecom and critical-infrastructure operational technology?",
+      placeholder: false,
+      classification: "substantive",
+      topic: "ICT/OT supply chains and vendor sourcing",
+      dimensions: ["framing","geography"],
+      previousAssessment:
+        "The 2023 strategy calls for critical inputs, components and systems to be developed at home or in close coordination with allies and partners.",
+      currentAssessment:
+        "The 2026 strategy emphasizes moving away from adversary vendors and products toward U.S. technologies.",
+      change:
+        "The 2023 passage pairs domestic development with allies and partners. The 2026 passage pairs moving away from adversary vendors with employing U.S. technologies.",
+      significance:
+        "Supply-chain sourcing affects telecom, critical infrastructure operators and allied technology suppliers.",
+      reviewerNote:
+        "The 2023 passage is in Objective 5.5 on PDF p. 36 (printed p. 32). The 2026 passage is in Pillar 4 on PDF p. 5.",
+      findingStatus: "draft",
+    },
+    {
+      id: "changed-8",
+      block: "changed",
+      title: "Federal procurement moves from False Claims Act enforcement to competitive procurement and removing barriers to entry",
+      summary:
+        "The 2023 strategy describes the Civil Cyber-Fraud Initiative, which uses False Claims Act authorities against grantees and contractors who fail to meet cybersecurity obligations.\nThe 2026 strategy says it will modernize and create competitive procurement processes and remove barriers to entry so the government can buy and use the best technology.",
+      category: null,
+      quotes: [
+        evidence("previous", "The Civil Cyber-Fraud Initiative (CCFI) uses DOJ authorities under the False Claims Act to pursue civil actions against government grantees and contractors who fail to meet cybersecurity obligations.", 26),
+        evidence("current", "Working across the government to modernize and create competitive procurement processes, we will remove barriers to entry so that the government can buy and use the best technology.", 5),
+      ],
+      terms: [],
+      question:
+        "Will removing procurement barriers to entry ease existing federal cybersecurity contracting requirements, or run alongside continued False Claims Act enforcement?",
+      placeholder: false,
+      classification: "substantive",
+      topic: "Federal procurement and accountability",
+      dimensions: ["policy"],
+      previousAssessment:
+        "The 2023 strategy uses federal contracting as an accountability lever, highlighting the Civil Cyber-Fraud Initiative under the False Claims Act.",
+      currentAssessment:
+        "The 2026 strategy focuses procurement on competition and removing barriers to entry.",
+      change:
+        "The terms False Claims, Civil Cyber-Fraud and CCFI are not found by text match in the 2026 strategy, which describes competitive procurement and removing barriers to entry.",
+      significance:
+        "Federal contractors and technology vendors are directly affected by how procurement rules and enforcement are framed.",
+      reviewerNote:
+        "Absence check: searched all 7 PDF pages of the 2026 strategy for False Claims, Civil Cyber-Fraud and CCFI, including the image-only p. 2 letter, which was checked by eye. Not found by text match.",
+      findingStatus: "draft",
+    },
+    {
+      id: "changed-9",
+      block: "changed",
+      title: "Cyber workforce becomes a standalone pillar and names vocational and technical schools and venture capital",
+      summary:
+        "The 2023 strategy addresses the cyber workforce under Objective 4.6 and says addressing systemic inequities and barriers that inhibit diversity in the cyber workforce is both a moral necessity and a strategic imperative.\nThe 2026 strategy makes talent and capacity its sixth pillar and describes a pragmatic, accessible pipeline drawing on academia, vocational and technical schools, corporations and venture capital opportunities.",
+      category: null,
+      quotes: [
+        evidence("previous", "Women, people of color, first-generation professionals and immigrants, individuals with disabilities, and LGBTQI+ individuals are among the communities which are underrepresented in the field. Addressing systemic inequities and overcoming barriers that inhibit diversity in the cyber workforce is both a moral necessity and a strategic imperative.", 31),
+        evidence("current", "It must be pragmatic and accessible—reconciling and taking advantage of existing avenues within academia, vocational and technical schools, corporations, and venture capital opportunities—to educate and train our existing cyber workforce across industries and occupations, and to recruit the next generation to design and deploy exquisite cyber technologies and solutions.", 6),
+      ],
+      terms: [],
+      question:
+        "What role is envisioned for \"venture capital opportunities\" and vocational and technical schools in building the public and private cyber workforce?",
+      placeholder: false,
+      classification: "substantive",
+      topic: "Cyber workforce and talent pipeline",
+      dimensions: ["framing","policy"],
+      previousAssessment:
+        "The 2023 strategy places the workforce as Objective 4.6 under Pillar 4 and emphasizes diversity and underrepresented communities.",
+      currentAssessment:
+        "The 2026 strategy makes the workforce standalone Pillar 6, Build Talent and Capacity, and names academia, vocational and technical schools, corporations and venture capital opportunities.",
+      change:
+        "The workforce moves from an objective under Pillar 4 to a standalone pillar. Terms such as diversity, equity, underrepresented, women and people of color are not found by text match in the 2026 strategy.",
+      significance:
+        "Workforce policy affects students, training providers, employers and federal hiring.",
+      numericNote:
+        "No figure is compared here. The numbers in the title and text, such as 4.6 and 6, are objective and pillar numbers, not quantities.",
+      reviewerNote:
+        "Absence check: searched all 7 PDF pages of the 2026 strategy for diversity, diversify, equitable, equity, inclusive, underrepresented, women, people of color, LGBTQI and disabilities, including the image-only p. 2 letter, which was checked by eye. Not found by text match.",
+      findingStatus: "draft",
+    },
+    {
+      id: "changed-10",
+      block: "changed",
+      title: "State, local, Tribal and territorial role is described as a complement to, not a substitute for, national efforts",
+      summary:
+        "The 2023 strategy says federal incident response must be coordinated and tightly integrated with private sector and State, local, Tribal, and territorial partners.\nThe 2026 strategy says it will galvanize the role of state, local, Tribal, and territorial authorities as a complement to, not a substitute for, national cybersecurity efforts.",
+      category: null,
+      quotes: [
+        evidence("previous", "When incidents occur, Federal response efforts must be coordinated and tightly integrated with private sector and State, local, Tribal, and territorial (SLTT) partners.", 11),
+        evidence("current", "We will galvanize the role of state, local, Tribal, and territorial authorities as a complement to—not a substitute for—our national cybersecurity efforts.", 5),
+      ],
+      terms: [],
+      question:
+        "Does the \"complement, not a substitute\" framing point to federal action on differing state cyber and data regulations, or to changes in federal cybersecurity support for state, local, Tribal and territorial governments?",
+      placeholder: false,
+      classification: "substantive",
+      topic: "State, local, Tribal and territorial (SLTT) role",
+      dimensions: ["framing","policy"],
+      previousAssessment:
+        "The 2023 strategy integrates state, local, Tribal and territorial governments across collaborative defense, incident response, grants and other efforts.",
+      currentAssessment:
+        "The 2026 strategy addresses state, local, Tribal and territorial authorities in one sentence under Pillar 4, describing their role as a complement to, not a substitute for, national efforts.",
+      change:
+        "The 2023 strategy describes tight integration with these partners. The 2026 strategy describes their role relative to national efforts as a complement, not a substitute.",
+      significance:
+        "State, local, Tribal and territorial governments share responsibility for public services and critical infrastructure.",
+      reviewerNote:
+        "The 2023 passage is on PDF p. 11 (printed p. 7). The 2026 sentence is in Pillar 4 on PDF p. 5.",
+      findingStatus: "draft",
+    },
+    {
+      id: "changed-11",
+      block: "changed",
+      title: "Named threat actors move from China, Russia and others to unnamed adversaries, with Iran, Nicolas Maduro and online scammers named in operational examples",
+      summary:
+        "The 2023 strategy profiles the People's Republic of China as the broadest, most active and most persistent threat, and describes Russia as a persistent cyber threat.\nThe 2026 strategy refers to adversaries and cybercriminals, and names Iran, Nicolas Maduro and online scammers in a passage describing U.S. operations.",
+      category: null,
+      quotes: [
+        evidence("previous", "The People’s Republic of China (PRC) now presents the broadest, most active, and most persistent threat to both government and private sector networks and is the only country with both the intent to reshape the international order and, increasingly, the economic, diplomatic, military, and technological power to do so.", 7),
+        evidence("previous", "Russia remains a persistent cyber threat as it refines its cyber espionage, attack, influence, and disinformation capabilities to coerce sovereign countries, harbor transnational criminal actors, weaken U.S. alliances and partnerships, and subvert the rules-based international system.", 7),
+        evidence("current", "Adversaries and cybercriminals exploit cyberspace to advance authoritarianism, suppress democracy, and undermine our national and economic security.", 3),
+      ],
+      terms: [],
+      question:
+        "Does not naming China, Russia and North Korea reflect a choice in a short public strategy, or will country-specific threat priorities appear in follow-on policy vehicles?",
+      placeholder: false,
+      classification: "substantive",
+      topic: "Named state and criminal threat actors",
+      dimensions: ["actor-intent","framing"],
+      previousAssessment:
+        "The 2023 strategy names and profiles the PRC, Russia, Iran, the DPRK and criminal ransomware syndicates.",
+      currentAssessment:
+        "The 2026 strategy refers to adversaries and cybercriminals and to lawless foreign hacking companies. In a passage on PDF p. 3 describing U.S. operations (quoted under added-4), it names online scammers, Iran and Nicolas Maduro.",
+      change:
+        "China, PRC, Russia, North Korea, DPRK and ransomware are not found by text match in the 2026 strategy.",
+      significance:
+        "Country-specific threat descriptions help readers see which actors a strategy prioritizes.",
+      numericNote:
+        "The only figure in this finding is the 2026 strategy's statement that $15 billion of stolen money was seized from online scammers. It is quoted as the strategy's own claim and is not compared with any 2023 figure. Unit: US dollars. Denominator: none stated. Window: not stated.",
+      reviewerNote:
+        "Absence check: searched all 7 PDF pages of the 2026 strategy for China, PRC, Beijing, Russia, Russian, Moscow, Ukraine, North Korea, DPRK and ransomware, including the image-only p. 2 letter, which was checked by eye. Not found by text match. The 2023 passages are on PDF p. 7 (printed p. 3). The 2026 quote is the introduction sentence on PDF p. 3 that refers to adversaries and cybercriminals. The passage naming online scammers, Iran and Nicolas Maduro is quoted under added-4 and is not repeated here, because a quote is used by only one finding.",
+      findingStatus: "draft",
+    },
+    {
+      id: "added-1",
+      block: "added",
+      title: "Data centers are named in critical infrastructure and AI technology stack protection",
+      summary:
+        "The 2026 strategy lists data centers among the critical infrastructure it will harden, and says it will secure the AI technology stack, including data centers.\nData centers are not found by text match in the 2023 strategy.",
+      category: "scope",
+      quotes: [
+        evidence("current", "We will identify, prioritize, and harden America’s critical infrastructure and secure its supply chains, including defense critical infrastructure and adjacent vendors, private companies, networks, and services—such as the energy grid, financial and telecommunication systems, data centers, water utilities, and hospitals—securing information and operational technology supply chains.", 5),
+        evidence("current", "And we will secure the AI technology stack—including our data centers—and promote innovation in AI security.", 6),
+      ],
+      terms: [],
+      question:
+        "Will follow-on policy vehicles treat AI data centers as a distinct part of critical infrastructure, or apply specific physical and cyber supply-chain standards to them?",
+      placeholder: false,
+      classification: "substantive",
+      topic: "Data centers and AI infrastructure as critical infrastructure",
+      dimensions: ["geography"],
+      previousAssessment:
+        "The 2023 strategy discusses cloud computing and cloud infrastructure but does not name data centers.",
+      currentAssessment:
+        "The 2026 strategy names data centers in its list of critical infrastructure to harden and in its commitment to secure the AI technology stack.",
+      change:
+        "Data centers are named in the 2026 strategy and are not found by text match in the 2023 strategy.",
+      significance:
+        "Data centers host cloud and AI services that many sectors depend on.",
+      reviewerNote:
+        "Absence check: searched all 39 PDF pages of the 2023 strategy, and all 39 pages have a text layer. Not found by text match: data center, data centers, datacenter. The 2023 strategy discusses the cloud computing industry and cloud infrastructure on PDF pp. 13, 20 and 28.",
+      findingStatus: "draft",
+    },
+    {
+      id: "added-2",
+      block: "added",
+      title: "Foreign AI platforms, free speech, ideological bias and cultural subversion",
+      summary:
+        "The 2026 strategy says it will fight the curtailment of free speech, outcompete adversaries who sell AI and digital technologies with embedded censorship, surveillance and ideological bias, and call out and frustrate the spread of foreign AI platforms.\nForeign AI platforms, ideological bias and cultural subversion are not found by text match in the 2023 strategy.",
+      category: "scope",
+      quotes: [
+        evidence("current", "We will fight the curtailment of free speech. We will outcompete adversaries who sell “low cost” AI and digital technologies that carry embedded censorship, surveillance, and ideological bias.", 4),
+        evidence("current", "We will unveil and embarrass online espionage, destructive propaganda and influence operations, and cultural subversion.", 4),
+        evidence("current", "We will secure the data, infrastructure, and models that underpin U.S. leadership in AI and we will call out and frustrate the spread of foreign AI platforms that censor, surveil, and mislead their users.", 6),
+      ],
+      terms: [],
+      question:
+        "Which tools, such as export controls, procurement rules, diplomacy or public attribution, will be used to \"call out and frustrate the spread of foreign AI platforms\"?",
+      placeholder: false,
+      classification: "substantive",
+      topic: "Foreign AI platforms, free speech, ideological bias and cultural subversion",
+      dimensions: ["framing"],
+      previousAssessment:
+        "The 2023 strategy addresses disinformation, influence campaigns and autocratic censorship and surveillance of the Internet, but not foreign AI platforms, ideological bias or cultural subversion.",
+      currentAssessment:
+        "The 2026 strategy says it will fight the curtailment of free speech, outcompete adversaries selling technologies with embedded censorship, surveillance and ideological bias, unveil cultural subversion, and call out and frustrate the spread of foreign AI platforms.",
+      change:
+        "The 2026 strategy adds foreign AI platforms, ideological bias and cultural subversion, which are not found by text match in the 2023 strategy.",
+      significance:
+        "This connects AI policy with free speech and the information environment.",
+      reviewerNote:
+        "Absence check: searched all 39 PDF pages of the 2023 strategy, and all 39 pages have a text layer. Not found by text match: foreign AI, low cost, ideological, cultural subversion. The 2023 strategy addresses disinformation, influence campaigns and autocratic censorship and surveillance on PDF pp. 5, 7 and 28.",
+      findingStatus: "draft",
+    },
+    {
+      id: "added-3",
+      block: "added",
+      title: "Elevating cybersecurity in the corporate \"board room\"",
+      summary:
+        "The 2026 strategy says it will work to elevate the importance of cyber in government leadership and in the board room.\nThe board room is not found by text match in the 2023 strategy.",
+      category: "scope",
+      quotes: [
+        evidence("current", "We will work to elevate the importance of cyber in government leadership and in the board room.", 5),
+      ],
+      terms: [],
+      question:
+        "Will elevating cyber in the board room rely on voluntary engagement, or revisit governance and disclosure mechanisms while Pillar 2 streamlines compliance rules?",
+      placeholder: false,
+      classification: "substantive",
+      topic: "Corporate board room cyber governance",
+      dimensions: ["framing","policy"],
+      previousAssessment:
+        "The board room and boards of directors are not found by text match in the 2023 strategy.",
+      currentAssessment:
+        "The 2026 strategy names the board room alongside government leadership under Pillar 3.",
+      change:
+        "The 2026 strategy adds corporate board-level attention to cyber, which is not found by text match in the 2023 strategy.",
+      significance:
+        "Board-level attention shapes how companies resource and oversee cybersecurity.",
+      reviewerNote:
+        "Absence check: searched all 39 PDF pages of the 2023 strategy, and all 39 pages have a text layer. Not found by text match: board room, boardroom, board of directors.",
+      findingStatus: "draft",
+    },
+    {
+      id: "added-4",
+      block: "added",
+      title: "Operational examples: a $15 billion seizure from online scammers, Iran's nuclear infrastructure and Nicolas Maduro",
+      summary:
+        "The 2026 strategy opens with three operations it attributes to U.S. action: seizing $15 billion from online scammers, supporting an operation against Iran's nuclear infrastructure, and a military operation involving Nicolas Maduro.\nThese examples are not found by text match in the 2023 strategy.",
+      category: "scope",
+      quotes: [
+        evidence("current", "Whether destroying online scammers’ networks and seizing $15 billion of their stolen money, supporting a globe-spanning operation to obliterate Iran’s nuclear infrastructure, or leaving our adversaries blind and uncomprehending during a flawless military operation to bring international narco-terrorist Nicolas Maduro to justice, adversaries are on notice that America’s cyber operators and tools are the best in the world and can be swiftly and effectively deployed to defend America’s interests.", 3),
+      ],
+      terms: [],
+      question:
+        "Does highlighting these operations in a public strategy signal a shift toward public deterrence messaging?",
+      placeholder: false,
+      classification: "substantive",
+      topic: "Operational deterrence claims",
+      dimensions: ["capabilities","framing"],
+      previousAssessment:
+        "The 2023 strategy cites incidents and responses such as SolarWinds and Microsoft Exchange.",
+      currentAssessment:
+        "The 2026 strategy cites three operations to say that adversaries are on notice that America's cyber operators and tools can be deployed to defend America's interests.",
+      change:
+        "The 2026 strategy adds these operational examples, which are not found by text match in the 2023 strategy.",
+      significance:
+        "The examples are how the 2026 strategy introduces its approach to adversaries.",
+      numericNote:
+        "The $15 billion figure is the 2026 strategy's own statement about money seized from online scammers. It is quoted as the strategy's claim, is not checked against outside records, and is not compared with any 2023 figure. Unit: US dollars. Denominator: none stated. Window: not stated.",
+      reviewerNote:
+        "Absence check: searched all 39 PDF pages of the 2023 strategy, and all 39 pages have a text layer. Not found by text match: scammer, scammers, $15 billion, Maduro, Venezuela, narco-terrorist. The operations are quoted as claims made by the 2026 strategy and were not checked against outside records.",
+      findingStatus: "draft",
+    },
+    {
+      id: "dropped-1",
+      block: "dropped",
+      title: "Ransomware strategy, the Counter-Ransomware Initiative and the Joint Ransomware Task Force are not found by text match in the 2026 strategy",
+      summary:
+        "The 2023 strategy sets out four lines of effort to counter ransomware, including international cooperation, disruption, critical infrastructure resilience and the abuse of virtual currency.\nRansomware and ransom are not found by text match in the 2026 strategy, which addresses cybercrime more broadly.",
+      category: "scope",
+      quotes: [
+        evidence("previous", "Given ransomware’s impact on key critical infrastructure services, the United States will employ all elements of national power to counter the threat along four lines of effort: (1) leveraging international cooperation to disrupt the ransomware ecosystem and isolate those countries that provide safe havens for criminals; (2) investigating ransomware crimes and using law enforcement and other authorities to disrupt ransomware infrastructure and actors; (3) bolstering critical infrastructure resilience to withstand ransomware attacks; and (4) addressing the abuse of virtual currency to launder ransom payments.", 21),
+      ],
+      terms: ["ransomware","Counter-Ransomware","JRTF","ransom"],
+      question:
+        "Are the Counter-Ransomware Initiative, the Joint Ransomware Task Force and ransom-payment policy being folded into broader anti-cybercrime disruption, or set aside?",
+      placeholder: false,
+      classification: "substantive",
+      topic: "Ransomware, CRI and JRTF",
+      dimensions: ["policy"],
+      previousAssessment:
+        "The 2023 strategy devotes Objective 2.5 to countering ransomware along four lines of effort and discusses the Counter-Ransomware Initiative and the Joint Ransomware Task Force.",
+      currentAssessment:
+        "Ransomware, ransom, the Counter-Ransomware Initiative and the Joint Ransomware Task Force are not found by text match in the 2026 strategy, which addresses cybercrime broadly.",
+      change:
+        "A ransomware-specific strategy is not found by text match in the 2026 strategy, which says it will uproot criminal infrastructure (PDF p. 4) and deny financial exit and safe haven (PDF p. 5).",
+      significance:
+        "Ransomware is a leading threat to critical infrastructure services in the 2023 strategy.",
+      reviewerNote:
+        "Absence check: searched all 7 PDF pages of the 2026 strategy. PDF pp. 3 to 6 have a text layer. PDF p. 2, the signed introductory letter, is an image with no text layer, so it was checked by eye on the rendered page. PDF pp. 1 and 7 are the cover and back cover. Not found by text match: ransomware, Counter-Ransomware, CRI, JRTF, ransom. The 2026 strategy addresses cybercrime on PDF pp. 4 and 5. Listed as Dropped and framed as a question; not found by text match is not by itself evidence that the work ended.",
+      findingStatus: "draft",
+    },
+    {
+      id: "dropped-2",
+      block: "dropped",
+      title: "IoT security labeling, software security measures and a cyber insurance backstop are not found by text match in the 2026 strategy",
+      summary:
+        "The 2023 strategy describes IoT security labels that let consumers compare products, and says it will assess a federal insurance response to catastrophic cyber events; it also discusses SBOMs, memory-safe languages and open-source software.\nIoT, labeling, SBOMs, memory-safe languages, open-source software and insurance are not found by text match in the 2026 strategy.",
+      category: "scope",
+      quotes: [
+        evidence("previous", "Through the expansion of IoT security labels, consumers will be able to compare the cybersecurity protections offered by different IoT products, thus creating a market incentive for greater security across the entire IoT ecosystem.", 24),
+        evidence("previous", "The Administration will assess the need for and possible structures of a Federal insurance response to catastrophic cyber events that would support the existing cyber insurance market.", 26),
+      ],
+      terms: ["IoT","labeling","SBOM","memory-safe","open-source","insurance","backstop"],
+      question:
+        "Are market-shaping programs like IoT labeling, SBOMs, memory-safe language adoption and a catastrophic cyber insurance backstop continuing at the agency level, or receiving less emphasis under the 2026 strategy's regulatory streamlining?",
+      placeholder: false,
+      classification: "substantive",
+      topic: "IoT security labeling, SBOMs, memory-safe languages, open-source and cyber insurance backstop",
+      dimensions: ["policy","economic"],
+      previousAssessment:
+        "The 2023 strategy devotes Pillar 3 objectives to IoT security labeling, SBOMs, memory-safe languages and open-source software security, and to exploring a federal catastrophic cyber insurance backstop.",
+      currentAssessment:
+        "These programs are not found by text match in the 2026 strategy.",
+      change:
+        "IoT labeling, SBOMs, memory-safe languages, open-source software and cyber insurance are not found by text match in the 2026 strategy.",
+      significance:
+        "These programs shape how products are built, labeled and insured.",
+      reviewerNote:
+        "Absence check: searched all 7 PDF pages of the 2026 strategy. PDF pp. 3 to 6 have a text layer. PDF p. 2, the signed introductory letter, is an image with no text layer, so it was checked by eye on the rendered page. PDF pp. 1 and 7 are the cover and back cover. Not found by text match: SBOM, SBOMs, Bill of Material, memory-safe, open-source, open source, secure-by-design, IoT, Internet of Things, labeling, insurance, backstop. Listed as Dropped and framed as a question.",
+      findingStatus: "draft",
+    },
+    {
+      id: "dropped-3",
+      block: "dropped",
+      title: "Clean energy cybersecurity, including electric vehicle chargers, is not found by text match in the 2026 strategy",
+      summary:
+        "The 2023 strategy describes coordinating deployment of a secure network of electric vehicle chargers, zero-emission fueling infrastructure and zero-emission transit and school buses.\nClean energy, electric vehicle and zero-emission are not found by text match in the 2026 strategy, which lists the energy grid as critical infrastructure.",
+      category: "scope",
+      quotes: [
+        evidence("previous", "The Administration is coordinating the work of stakeholders across the Federal Government, industry, and SLTT to deploy a secure, interoperable network of electric vehicle chargers, zero-emission fueling infrastructure, and zero-emission transit and school buses.", 30),
+      ],
+      terms: ["clean energy","electric vehicle","zero-emission","smart grid"],
+      question:
+        "Does describing \"the energy grid\" rather than a \"clean energy future\" reflect a policy shift away from clean-energy-specific cyber programs, or concise high-level wording?",
+      placeholder: false,
+      classification: "substantive",
+      topic: "Clean energy grid cybersecurity",
+      dimensions: ["geography","policy"],
+      previousAssessment:
+        "The 2023 strategy devotes Objective 4.4, Secure Our Clean Energy Future, to distributed energy resources, electric vehicle chargers, zero-emission transit and related programs.",
+      currentAssessment:
+        "Clean-energy terms are not found by text match in the 2026 strategy, which lists the energy grid among critical infrastructure on PDF p. 5.",
+      change:
+        "Clean-energy-specific cybersecurity is not found by text match in the 2026 strategy.",
+      significance:
+        "Energy operators and clean-energy programs are named in the 2023 strategy.",
+      reviewerNote:
+        "Absence check: searched all 7 PDF pages of the 2026 strategy. PDF pp. 3 to 6 have a text layer. PDF p. 2, the signed introductory letter, is an image with no text layer, so it was checked by eye on the rendered page. PDF pp. 1 and 7 are the cover and back cover. Not found by text match: clean energy, renewable, decarboniz- (prefix), electric vehicle, smart grid, zero-emission. The 2026 strategy lists \"the energy grid\" on PDF p. 5. Listed as Dropped and framed as a question.",
+      findingStatus: "draft",
+    },
+    {
+      id: "dropped-4",
+      block: "dropped",
+      title: "Internet technical foundation work (BGP, DNS, IPv6) and digital identity are not found by text match in the 2026 strategy",
+      summary:
+        "The 2023 strategy calls for steps on Border Gateway Protocol vulnerabilities, unencrypted Domain Name System requests and slow IPv6 adoption, and for investments in digital identity solutions.\nThese topics are not found by text match in the 2026 strategy.",
+      category: "scope",
+      quotes: [
+        evidence("previous", "We must take steps to mitigate the most urgent of these pervasive concerns such as Border Gateway Protocol vulnerabilities, unencrypted Domain Name System requests, and the slow adoption of IPv6.", 28),
+        evidence("previous", "The Federal Government will encourage and enable investments in strong, verifiable digital identity solutions that promote security, accessibility and interoperability, financial and social inclusion, consumer privacy, and economic growth.", 30),
+      ],
+      terms: ["BGP","DNS","IPv6","digital identity"],
+      question:
+        "Will federal work on Internet routing and protocol security (BGP, DNS, IPv6) and digital identity standards continue through NIST and technical agencies, even though it does not appear in the 2026 strategy?",
+      placeholder: false,
+      classification: "substantive",
+      topic: "Internet technical foundation and digital identity",
+      dimensions: ["resilience"],
+      previousAssessment:
+        "The 2023 strategy devotes Objective 4.1 to BGP, unencrypted DNS and IPv6 adoption, and Objective 4.5 to a digital identity ecosystem.",
+      currentAssessment:
+        "These topics are not found by text match in the 2026 strategy.",
+      change:
+        "BGP, DNS, IPv6 and digital identity are not found by text match in the 2026 strategy.",
+      significance:
+        "Internet routing, DNS and digital identity underpin online services.",
+      reviewerNote:
+        "Absence check: searched all 7 PDF pages of the 2026 strategy. PDF pp. 3 to 6 have a text layer. PDF p. 2, the signed introductory letter, is an image with no text layer, so it was checked by eye on the rendered page. PDF pp. 1 and 7 are the cover and back cover. Not found by text match: BGP, Border Gateway, DNS, Domain Name System, IPv6, SDO, Standards Developing, digital identity, mobile driver, credential. Listed as Dropped and framed as a question.",
+      findingStatus: "draft",
+    },
+    {
+      id: "dropped-5",
+      block: "dropped",
+      title: "Federal incident-response measures (CIRCIA, CSRB) and infrastructure grant programs are not found by text match in the 2026 strategy",
+      summary:
+        "The 2023 strategy describes CIRCIA incident reporting to CISA and legislation to codify the Cyber Safety Review Board, and ties cybersecurity to infrastructure grant programs.\nCIRCIA, the CSRB and grants are not found by text match in the 2026 strategy, which says that in the event of an incident, recovery must be quick.",
+      category: "scope",
+      quotes: [
+        evidence("previous", "CIRCIA will require covered entities in critical infrastructure sectors to report covered cyber incidents to CISA within hours.", 16),
+        evidence("previous", "The Administration will work with Congress to pass legislation to codify the CSRB within DHS and provide it the authorities it needs to carry out comprehensive reviews of significant incidents.", 16),
+      ],
+      terms: ["CIRCIA","CSRB","NCIRP","CHIPS","grants"],
+      question:
+        "How will CIRCIA incident-reporting rulemaking, post-incident review bodies and federal infrastructure grant conditions be handled under the 2026 strategy's push to streamline cyber regulations?",
+      placeholder: false,
+      classification: "substantive",
+      topic: "Federal incident response (NCIRP, CIRCIA, CSRB)",
+      dimensions: ["policy","resilience"],
+      previousAssessment:
+        "The 2023 strategy devotes Objective 1.4 to CIRCIA incident reporting, codifying the Cyber Safety Review Board and updating incident response plans, and Objective 3.4 to cybersecurity in grant programs funded by the Bipartisan Infrastructure Law, the Inflation Reduction Act, and the CHIPS and Science Act.",
+      currentAssessment:
+        "CIRCIA, the CSRB, incident response plans and grants are not found by text match in the 2026 strategy, which says generally that recovery after an incident must be quick.",
+      change:
+        "These incident-response measures and grant programs are not found by text match in the 2026 strategy.",
+      significance:
+        "Incident reporting, post-incident review and grant conditions affect critical infrastructure operators.",
+      reviewerNote:
+        "Absence check: searched all 7 PDF pages of the 2026 strategy. PDF pp. 3 to 6 have a text layer. PDF p. 2, the signed introductory letter, is an image with no text layer, so it was checked by eye on the rendered page. PDF pp. 1 and 7 are the cover and back cover. Not found by text match: CIRCIA, CSRB, Cyber Safety Review Board, NCIRP, PPD, Bipartisan Infrastructure, Inflation Reduction, CHIPS, grant, grants. The 2026 strategy says on PDF p. 5: \"in the event of an incident, we must be able to recover quickly.\" Listed as Dropped and framed as a question.",
+      findingStatus: "draft",
+    },
+    {
+      id: "changed-12",
+      block: "changed",
+      title: "Length, pillars and implementation: 39 PDF pages, 5 pillars and 27 objectives become 7 PDF pages and 6 policy pillars that guide follow-on policy vehicles",
+      summary:
+        "The 2023 strategy runs to 39 PDF pages and includes an implementation section in which ONCD coordinates implementation and publishes an implementation plan.\nThe 2026 strategy runs to 7 PDF pages, summarizes its priorities in six policy pillars, and says these will guide action and resourcing through follow-on policy vehicles.",
       category: "structure",
-      quotes: [quote("previous"), quote("current")],
-    }),
-    item("added", 1, "A new section", "What the new section covers.", { quotes: [quote("current")] }),
-    item("dropped", 1, "A term with no text match", "Shown with a neutral question.", {
-      quotes: [quote("previous")],
-      question: "[Example question] Is this a change in emphasis, or only in wording?",
-    }),
+      quotes: [
+        evidence("previous", "Under the oversight of NSC staff and in coordination with OMB, ONCD will coordinate implementation of this strategy. ONCD will work with interagency partners to develop and publish an implementation plan to set out the Federal lines of effort necessary to implement this strategy.", 38),
+        evidence("current", "It explains the Administration’s priorities, summarized in six policy pillars, which will guide action and resourcing through the follow-on policy vehicles.", 3),
+      ],
+      terms: [],
+      question:
+        "When will the \"follow-on policy vehicles\" be published, and which office will coordinate implementation and public progress reporting?",
+      placeholder: false,
+      classification: "structural",
+      topic: "Strategic vision, length, pillars and implementation governance",
+      dimensions: ["scale"],
+      previousAssessment:
+        "The 2023 strategy has 39 PDF pages, 5 pillars, 27 strategic objectives and an implementation section assigning ONCD, with NSC staff and OMB, to coordinate implementation.",
+      currentAssessment:
+        "The 2026 strategy has 7 PDF pages and six policy pillars, and says they will guide action and resourcing through follow-on policy vehicles. It has no implementation section.",
+      change:
+        "The 2026 strategy is shorter: 7 PDF pages against 39, an 82.1%* reduction in pages, and about 1,918 words* against 14,764 words*, an 87.0%* reduction in words. * Our calculation from the printed figures; the report does not state it.",
+      significance:
+        "The difference in length and detail shapes how much each strategy says about individual programs.",
+      numericNote:
+        "Unit: PDF pages and words. 2023: 39 PDF pages and 14,764 words*. 2026: 7 PDF pages and 1,918 words*, counting the text layer (1,687 words*) plus the image-only p. 2 letter. Reductions: 82.1%* in pages and 87.0%* in words. The word counts depend on text extraction and on how the image-only letter is transcribed. * Our calculation from the printed figures; the report does not state it.",
+      reviewerNote:
+        "Structural finding, shown apart from the substantive findings. Page counts checked with pdfinfo. Word counts are from extracted text.",
+      findingStatus: "draft",
+    },
+    {
+      id: "changed-13",
+      block: "changed",
+      title: "Named federal agencies, centers, statutes and executive orders are not found by text match in the 2026 strategy",
+      summary:
+        "The 2023 strategy names agencies and centers such as CISA and Sector Risk Management Agencies, and names statutes and executive orders.\nThe 2026 strategy refers generally to the U.S. government, regulators and government leadership, and these names are not found by text match in it.",
+      category: "vocabulary",
+      quotes: [
+        evidence("previous", "CISA is the national coordinator for critical infrastructure security and resilience. In this role, CISA coordinates with Sector Risk Management Agencies (SRMAs) to enable the Federal Government to scale its coordination with critical infrastructure owners and operators across the United States.", 14),
+        evidence("current", "This strategy makes clear the course President Trump has pursued in cyberspace, and the direction the U.S. government will pursue with increasing impact.", 6),
+      ],
+      terms: [],
+      question:
+        "Is leaving out agency names a stylistic choice for a short presidential strategy, or does it leave interagency lead roles to be set in follow-on orders?",
+      placeholder: false,
+      classification: "structural",
+      topic: "Public-private collaboration and federal cyber centers",
+      dimensions: ["framing"],
+      previousAssessment:
+        "The 2023 strategy names ONCD, CISA, OMB, NIST, NSA, FBI, DOJ, DHS and other agencies, centers, statutes and executive orders.",
+      currentAssessment:
+        "The 2026 strategy refers generally to the U.S. government, regulators, government leadership and the military.",
+      change:
+        "The named agencies, centers, statutes and executive orders checked are not found by text match in the 2026 strategy.",
+      significance:
+        "Named agencies tell readers which office leads each line of effort.",
+      reviewerNote:
+        "Absence check: searched all 7 PDF pages of the 2026 strategy. PDF pp. 3 to 6 have a text layer. PDF p. 2, the signed introductory letter, is an image with no text layer, so it was checked by eye on the rendered page. PDF pp. 1 and 7 are the cover and back cover. Not found by text match: ONCD, CISA, OMB, NIST, NSA, FBI, DOJ, DHS, DOE, DoD, Cyber Command, Treasury, NSF, NTIA, SRMA, JCDC, NCIJTF, CTIIC, ISAC, ISAO, EO 14028, NSM-5, NSM-8, NSM-10, CIRCIA, CHIPS. Structural finding.",
+      findingStatus: "draft",
+    },
+    {
+      id: "changed-14",
+      block: "changed",
+      title: "Title, presidential letter and an image-only introductory letter",
+      summary:
+        "The 2023 strategy is titled National Cybersecurity Strategy, and President Biden's letter on PDF p. 2 has a text layer.\nThe 2026 strategy is titled President Trump's Cyber Strategy for America, and its signed introductory letter on PDF p. 2 is an image with no text layer; the letter refers to \"The National Cyber Strategy\".",
+      category: "structure",
+      quotes: [
+        evidence("previous", "This National Cybersecurity Strategy details the comprehensive approach my Administration is taking to better secure cyberspace and ensure the United States is in the strongest possible position to realize all the benefits and potential of our digital future.", 2),
+        letterImage("current", "The National Cyber Strategy outlines my priorities for ensuring that America remains unrivaled in cyberspace.", 2, "From the signed introductory letter on p. 2 of the 2026 PDF, which is an image with no text layer. Checked by eye on the rendered page."),
+      ],
+      terms: [],
+      question:
+        null,
+      placeholder: false,
+      classification: "structural",
+      topic: "Title, presidential branding and introductory letter format",
+      dimensions: ["framing"],
+      previousAssessment:
+        "The 2023 edition is titled National Cybersecurity Strategy (March 2023), and its signed presidential letter has a text layer.",
+      currentAssessment:
+        "The 2026 edition is titled President Trump's Cyber Strategy for America (March 2026). Its signed letter on PDF p. 2 is an image with no text layer, and the letter calls the document \"The National Cyber Strategy\".",
+      change:
+        "The title and the format of the introductory letter differ. The 2026 letter page cannot be searched by text.",
+      significance:
+        "A text search of the 2026 PDF skips the p. 2 letter, so readers and tools need to check that page by eye.",
+      numericNote:
+        "No figure is compared here. The p. 2 references are page numbers, not quantities.",
+      reviewerNote:
+        "Structural observation. The 2026 p. 2 quote is from the image-only letter and was checked by eye on the rendered page. The 2023 quote is from President Biden's letter on PDF p. 2, which has a text layer.",
+      findingStatus: "draft",
+    },
   ],
   stated: [],
-  reviewStatus: "placeholder",
-});
+  coverage: [
+    { topic: "Strategic vision, length, pillars and implementation governance", previousPages: [1,2,3,4,5,8,9,10,38,39], currentPages: [1,2,3,4,6], result: "structural", itemId: "changed-12", reviewed: false, note: "Structural: 39 PDF pages, 5 pillars, 27 objectives and ONCD, OMB and NSC implementation, against 7 PDF pages, 6 pillars and \"follow-on policy vehicles\". The 2026 p. 2 letter is an image with no text layer (changed-14)." },
+    { topic: "Critical infrastructure regulation and harmonization", previousPages: [11,12,13], currentPages: [4,5], result: "changed", itemId: "changed-1", reviewed: false, note: "Mandatory sector regulations and new statutory authority, against removing burdensome regulations and streamlining." },
+    { topic: "Responsibility allocation and software liability", previousPages: [8,9,23,24,25], currentPages: [3,5], result: "changed", itemId: "changed-2", reviewed: false, note: "Rebalancing responsibility away from end users, with software liability legislation and a safe harbor, against individual practical steps and \"address liability\" within streamlining." },
+    { topic: "Core critical infrastructure sectors (energy, finance, water, healthcare, food, telecom)", previousPages: [6,7,8,11,12,13], currentPages: [3,5], result: "unchanged", reviewed: false, note: "Both prioritize protecting energy, finance, water, healthcare and hospitals, food supply, and telecom and operational technology. Data centers are covered under added-1, and regulation under changed-1." },
+    { topic: "Data centers and AI infrastructure as critical infrastructure", previousPages: [], currentPages: [5,6], result: "added", itemId: "added-1", reviewed: false, note: "Data center and data centers are not found by text match in the 2023 strategy (all 39 PDF pages searched)." },
+    { topic: "Public-private collaboration and federal cyber centers", previousPages: [14,15], currentPages: [2,4], result: "structural", itemId: "changed-13", reviewed: false, note: "Structural: both call for public-private coordination, but CISA, SRMAs, ISACs, ISAOs, JCDC, NCIJTF and CTIIC are not found by text match in the 2026 strategy." },
+    { topic: "Federal incident response (NCIRP, CIRCIA, CSRB)", previousPages: [15,16,38], currentPages: [], result: "not-found", itemId: "dropped-5", reviewed: false, note: "CIRCIA, CSRB, NCIRP and PPD are not found by text match in the 2026 strategy (all 7 PDF pages, including the image-only p. 2 letter checked by eye). The 2026 strategy mentions quick recovery after an incident on PDF p. 5. Listed as dropped-5 and framed as a question." },
+    { topic: "Federal network modernization: zero trust, cloud and National Security Systems", previousPages: [11,16,17], currentPages: [5], result: "unchanged", reviewed: false, note: "Both prioritize zero-trust architecture, cloud transition, legacy modernization and National Security Systems. AI-powered defense is under changed-4, the board room under added-3, and competitive procurement under changed-8." },
+    { topic: "Corporate board room cyber governance", previousPages: [], currentPages: [5], result: "added", itemId: "added-3", reviewed: false, note: "Board room, boardroom and board of directors are not found by text match in the 2023 strategy (all 39 PDF pages searched)." },
+    { topic: "Offensive cyber, non-cyber response and private-sector disruption", previousPages: [18,19], currentPages: [2,4], result: "changed", itemId: "changed-3", reviewed: false, note: "Defending forward and nonprofit hubs, against explicit offensive cyber operations, responses outside the cyber realm, and incentives for private-sector disruption." },
+    { topic: "Threat intelligence sharing, victim notification and U.S. infrastructure abuse", previousPages: [20,21], currentPages: [4,5], result: "not-found", reviewed: false, note: "Open: the 2023 strategy details intelligence sharing, victim notification and rules on abuse of U.S. infrastructure on PDF pp. 20 and 21. The 2026 strategy refers broadly to detecting and confronting adversaries before a breach and to uprooting criminal infrastructure, without naming these mechanisms. No finding is published for this row. It stays open until human review decides whether the topic is covered in broader terms or not found." },
+    { topic: "Named state and criminal threat actors", previousPages: [6,7,8], currentPages: [3,4], result: "changed", itemId: "changed-11", reviewed: false, note: "China, PRC, Russia, Ukraine, North Korea, DPRK and ransomware are not found by text match in the 2026 strategy, which names Iran, Nicolas Maduro and online scammers in operational examples." },
+    { topic: "Operational deterrence claims", previousPages: [], currentPages: [3], result: "added", itemId: "added-4", reviewed: false, note: "Scammer, scammers, $15 billion, Maduro and narco-terrorist are not found by text match in the 2023 strategy (all 39 PDF pages searched)." },
+    { topic: "Ransomware, CRI and JRTF", previousPages: [7,8,21,22,34], currentPages: [], result: "not-found", itemId: "dropped-1", reviewed: false, note: "Ransomware, Counter-Ransomware, CRI, JRTF and ransom are not found by text match in the 2026 strategy (all 7 PDF pages, including the image-only p. 2 letter checked by eye)." },
+    { topic: "Cryptocurrency and blockchain", previousPages: [7,18,21,22], currentPages: [6], result: "changed", itemId: "changed-5", reviewed: false, note: "Illicit finance and AML/CFT, against supporting the security of cryptocurrencies and blockchain technologies." },
+    { topic: "Personal data privacy", previousPages: [23,24], currentPages: [5,6], result: "unchanged", reviewed: false, note: "Both affirm privacy protections. The 2026 strategy emphasizes the right to privacy for Americans and American data (PDF p. 5) and protecting user privacy from design to deployment (PDF p. 6). The 2023 strategy calls for federal privacy legislation, which the 2026 strategy does not name." },
+    { topic: "IoT security labeling, SBOMs, memory-safe languages, open-source and cyber insurance backstop", previousPages: [17,24,25,26], currentPages: [], result: "not-found", itemId: "dropped-2", reviewed: false, note: "IoT, labeling, SBOM, memory-safe, open-source, insurance and backstop are not found by text match in the 2026 strategy (all 7 PDF pages, including the image-only p. 2 letter checked by eye)." },
+    { topic: "Federal grants and research and development", previousPages: [25,26,27,28,29], currentPages: [4], result: "not-found", itemId: "dropped-5", reviewed: false, note: "Bipartisan Infrastructure Law, Inflation Reduction Act, CHIPS, grants, NSF and national labs are not found by text match in the 2026 strategy. The 2026 strategy mentions leveraging \"our private sector research base\" on PDF p. 4." },
+    { topic: "Federal procurement and accountability", previousPages: [26], currentPages: [5], result: "changed", itemId: "changed-8", reviewed: false, note: "False Claims Act enforcement through the Civil Cyber-Fraud Initiative, against competitive procurement and removing barriers to entry." },
+    { topic: "Internet technical foundation and digital identity", previousPages: [27,28,30,31], currentPages: [], result: "not-found", itemId: "dropped-4", reviewed: false, note: "BGP, DNS, IPv6, SDO, digital identity, mobile driver and credential are not found by text match in the 2026 strategy (all 7 PDF pages, including the image-only p. 2 letter checked by eye)." },
+    { topic: "Artificial intelligence and agentic AI", previousPages: [6,27,28,29], currentPages: [4,5,6], result: "changed", itemId: "changed-4", reviewed: false, note: "From an emerging risk and research topic to AI-powered defense, AI-enabled disruption, agentic and generative AI, and AI technology stack security." },
+    { topic: "Foreign AI platforms, free speech, ideological bias and cultural subversion", previousPages: [5,7,28], currentPages: [4,6], result: "added", itemId: "added-2", reviewed: false, note: "Foreign AI, low cost, ideological and cultural subversion are not found by text match in the 2023 strategy (all 39 PDF pages searched)." },
+    { topic: "Post-quantum cryptography and quantum computing", previousPages: [27,29], currentPages: [5,6], result: "unchanged", reviewed: false, note: "Both prioritize adopting post-quantum or quantum-resistant cryptography and quantum security." },
+    { topic: "Clean energy grid cybersecurity", previousPages: [5,9,29,30], currentPages: [], result: "not-found", itemId: "dropped-3", reviewed: false, note: "Clean energy, renewable, electric vehicle, smart grid and zero-emission are not found by text match in the 2026 strategy (all 7 PDF pages, including the image-only p. 2 letter checked by eye)." },
+    { topic: "Cyber workforce and talent pipeline", previousPages: [31,32], currentPages: [6], result: "changed", itemId: "changed-9", reviewed: false, note: "Raised to standalone Pillar 6, with vocational and technical schools and venture capital named. Diversity and equity framing is not found by text match in the 2026 strategy." },
+    { topic: "International coalitions, norms, partner capacity and human rights", previousPages: [3,5,33,34,35,36], currentPages: [3,4,5,6], result: "changed", itemId: "changed-6", reviewed: false, note: "Named multilateral bodies and human rights, against \"America first\" in cyberspace and fair cost-sharing with allies." },
+    { topic: "ICT/OT supply chains and vendor sourcing", previousPages: [36,37], currentPages: [4,5,6], result: "changed", itemId: "changed-7", reviewed: false, note: "Development at home or with allies and partners, against moving away from adversary vendors toward U.S. technologies." },
+    { topic: "State, local, Tribal and territorial (SLTT) role", previousPages: [2,8,11,21,25,30], currentPages: [5], result: "changed", itemId: "changed-10", reviewed: false, note: "Described in 2026 as \"a complement to—not a substitute for—our national cybersecurity efforts.\"" },
+    { topic: "Title, presidential branding and introductory letter format", previousPages: [1,2,3], currentPages: [1,2], result: "structural", itemId: "changed-14", reviewed: false, note: "Structural: the title changes, and the 2026 introductory letter on PDF p. 2 is an image with no text layer." },
+  ],
+  reviewStatus: "draft",
+};
 
 export const changePages: ChangePage[] = [
   ataDraftPage,
   ic3_2024DraftPage,
   ic3DraftPage,
   cisaDraftPage,
-  lightPage("national-cyber-strategy-2026", ["federal-cyber-policy", "critical-infrastructure"], null),
+  ncsDraftPage,
 ];
