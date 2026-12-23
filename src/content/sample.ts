@@ -1521,7 +1521,7 @@ const ataDraftPage: ChangePage = {
       significance:
         "A reader comparing Iran's outlook across the two editions is comparing a judgment made before the campaign with one made during it.",
       reviewerNote:
-        "Draft. Compared the Iran and Middle East conflict passages of the 2025 report (pp. 22 to 25) with the Middle East and Iran passages of the 2026 report (pp. 29 to 32). Iran's weapons status (changed-11), Iran's cyber intent (changed-12) and the Syria, HAMAS and Hizballah comparison (changed-24) are separate findings and are not repeated here. Page 29 of the 2026 report has no text layer in the dni.gov copy, so that quote cites the Senate Select Committee copy.",
+        "Compared the Iran and Middle East conflict passages of the 2025 report (pp. 22 to 25) with the Middle East and Iran passages of the 2026 report (pp. 29 to 32). Iran's weapons status (changed-11), Iran's cyber intent (changed-12) and the Syria, HAMAS and Hizballah comparison (changed-24) are separate findings and are not repeated here. Page 29 of the 2026 report has no text layer in the dni.gov copy, so that quote cites the Senate Select Committee copy.",
       findingStatus: "reviewed",
     },
     {
@@ -1578,7 +1578,7 @@ const ataDraftPage: ChangePage = {
       significance:
         "Both editions assess the same actors, so this is a change in the assessment over time, not a new topic. A reader can check the 2025 expectation that HAMAS could fight again against the 2026 statement that it has restored some capabilities.",
       reviewerNote:
-        "Draft. Compared 2025 pp. 23 and 25 with 2026 pp. 30 and 31. ISIS and al-Qa'ida in Syria (2026 p. 31) is part of the membership and reconstitution finding (added-3) and is not repeated here. The 2026 quotes are on pages that have a text layer in the dni.gov copy.",
+        "Compared 2025 pp. 23 and 25 with 2026 pp. 30 and 31. ISIS and al-Qa'ida in Syria (2026 p. 31) is part of the membership and reconstitution finding (added-3) and is not repeated here. The 2026 quotes are on pages that have a text layer in the dni.gov copy.",
       findingStatus: "reviewed",
     },
     {
