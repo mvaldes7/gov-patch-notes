@@ -1,6 +1,6 @@
 import type { ChangePage, Edition, Quote, Series, SourceLink } from "./types";
 
-// The ODNI 2025-2026 and CISA 2024-2025 change pages are reviewed; the IC3 and National Cyber Strategy change pages are drafts based on checked source quotes.
+// The ODNI 2025-2026, CISA 2024-2025 and both FBI IC3 change pages are reviewed; the National Cyber Strategy change page is a draft based on checked source quotes.
 // Every change page now carries checked source quotes; none is a placeholder.
 
 const CHECKED = "2026-12-08";
@@ -1903,8 +1903,8 @@ const ataDraftPage: ChangePage = {
 // quote is the page the quote is printed on.
 //
 // Findings are classified: "substantive" where the assessment itself changed, "structural" where
-// only the organization, terminology or presentation changed. The page stays `draft` until a person
-// has checked it. Our Take stays unpublished: it renders only with Mike's
+// only the organization, terminology or presentation changed. The page is reviewed after Mike's
+// human review (Dec 27, 2026). Our Take stays unpublished: it renders only with Mike's
 // approval.
 //
 // Table rows are quoted with the column spacing collapsed to single spaces. The words, numbers and
@@ -1979,7 +1979,7 @@ const ic3_2024DraftPage: ChangePage = {
         "Unit: complaints filed with IC3 and losses as reported in the complaint. Denominator: none; both are totals for the calendar year. Window: 2023 against 2024. Definition: complaint-based, self-reported by victims; the 2023 figure is described as potential losses and the 2024 figure as losses. IC3 states the figures are conservative and not a count of real-world crime.",
       reviewerNote:
         "The 2024 introduction on p. 3 gives the loss figure and the record framing; the complaint and loss totals are on p. 4. The 33 percent is printed on p. 4 in a graphic labelled 'Increase in Losses from 2023' and again in the footnote under it, which says 'a 33 percent increase from 2023'. The graphic text is an image, so the quote check cannot read it; it was checked by eye on the rendered page. Our check*: $16.6 billion against $12.5 billion is +32.8%*, consistent with 33 percent, but the 2023 figure is described as potential losses and the 2024 figure as losses. Both editions warn that complaints can be duplicates and that counts do not equal the number of people filing. * Our calculation from the printed figures; the report does not state it.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
       quoteLayout: "rows",
     },
     {
@@ -2014,7 +2014,7 @@ const ic3_2024DraftPage: ChangePage = {
         "Unit: complaints and adjusted losses in US dollars as recorded in the crime-type loss table. Denominator: none; category totals. Window: 2023 against 2024. Sources: the 2023 extracts are from the 2023 crime-type tables (pp. 20 and 21); the 2024 extracts are the 2024 column of the 2024 three-year tables (pp. 18 and 19). Definition: the crime type as assigned by IC3 analysts during complaint review. The 2023 narrative rounds the same figure to $4.57 billion.",
       reviewerNote:
         "The 2024 three-year table repeats the 2023 figure, and the same 2023 value was checked against the 2023 edition's own table on p. 21. The 2023 narrative on p. 12 gives the rounded form of the figure.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
       quoteLayout: "rows",
     },
     {
@@ -2068,7 +2068,7 @@ const ic3_2024DraftPage: ChangePage = {
         "Unit: complaints and losses in US dollars. Denominator: none; panel totals. Window: 2023 against 2024. Definition: the 2023 report describes investment fraud with a reference to cryptocurrency; the 2024 report labels a Cryptocurrency Investment panel. The inclusion rules are not shown to be identical. The 2024 report's stated 47 percent matches the arithmetic on the two published totals: $5.8 billion divided by $3.96 billion is 1.465*, a rise of 46.5 percent*. * Our calculation from the printed figures; the report does not state it.",
       reviewerNote:
         "The 2024 panel states '47% Increase in Losses from 2023' and '29% Increase in Complaints from 2023' on p. 36, both quoted above. The 47 percent was checked against the two published loss totals and is consistent with them. The 2023 report states a loss total for this category on p. 12 but no complaint count was found for it by text match, so the 29 percent is not compared. The separate cryptocurrency descriptor totals are handled separately and are not the same measure.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
       quoteLayout: "rows",
     },
     {
@@ -2103,7 +2103,7 @@ const ic3_2024DraftPage: ChangePage = {
         "Unit: complaints and adjusted losses in US dollars from the crime-type tables. Denominator: none; category totals. Window: 2023 against 2024. Sources: the 2023 extracts are from the 2023 crime-type tables (pp. 20 and 21); the 2024 extracts are the 2024 column of the 2024 three-year tables (pp. 18 and 19). Definition: the crime type as assigned by IC3 analysts. The 2024 report discusses extortion and sextortion separately in its cryptocurrency section, so category boundaries differ in detail between the table and the body text.",
       reviewerNote:
         "No cause is inferred from the totals. The 2024 report's complaint total for this category is also listed on p. 9.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
       quoteLayout: "rows",
     },
     {
@@ -2148,7 +2148,7 @@ const ic3_2024DraftPage: ChangePage = {
         "Unit: complaints and adjusted losses in US dollars from the crime-type tables. Denominator: none; category totals. Window: 2023 against 2024. Sources: the 2023 extracts are from the 2023 crime-type tables (pp. 20 and 21); the 2024 extracts are the 2024 column of the 2024 three-year tables (pp. 18 and 19). Definition: Personal Data Breach and Data Breach are separate crime types in both editions and are not added together or compared with each other.",
       reviewerNote:
         "The two categories are kept apart on purpose. The 2024 cyber-threat aggregate on p. 12 groups data breaches with ransomware and other attack vectors, which is a different scope again.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
       quoteLayout: "rows",
     },
     {
@@ -2183,7 +2183,7 @@ const ic3_2024DraftPage: ChangePage = {
         "Unit: complaints and adjusted losses in US dollars from the crime-type tables. Denominator: none; category totals. Window: 2023 against 2024. Sources: the 2023 extracts are from the 2023 crime-type tables (pp. 20 and 21); the 2024 extracts are the 2024 column of the 2024 three-year tables (pp. 18 and 19). Definition: the crime type as assigned by IC3 analysts. These are complaint counts, not an estimate of phishing activity.",
       reviewerNote:
         "The page does not treat the complaint count as a measure of incidence.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
       quoteLayout: "rows",
     },
     {
@@ -2218,7 +2218,7 @@ const ic3_2024DraftPage: ChangePage = {
         "Unit: complaints and adjusted losses in US dollars from the crime-type tables. Denominator: none; category totals. Window: 2023 against 2024. Sources: the 2023 extracts are from the 2023 crime-type tables (pp. 20 and 21); the 2024 extracts are the 2024 column of the 2024 three-year tables (pp. 18 and 19). Definition: the crime type as assigned by IC3 analysts, not a survey of employment scam activity.",
       reviewerNote:
         "The loss figure is a total across complaints, so a change in it reflects the mix of complaints as well as their count.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
       quoteLayout: "rows",
     },
     {
@@ -2253,7 +2253,7 @@ const ic3_2024DraftPage: ChangePage = {
         "Unit: complaints and adjusted losses in US dollars from the crime-type tables. Denominator: none; category totals. Window: 2023 against 2024. Sources: the 2023 extracts are from the 2023 crime-type tables (pp. 20 and 21); the 2024 extracts are the 2024 column of the 2024 three-year tables (pp. 18 and 19). Definition: the crime type as assigned by IC3 analysts. The total is not divided by the complaint count here, because the two move in opposite directions.",
       reviewerNote:
         "The 2024 report also records a rise in tech-support scams aimed at older adults in its cyber-enabled fraud section on p. 11.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
       quoteLayout: "rows",
     },
     {
@@ -2298,7 +2298,7 @@ const ic3_2024DraftPage: ChangePage = {
         "Unit: complaints and adjusted losses in US dollars from the crime-type tables. Denominator: none; category totals. Window: 2023 against 2024. Sources: the 2023 extracts are from the 2023 crime-type tables (pp. 20 and 21); the 2024 extracts are the 2024 column of the 2024 three-year tables (pp. 18 and 19). Definition: the same crime type in both editions; the 2023 edition prints Non-payment/Non-Delivery and the 2024 edition prints Non-Payment/Non-Delivery.",
       reviewerNote:
         "The label difference is treated as vocabulary. No category boundary change is inferred.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
       quoteLayout: "rows",
     },
     {
@@ -2353,7 +2353,7 @@ const ic3_2024DraftPage: ChangePage = {
         "Unit: complaints and adjusted losses in US dollars. Denominator: none; category totals. Window: 2023 against 2024. Sources: the 2023 extracts are from the 2023 crime-type tables (pp. 20 and 21); the 2024 extracts are the 2024 column of the 2024 three-year tables (pp. 18 and 19). Definition: the 2023 overview's prose rounds the loss figure to 2.9 billion; the table value $2,946,830,270 is used for the comparison, and the 2024 edition's table carries the same 2023 value.",
       reviewerNote:
         "The 2024 edition spells the category out in full where the 2023 table used BEC. The 2023 narrative's rounded figure is not used for the numeric comparison.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
       quoteLayout: "rows",
     },
     {
@@ -2398,7 +2398,7 @@ const ic3_2024DraftPage: ChangePage = {
         "Unit: complaints and adjusted losses in US dollars from the crime-type tables. Denominator: none; category totals. Window: 2023 against 2024. Sources: the 2023 extracts are from the 2023 crime-type tables (pp. 20 and 21); the 2024 extracts are the 2024 column of the 2024 three-year tables (pp. 18 and 19). Definition: the same crime type in both editions.",
       reviewerNote:
         "The label difference is treated as vocabulary. No substantive change to the category's scope is inferred from it.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
       quoteLayout: "rows",
     },
     {
@@ -2443,7 +2443,7 @@ const ic3_2024DraftPage: ChangePage = {
         "Unit: complaints and adjusted losses in US dollars from the crime-type tables. Denominator: none; category totals. Window: 2023 against 2024. Sources: the 2023 extracts are from the 2023 crime-type tables (pp. 20 and 21); the 2024 extracts are the 2024 column of the 2024 three-year tables (pp. 18 and 19). Definition: the crime type as assigned by IC3 analysts.",
       reviewerNote:
         "The 2024 extracts on this card show only the 2024 column of the three-year tables.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
       quoteLayout: "rows",
     },
     {
@@ -2487,8 +2487,8 @@ const ic3_2024DraftPage: ChangePage = {
       numericNote:
         "Unit: complaints and adjusted losses in US dollars from the crime-type tables. Denominator: none; category totals. Window: 2023 against 2024. Sources: the 2023 extracts are from the 2023 crime-type tables (pp. 20 and 21); the 2024 extracts are the 2024 column of the 2024 three-year tables (pp. 18 and 19). Definition: both editions footnote that ransomware adjusted losses exclude lost business, time, wages, files and equipment and third-party remediation, and that entities which report no loss create an artificially low rate. The 3,156 count is also shown on p. 9 of the 2024 report.",
       reviewerNote:
-        "The 9 percent in the 2024 introduction on p. 3 sits in a sentence about critical infrastructure and does not say which complaints it counts. The 11.7 percent* is our calculation from the table's totals (3,156 against 2,825), not a figure the report states. The page leads with the 2024 introduction's 9 percent, the figure the FBI states in prose, and keeps the 11.7 percent* as a starred calculation note. The question of which complaints the 9 percent covers is left open for a person. The loss footnote in the 2024 report is on p. 10 and in the table itself.",
-      findingStatus: "draft",
+        "The 9 percent in the 2024 introduction on p. 3 sits in a sentence about critical infrastructure and does not say which complaints it counts. The 11.7 percent* is our calculation from the table's totals (3,156 against 2,825), not a figure the report states. The page leads with the 2024 introduction's 9 percent, the figure the FBI states in prose, and keeps the 11.7 percent* as a starred calculation note. Which complaints the 9 percent covers is not specified in that sentence. The loss footnote in the 2024 report is on p. 10 and in the table itself.",
+      findingStatus: "reviewed",
       quoteLayout: "rows",
     },
     {
@@ -2537,7 +2537,7 @@ const ic3_2024DraftPage: ChangePage = {
         "Unit: complaints and losses in US dollars from the age-group tables. Denominator: none; cohort totals. Window: 2023 against 2024. Definition: complaints that carry an associated age range. Both editions state that complaints without an age range are excluded from these tables, so the cohort totals do not cover every complaint.",
       reviewerNote:
         "The 2024 elder-fraud section on pp. 26 to 33 repeats the 60 and older headline on p. 27: 147,127 complaints, the same count as the p. 8 age-group table, and $4.885 billion in losses (the p. 8 table prints $4.8 billion), with 46% more complaints and 43% more losses than 2023. The section's other panels, such as complainants who lost more than $100,000 and the average loss, are different measures and are not compared here. The 2023 age-group table is on p. 17 and its footnote is on the same page.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
       quoteLayout: "rows",
     },
     {
@@ -2590,7 +2590,7 @@ const ic3_2024DraftPage: ChangePage = {
         "Unit: complaints and losses in US dollars. Denominator: none; totals for the defined scope. Window: 2023 against 2024, but the scopes differ. Definition: the 2024 cyber-threat scope includes several attack vectors and covers all sectors; the 2023 figure covers ransomware only and only critical-infrastructure organisations.",
       reviewerNote:
         "These two figures are not compared as a year-over-year pair. The 2024 critical-infrastructure count of 4,878 covers cyber threats as a group; the 2023 figure of 1,193 covers ransomware only. The page records the difference in what each count covers and does not conclude that IC3 changed what it counts. Absence check: searched all 34 pages of the 2023 report for Cyber Threats and for a critical-infrastructure aggregate. All 34 pages of the 2023 report returned text (p. 1 is a cover image whose only text is the running footer), so the search covered the whole document. Not found by text match: a Cyber Threats aggregate. The phrase cyber threat appears only in generic sentences on p. 3, and the only critical-infrastructure complaint count found is the ransomware figure on p. 13. Critical infrastructure also appears on p. 10 (a recovery example) and p. 14 (the ransomware variant list), with no count for other cyber threats.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
       quoteLayout: "rows",
     },
     {
@@ -2631,8 +2631,8 @@ const ic3_2024DraftPage: ChangePage = {
       numericNote:
         "Unit: variant names in a top-five ranking. Denominator: none; the ranking covers a named population. Window: 2023 against 2024. Definition: the 2023 ranking is limited to critical-infrastructure sectors and the 2024 ranking counts IC3 complaints, so the two populations differ.",
       reviewerNote:
-        "The underlying chart populations should be checked before this is described as a change in which variants lead. The 2024 accessibility description on p. 12 gives the same five variants. Absence check: searched all 34 pages of the 2023 report for RansomHub and FOG and found neither on any page, and found PLAY only as part of 'Play-to-Earn Games' in a public service announcement title on p. 34. The 2023 variant list on p. 14 does not name RansomHub, FOG or PLAY. Not found by text match.",
-      findingStatus: "draft",
+        "This finding does not establish a change in which variants lead, because the underlying chart populations are not shown to be the same. The 2024 accessibility description on p. 12 gives the same five variants. Absence check: searched all 34 pages of the 2023 report for RansomHub and FOG and found neither on any page, and found PLAY only as part of 'Play-to-Earn Games' in a public service announcement title on p. 34. The 2023 variant list on p. 14 does not name RansomHub, FOG or PLAY. Not found by text match.",
+      findingStatus: "reviewed",
       quoteLayout: "rows",
     },
     {
@@ -2683,7 +2683,7 @@ const ic3_2024DraftPage: ChangePage = {
         "No figure is compared here. The quotes are the caveat sentences themselves; the 2023 caveat is on p. 33 and the 2024 caveat on p. 44.",
       reviewerNote:
         "The appendix renumbering is structural and is recorded here rather than as a separate finding. Both appendices carry the duplicate-complaint and complaint-count caveats.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
       quoteLayout: "rows",
     },
     {
@@ -2734,8 +2734,8 @@ const ic3_2024DraftPage: ChangePage = {
       numericNote:
         "Unit: complaints and losses in US dollars from the accessibility description of the 2024 chart. Denominator: 38% of 2024 complaints received and 83% of 2024 losses, as stated by the report. Window: 2024 only. Definition: the crime types the report says are generally considered to be cyber-enabled fraud. An equivalent aggregate was not found by text match in the 2023 edition (all 34 pages searched; see the reviewer note), so no year-over-year figure is computed here.",
       reviewerNote:
-        "What is new is the Cyber-Enabled Fraud section and its aggregate in the 2024 report, not the fraud it counts. Absence check: searched all 34 pages of the 2023 report for cyber-enabled, a fraud-wide total and similar phrases. All 34 pages of the 2023 report returned text (p. 1 is a cover image whose only text is the running footer), so the search covered the whole document. Not found by text match: an aggregate of this kind. Terms searched: cyber-enabled, cyber-enabled fraud and fraud-wide, also with spaces removed. The two hits for cyber-enabled are on p. 4 (the IC3 mission sentence, 'suspected cyber- enabled criminal activity') and p. 15 (a sentence about law-enforcement operations in India, 'cyber-enabled financial crimes'). Neither is an aggregate. The 2024 report's own list of included crime types is on p. 11. Confirm the basket before any year-over-year comparison is published.",
-      findingStatus: "draft",
+        "What is new is the Cyber-Enabled Fraud section and its aggregate in the 2024 report, not the fraud it counts. Absence check: searched all 34 pages of the 2023 report for cyber-enabled, a fraud-wide total and similar phrases. All 34 pages of the 2023 report returned text (p. 1 is a cover image whose only text is the running footer), so the search covered the whole document. Not found by text match: an aggregate of this kind. Terms searched: cyber-enabled, cyber-enabled fraud and fraud-wide, also with spaces removed. The two hits for cyber-enabled are on p. 4 (the IC3 mission sentence, 'suspected cyber- enabled criminal activity') and p. 15 (a sentence about law-enforcement operations in India, 'cyber-enabled financial crimes'). Neither is an aggregate. The 2024 report's own list of included crime types is on p. 11. This page publishes no year-over-year comparison for this aggregate.",
+      findingStatus: "reviewed",
       quoteLayout: "rows",
     },
     {
@@ -2784,7 +2784,7 @@ const ic3_2024DraftPage: ChangePage = {
         "No figure is compared here. Page counts: the 2023 report has 34 pages and the 2024 report 47; the 2024 elder-fraud section runs pp. 26–33 (8 pages) and the cryptocurrency-fraud section pp. 34–40 (7 pages). The headline figures for complainants aged 60 and older and for cryptocurrency investment fraud are compared in the findings on complainants aged 60 and older and on cryptocurrency-related investment fraud.",
       reviewerNote:
         "What is new is the two standalone 2024 report sections, not elder fraud or cryptocurrency fraud themselves. The 2023 report carries figures for both topics in other sections: the age-group chart on p. 17, the investment section on p. 12 and the cryptocurrency descriptor rows on pp. 20 and 21. Absence check: searched all 34 pages of the 2023 report for elder fraud, cryptocurrency fraud, elder, older adults and cryptocurrency, and read the 2023 contents on p. 2. All 34 pages returned text (p. 1 is a cover image whose only text is the running footer). Not found by text match: the phrase elder fraud or the phrase cryptocurrency fraud on any page, or either heading in the contents. Elder occurs once, on p. 3; older adults on pp. 15 and 34; cryptocurrency on pp. 11, 12, 20, 21 and 34. The same report also adds Crime Types by Age Groups tables (pp. 24–25, counts and losses) and Appendix E: Educational Materials Published (p. 47), recorded in the coverage audit.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
       quoteLayout: "rows",
     },
     {
@@ -2832,7 +2832,7 @@ const ic3_2024DraftPage: ChangePage = {
         "No figure is compared here. The quotes are section headings and sentences from the sections; the case examples were not compared item by item.",
       reviewerNote:
         "What is new is the standalone Positive Impact section in the 2024 report, not the operations or results it describes. Absence check: searched all 34 pages of the 2023 report for positive impact, operation level, success stories and rat successes. All 34 pages returned text (p. 1 is a cover image whose only text is the running footer). Not found by text match: positive impact or operation level on any page, or a Positive Impact heading in the 2023 contents on p. 2. Success stories appears on p. 15 ('Investigative Success Stories') and RAT successes in the contents on p. 2 and as a heading on p. 10.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
       quoteLayout: "rows",
     },
     {
@@ -2894,7 +2894,7 @@ const ic3_2024DraftPage: ChangePage = {
         "Unit: complaints and losses in US dollars from the descriptor rows. Denominator: none; descriptor totals, which sit on top of the crime types rather than replacing them. Window: 2023 against 2024. Definition: IC3's footnotes (2023 p. 20, 2024 p. 9) say a descriptor relates to the medium or tool used to facilitate the crime and is available only after a crime type has been selected. The 2024 cryptocurrency chart prints '66% Increase in Losses' on p. 35 and does not name a baseline; the page leads with that figure, which the FBI states. Printed Cryptocurrency loss totals: $3,809,090,856 (2023 p. 21) and $9,322,335,911 (2024 p. 10). Their ratio is 2.447*, a rise of 144.7 percent*, kept here as a starred calculation note. * Our calculation from the printed figures; the report does not state it.",
       reviewerNote:
         "What was removed is the Cryptocurrency Wallet descriptor row from the crime-type tables, not wallet-related crime. The Cryptocurrency descriptor is kept in both editions. Absence check: searched all 47 pages of the 2024 report for Cryptocurrency Wallet and for wallet on its own. Every page returned text (p. 1 is a cover image whose only text is the running footer), so the search covered the whole document. Not found by text match: wallet on any page. The three-year tables were searched separately for descriptor, cryptocurrency and wallet: none on 2024 pp. 18 and 19 and none on 2023 pp. 22 and 23. The word descriptor occurs on pp. 9, 10, 28, 29, 37 and 38, each time for the Cryptocurrency descriptor. Listed under Dropped as a structural change to the tables; the wallet figures are not found by text match in the 2024 report, so the missing row is not by itself evidence that wallet-related crime fell.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
       quoteLayout: "rows",
     },
   ],
@@ -2913,60 +2913,60 @@ const ic3_2024DraftPage: ChangePage = {
     },
   ],
   coverage: [
-    { topic: "Overall complaints and reported losses", previousPages: [3, 7, 16], currentPages: [3, 4, 7], result: "changed", itemId: "changed-1", reviewed: false, note: "Quote and page match both PDFs by a machine text check; not yet checked by a person. The p. 4 graphic label '33% Increase in Losses from 2023' is image text and was checked by eye. A person should check the framing of the loss increase before the page is marked reviewed." },
-    { topic: "Investment fraud", previousPages: [3, 12, 20, 21], currentPages: [9, 10, 18, 19], result: "changed", itemId: "changed-2", reviewed: false, note: "Table values match both PDFs by a machine text check; not yet checked by a person. Category definitions still open." },
-    { topic: "Cryptocurrency investment fraud", previousPages: [12], currentPages: [35, 36, 37, 38], result: "changed", itemId: "changed-3", reviewed: false, note: "Inclusion rules across the two editions are not shown to be identical. The 2024 report's 47 percent matches the arithmetic on the two published loss totals: $3.96 billion to $5.8 billion is 46.5 percent*. * Our calculation from the printed figures; the report does not state it." },
-    { topic: "Extortion", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", itemId: "changed-4", reviewed: false, note: "Table values match both PDFs by a machine text check; not yet checked by a person." },
-    { topic: "Personal data breach", previousPages: [20, 21], currentPages: [9, 10, 12, 18, 19], result: "changed", itemId: "changed-5", reviewed: false, note: "Kept separate from the Data Breach category. Table values match both PDFs by a machine text check; not yet checked by a person." },
-    { topic: "Phishing and spoofing", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", itemId: "changed-6", reviewed: false, note: "Table values match both PDFs by a machine text check; not yet checked by a person." },
-    { topic: "Employment fraud", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", itemId: "changed-7", reviewed: false, note: "Table values match both PDFs by a machine text check; not yet checked by a person." },
-    { topic: "Tech support fraud", previousPages: [3, 15, 20, 21], currentPages: [9, 10, 11, 18, 19], result: "changed", itemId: "changed-8", reviewed: false, note: "Table values match both PDFs by a machine text check; not yet checked by a person." },
-    { topic: "Non-payment and non-delivery", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", itemId: "changed-9", reviewed: false, note: "Label capitalisation treated as vocabulary only." },
-    { topic: "Business email compromise", previousPages: [3, 11, 20, 21], currentPages: [9, 10, 15, 18, 19], result: "changed", itemId: "changed-10", reviewed: false, note: "Table values used for the comparison; the 2023 narrative rounds the same figure. A person should decide whether a near-flat complaint count is worth a finding of its own." },
-    { topic: "Confidence and romance fraud", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", itemId: "changed-11", reviewed: false, note: "Label change treated as vocabulary only." },
-    { topic: "Credit card and check fraud", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", itemId: "changed-12", reviewed: false, note: "Table values match both PDFs by a machine text check; not yet checked by a person." },
-    { topic: "Ransomware", previousPages: [3, 13, 14, 20, 21], currentPages: [3, 9, 10, 12, 15, 18, 19], result: "changed", itemId: "changed-13", reviewed: false, note: "The 2024 introduction's 9 percent on p. 3 sits in a sentence about critical infrastructure and does not say which complaints it counts; the table's 3,156 and 2,825 give 11.7 percent*. The page leads with the 2024 introduction's 9 percent and keeps 11.7 percent* as a starred calculation note (Mike, Dec 19, 2026). A person should decide which complaints the 9 percent covers. * Our calculation from the printed figures; the report does not state it." },
-    { topic: "Complainants aged 60 and older", previousPages: [3, 17], currentPages: [3, 8, 26, 27, 28, 29, 30, 31, 32, 33], result: "changed", itemId: "changed-14", reviewed: false, note: "Both editions exclude complaints without an associated age range. The 2024 elder-fraud section repeats the 147,127 complaint count from the age-group table and prints $4.885 billion in losses (p. 27) where the table prints $4.8 billion; its other panels are different measures and are not compared." },
-    { topic: "Cyber-enabled fraud aggregate", previousPages: [], currentPages: [11], result: "added", itemId: "added-1", reviewed: false, note: "Added (structural): the 2024 report has a Cyber-Enabled Fraud section (p. 11) with its own aggregate. An equivalent aggregate was not found by text match in the 2023 report; all 34 pages returned text. The category basket needs to be confirmed before any year-over-year comparison. The two hits for cyber-enabled in the 2023 report are on pp. 4 and 15; neither is an aggregate." },
-    { topic: "Cyber threats aggregate", previousPages: [13, 14], currentPages: [12, 15], result: "structural", itemId: "changed-16", reviewed: false, note: "The 2024 report's cyber-threat language covers ransomware, viruses and malware, data breaches, Denial of Service attacks and other attack vectors. The 2023 critical-infrastructure count is for ransomware only. The two counts are not the same scope and are not compared." },
-    { topic: "Dedicated report sections", previousPages: [12, 17], currentPages: [26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40], result: "added", itemId: "added-2", reviewed: false, note: "The 2024 report gives elder fraud (pp. 26 to 33) and cryptocurrency fraud (pp. 34 to 40) their own sections. Absence check: searched all 34 pages of the 2023 report. Not found by text match: the phrase elder fraud on any page, the phrase cryptocurrency fraud on any page, or either heading in the 2023 contents on p. 2. Elder occurs once, on p. 3; older adults on pp. 15 and 34; cryptocurrency on pp. 11, 12, 20, 21 and 34. The 2023 report carries figures for both topics in other sections (age-group table p. 17, investment section p. 12, descriptor tables pp. 20 and 21), so this is recorded as a change in how the report is organised with no new measure. Recorded under added-2, an Added finding tagged structural: what is new is the two standalone 2024 report sections, not elder fraud or cryptocurrency fraud themselves. A person should confirm." },
-    { topic: "Ransomware variant rankings", previousPages: [14], currentPages: [12], result: "structural", itemId: "changed-18", reviewed: false, note: "The stated populations differ. The underlying chart populations should be checked before this is read as a change in which variants lead." },
-    { topic: "Data and methodology caveats", previousPages: [30, 31, 32, 33], currentPages: [41, 42, 43, 44], result: "structural", itemId: "changed-19", reviewed: false, note: "The caveats are continuous; the appendix lettering changes between the editions." },
-    { topic: "Crime-type table descriptors", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "structural", itemId: "dropped-1", reviewed: false, note: "Both editions print descriptors under the crime-type tables. 2023 pp. 20 and 21 list Cryptocurrency and Cryptocurrency Wallet; 2024 pp. 9 and 10 list Cryptocurrency only. Neither edition's three-year tables carry descriptor rows. A wallet descriptor was not found by text match in the 2024 report. The wallet descriptor is listed under Dropped as dropped-1, a structural change to the tables; a person should confirm before it is read as a removal." },
-    { topic: "Identity theft", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", reviewed: false, note: "Both editions' tables give different complaint and loss figures: 19,778 to 21,403 complaints and $126,203,809 to $174,354,745 in losses. Not written up as a finding." },
-    { topic: "Government impersonation", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", reviewed: false, note: "14,190 to 17,367 complaints and $394,050,518 to $405,624,084 in losses. Not written up as a finding." },
-    { topic: "Harassment and stalking", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", reviewed: false, note: "9,587 to 11,672 complaints and $9,677,332 to $10,611,223 in losses. Not written up as a finding." },
-    { topic: "Real estate fraud", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", reviewed: false, note: "9,521 to 9,359 complaints and $145,243,348 to $173,586,820 in losses. Not written up as a finding." },
-    { topic: "Other crime types", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", reviewed: false, note: "8,808 to 12,318 complaints and $240,053,059 to $280,278,325 in losses. Not written up as a finding." },
-    { topic: "Advanced fee fraud", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", reviewed: false, note: "8,045 to 7,097 complaints and $134,516,577 to $102,074,512 in losses. Not written up as a finding." },
-    { topic: "Lottery, sweepstakes and inheritance", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", reviewed: false, note: "4,168 to 3,690 complaints and $94,502,836 to $102,212,250 in losses. Not written up as a finding." },
-    { topic: "Overpayment", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", reviewed: false, note: "4,144 to 2,705 complaints and $27,955,195 to $21,452,521 in losses. The 2,705 figure belongs to this category and not to ransomware." },
-    { topic: "Data breach", previousPages: [20, 21], currentPages: [9, 10, 12, 18, 19], result: "changed", reviewed: false, note: "3,727 to 3,204 complaints and $534,397,222 to $364,855,818 in losses. Published as a separate category from personal data breach and not written up as a finding." },
-    { topic: "Crimes against children", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", reviewed: false, note: "2,361 to 4,472 complaints and $2,031,485 to $519,424 in losses. Not written up as a finding." },
-    { topic: "Threats of violence", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", reviewed: false, note: "1,697 to 1,360 complaints and $13,531,178 to $1,842,186 in losses. Not written up as a finding." },
-    { topic: "Intellectual property, copyright and counterfeit", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", reviewed: false, note: "1,498 to 1,583 complaints and $7,555,329 to $8,715,512 in losses. Not written up as a finding." },
-    { topic: "SIM swap", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", reviewed: false, note: "1,075 to 982 complaints and $48,798,103 to $25,983,946 in losses. Not written up as a finding." },
-    { topic: "Malware", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", reviewed: false, note: "659 to 441 complaints and $1,213,317 to $1,365,945 in losses. Not written up as a finding." },
-    { topic: "Botnet", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", reviewed: false, note: "540 to 587 complaints and $22,422,708 to $8,860,202 in losses. Not written up as a finding." },
-    { topic: "Cryptocurrency descriptor", previousPages: [20, 21], currentPages: [9, 10, 35], result: "changed", reviewed: false, note: "Printed figures, quoted in dropped-1: 2023 p. 20 'Descriptors* Cryptocurrency 43,653' and p. 21 'Descriptors** Cryptocurrency $3,809,090,856'; 2024 p. 9 'Descriptor** Cryptocurrency 149,686', p. 10 'Descriptor** Cryptocurrency $9,322,335,911' and p. 35 '66% Increase in Losses', with no baseline named for the 66 percent. The page leads with the 66 percent the report states (Mike, Dec 19, 2026). The ratio of the two printed loss totals is 2.447*, a rise of 144.7 percent*, kept as a starred calculation note. * Our calculation from the printed figures; the report does not state it. The basis of the 66 percent is open." },
-    { topic: "Cryptocurrency wallet descriptor", previousPages: [20, 21], currentPages: [], result: "dropped", itemId: "dropped-1", reviewed: false, note: "Dropped (structural): present in the 2023 tables on pp. 20 and 21. All 47 pages of the 2024 report were searched and the phrase does not appear, so it is not found by text match. What was removed is the descriptor row, not wallet-related crime. A person should confirm before it is read as a removal." },
-    { topic: "Positive Impact", previousPages: [10, 15], currentPages: [14, 15], result: "added", itemId: "added-3", reviewed: false, note: "The 2024 contents on p. 2 lists a standalone POSITIVE IMPACT section on pp. 14 and 15, covering Operation Level Up (p. 14), Call Center Fraud enforcement (p. 14) and ransomware and Financial Fraud Kill Chain success stories (p. 15). Absence check: searched all 34 pages of the 2023 report for positive impact. Not found by text match: a Positive Impact section or heading. The 2023 report carries success stories inside other sections, RAT Successes on p. 10 and Investigative Success Stories on p. 15, so this is recorded as a change in how the report is organised. The case examples were not compared item by item. Recorded under added-3, an Added finding tagged structural: what is new is the standalone Positive Impact section in the 2024 report, not the operations or results it describes. A person should confirm." },
-    { topic: "Crime types by age groups", previousPages: [3, 17], currentPages: [24, 25], result: "added", itemId: "added-2", reviewed: false, note: "Added (structural): the 2024 contents on p. 2 lists CRIME TYPES BY AGE GROUPS on p. 24, with a counts table on p. 24 and a losses table on p. 25, each by age group from Under 20 to 50-59 and footnoted that 60+ crime type information is in the 2024 IC3 Elder Fraud Report. Absence check: searched all 34 pages of the 2023 report for crime types by age, by age group and age groups. All 34 pages returned text. Not found by text match: a crime-type-by-age-group table. The 2023 report gives complainants by age group on p. 17 and investment complaints by age range on p. 12, and its introduction on p. 3 says different age groups tended to be impacted by different crimes, with no table by crime type. What is new is the 2024 table layout, not the age pattern itself. Recorded under added-2. A person should confirm." },
-    { topic: "Appendix E: Educational materials published", previousPages: [34], currentPages: [47], result: "added", itemId: "added-2", reviewed: false, note: "Added (structural): the 2024 contents on p. 2 lists APPENDIX E: EDUCATIONAL MATERIALS PUBLISHED on p. 47, which lists items such as 'Check – Call – Wait' and 'IC3 Fraud Flyer'. Absence check: searched all 34 pages of the 2023 report for educational. All 34 pages returned text. Not found by text match: educational on any page. The 2023 report lists public service announcements in Appendix C on p. 34. What is new is the 2024 appendix, not the educational material itself. Recorded under added-2. A person should confirm." },
-    { topic: "IC3's role in combatting cyber crime", previousPages: [5], currentPages: [5], result: "unchanged", reviewed: false, note: "Both contents pages list the section (2023 p. 2, 2024 p. 2), and both editions print it on p. 5 as an image; the only text on each page is the accessibility description of the image, and the two descriptions match by a machine text check apart from one word (the 2023 description says \"the FBI's LEEP website\" and the 2024 description says \"FBI's LEEP website\"). Boilerplate section added for contents accounting. Not yet checked by a person." },
-    { topic: "IC3 core functions", previousPages: [6], currentPages: [6], result: "unchanged", reviewed: false, note: "Both contents pages list the section (2023 p. 2, 2024 p. 2), and both editions print it on p. 6 as an image; the accessibility descriptions name the same core functions, Collection, Analysis, Public Awareness and Referrals, by a machine text check. Boilerplate section added for contents accounting. Not yet checked by a person." },
-    { topic: "Recovery Asset Team", previousPages: [3, 9, 10], currentPages: [13, 15, 17], result: "changed", reviewed: false, note: "Both editions report Financial Fraud Kill Chain outcomes on different measures: the 2023 edition gives 3,008 incidents, $758.05 million in potential losses, a $538.39 million monetary hold and a 71 percent success rate; the 2024 report gives 3,020 complaints, $848.4 million attempted theft, $469.1 million frozen domestically and $92.5 million internationally, and a 66 percent success rate. The two sets are not the same measure, so no comparison is published." },
-    { topic: "State and international complaint geography", previousPages: [18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29], currentPages: [16, 17, 18, 19, 20, 21, 22, 23, 32, 33, 39, 40], result: "changed", reviewed: false, note: "Both editions publish international complaint country tables and state complaint tables. The 2024 report also gives state loss tables. Rankings and denominators were not compared entry by entry in this pass." },
-    { topic: "Definitions", previousPages: [30, 31, 32], currentPages: [42, 43], result: "changed", reviewed: false, note: "Both editions publish a definitions appendix. The wording was not compared term by term in this pass." },
-    { topic: "Public service announcements and educational material", previousPages: [34], currentPages: [45, 46, 47], result: "changed", reviewed: false, note: "The 2023 edition lists published announcements in Appendix C on p. 34. The 2024 report lists them in Appendix D on pp. 45 and 46 and adds Appendix E: Educational Materials Published on p. 47. Individual entries were not compared. The new appendix is noted under added-2." },
+    { topic: "Overall complaints and reported losses", previousPages: [3, 7, 16], currentPages: [3, 4, 7], result: "changed", itemId: "changed-1", reviewed: true, note: "Quote and page match both PDFs by a machine text check. The p. 4 graphic label '33% Increase in Losses from 2023' is image text and was checked by eye. The 2023 figure is described as potential losses and the 2024 figure as losses." },
+    { topic: "Investment fraud", previousPages: [3, 12, 20, 21], currentPages: [9, 10, 18, 19], result: "changed", itemId: "changed-2", reviewed: true, note: "Table values match both PDFs by a machine text check. The definitions appendix wording was not compared term by term." },
+    { topic: "Cryptocurrency investment fraud", previousPages: [12], currentPages: [35, 36, 37, 38], result: "changed", itemId: "changed-3", reviewed: true, note: "Inclusion rules across the two editions are not shown to be identical. The 2024 report's 47 percent matches the arithmetic on the two published loss totals: $3.96 billion to $5.8 billion is 46.5 percent*. * Our calculation from the printed figures; the report does not state it." },
+    { topic: "Extortion", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", itemId: "changed-4", reviewed: true, note: "Table values match both PDFs by a machine text check." },
+    { topic: "Personal data breach", previousPages: [20, 21], currentPages: [9, 10, 12, 18, 19], result: "changed", itemId: "changed-5", reviewed: true, note: "Kept separate from the Data Breach category. Table values match both PDFs by a machine text check." },
+    { topic: "Phishing and spoofing", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", itemId: "changed-6", reviewed: true, note: "Table values match both PDFs by a machine text check." },
+    { topic: "Employment fraud", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", itemId: "changed-7", reviewed: true, note: "Table values match both PDFs by a machine text check." },
+    { topic: "Tech support fraud", previousPages: [3, 15, 20, 21], currentPages: [9, 10, 11, 18, 19], result: "changed", itemId: "changed-8", reviewed: true, note: "Table values match both PDFs by a machine text check." },
+    { topic: "Non-payment and non-delivery", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", itemId: "changed-9", reviewed: true, note: "Label capitalisation treated as vocabulary only." },
+    { topic: "Business email compromise", previousPages: [3, 11, 20, 21], currentPages: [9, 10, 15, 18, 19], result: "changed", itemId: "changed-10", reviewed: true, note: "Table values used for the comparison; the 2023 narrative rounds the same figure." },
+    { topic: "Confidence and romance fraud", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", itemId: "changed-11", reviewed: true, note: "Label change treated as vocabulary only." },
+    { topic: "Credit card and check fraud", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", itemId: "changed-12", reviewed: true, note: "Table values match both PDFs by a machine text check." },
+    { topic: "Ransomware", previousPages: [3, 13, 14, 20, 21], currentPages: [3, 9, 10, 12, 15, 18, 19], result: "changed", itemId: "changed-13", reviewed: true, note: "The 2024 introduction's 9 percent on p. 3 sits in a sentence about critical infrastructure and does not say which complaints it counts; the table's 3,156 and 2,825 give 11.7 percent*. The page leads with the 2024 introduction's 9 percent and keeps 11.7 percent* as a starred calculation note. * Our calculation from the printed figures; the report does not state it." },
+    { topic: "Complainants aged 60 and older", previousPages: [3, 17], currentPages: [3, 8, 26, 27, 28, 29, 30, 31, 32, 33], result: "changed", itemId: "changed-14", reviewed: true, note: "Both editions exclude complaints without an associated age range. The 2024 elder-fraud section repeats the 147,127 complaint count from the age-group table and prints $4.885 billion in losses (p. 27) where the table prints $4.8 billion; its other panels are different measures and are not compared." },
+    { topic: "Cyber-enabled fraud aggregate", previousPages: [], currentPages: [11], result: "added", itemId: "added-1", reviewed: true, note: "Added (structural): the 2024 report has a Cyber-Enabled Fraud section (p. 11) with its own aggregate. An equivalent aggregate was not found by text match in the 2023 report; all 34 pages returned text. This page publishes no year-over-year comparison for this aggregate. The two hits for cyber-enabled in the 2023 report are on pp. 4 and 15; neither is an aggregate." },
+    { topic: "Cyber threats aggregate", previousPages: [13, 14], currentPages: [12, 15], result: "structural", itemId: "changed-16", reviewed: true, note: "The 2024 report's cyber-threat language covers ransomware, viruses and malware, data breaches, Denial of Service attacks and other attack vectors. The 2023 critical-infrastructure count is for ransomware only. The two counts are not the same scope and are not compared." },
+    { topic: "Dedicated report sections", previousPages: [12, 17], currentPages: [26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40], result: "added", itemId: "added-2", reviewed: true, note: "The 2024 report gives elder fraud (pp. 26 to 33) and cryptocurrency fraud (pp. 34 to 40) their own sections. Absence check: searched all 34 pages of the 2023 report. Not found by text match: the phrase elder fraud on any page, the phrase cryptocurrency fraud on any page, or either heading in the 2023 contents on p. 2. Elder occurs once, on p. 3; older adults on pp. 15 and 34; cryptocurrency on pp. 11, 12, 20, 21 and 34. The 2023 report carries figures for both topics in other sections (age-group table p. 17, investment section p. 12, descriptor tables pp. 20 and 21), so this is recorded as a change in how the report is organised with no new measure. Recorded under added-2, an Added finding tagged structural: what is new is the two standalone 2024 report sections, not elder fraud or cryptocurrency fraud themselves." },
+    { topic: "Ransomware variant rankings", previousPages: [14], currentPages: [12], result: "structural", itemId: "changed-18", reviewed: true, note: "The stated populations differ. This is not read as a change in which variants lead, because the stated populations differ." },
+    { topic: "Data and methodology caveats", previousPages: [30, 31, 32, 33], currentPages: [41, 42, 43, 44], result: "structural", itemId: "changed-19", reviewed: true, note: "The caveats are continuous; the appendix lettering changes between the editions." },
+    { topic: "Crime-type table descriptors", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "structural", itemId: "dropped-1", reviewed: true, note: "Both editions print descriptors under the crime-type tables. 2023 pp. 20 and 21 list Cryptocurrency and Cryptocurrency Wallet; 2024 pp. 9 and 10 list Cryptocurrency only. Neither edition's three-year tables carry descriptor rows. A wallet descriptor was not found by text match in the 2024 report. The wallet descriptor is listed under Dropped as dropped-1, a structural change to the tables; what was removed is the descriptor row, not wallet-related crime." },
+    { topic: "Identity theft", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", reviewed: true, note: "Both editions' tables give different complaint and loss figures: 19,778 to 21,403 complaints and $126,203,809 to $174,354,745 in losses. Not written up as a finding." },
+    { topic: "Government impersonation", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", reviewed: true, note: "14,190 to 17,367 complaints and $394,050,518 to $405,624,084 in losses. Not written up as a finding." },
+    { topic: "Harassment and stalking", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", reviewed: true, note: "9,587 to 11,672 complaints and $9,677,332 to $10,611,223 in losses. Not written up as a finding." },
+    { topic: "Real estate fraud", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", reviewed: true, note: "9,521 to 9,359 complaints and $145,243,348 to $173,586,820 in losses. Not written up as a finding." },
+    { topic: "Other crime types", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", reviewed: true, note: "8,808 to 12,318 complaints and $240,053,059 to $280,278,325 in losses. Not written up as a finding." },
+    { topic: "Advanced fee fraud", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", reviewed: true, note: "8,045 to 7,097 complaints and $134,516,577 to $102,074,512 in losses. Not written up as a finding." },
+    { topic: "Lottery, sweepstakes and inheritance", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", reviewed: true, note: "4,168 to 3,690 complaints and $94,502,836 to $102,212,250 in losses. Not written up as a finding." },
+    { topic: "Overpayment", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", reviewed: true, note: "4,144 to 2,705 complaints and $27,955,195 to $21,452,521 in losses. The 2,705 figure belongs to this category and not to ransomware." },
+    { topic: "Data breach", previousPages: [20, 21], currentPages: [9, 10, 12, 18, 19], result: "changed", reviewed: true, note: "3,727 to 3,204 complaints and $534,397,222 to $364,855,818 in losses. Published as a separate category from personal data breach and not written up as a finding." },
+    { topic: "Crimes against children", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", reviewed: true, note: "2,361 to 4,472 complaints and $2,031,485 to $519,424 in losses. Not written up as a finding." },
+    { topic: "Threats of violence", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", reviewed: true, note: "1,697 to 1,360 complaints and $13,531,178 to $1,842,186 in losses. Not written up as a finding." },
+    { topic: "Intellectual property, copyright and counterfeit", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", reviewed: true, note: "1,498 to 1,583 complaints and $7,555,329 to $8,715,512 in losses. Not written up as a finding." },
+    { topic: "SIM swap", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", reviewed: true, note: "1,075 to 982 complaints and $48,798,103 to $25,983,946 in losses. Not written up as a finding." },
+    { topic: "Malware", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", reviewed: true, note: "659 to 441 complaints and $1,213,317 to $1,365,945 in losses. Not written up as a finding." },
+    { topic: "Botnet", previousPages: [20, 21], currentPages: [9, 10, 18, 19], result: "changed", reviewed: true, note: "540 to 587 complaints and $22,422,708 to $8,860,202 in losses. Not written up as a finding." },
+    { topic: "Cryptocurrency descriptor", previousPages: [20, 21], currentPages: [9, 10, 35], result: "changed", reviewed: true, note: "Printed figures, quoted in dropped-1: 2023 p. 20 'Descriptors* Cryptocurrency 43,653' and p. 21 'Descriptors** Cryptocurrency $3,809,090,856'; 2024 p. 9 'Descriptor** Cryptocurrency 149,686', p. 10 'Descriptor** Cryptocurrency $9,322,335,911' and p. 35 '66% Increase in Losses', with no baseline named for the 66 percent. The page leads with the 66 percent the report states. The ratio of the two printed loss totals is 2.447*, a rise of 144.7 percent*, kept as a starred calculation note. * Our calculation from the printed figures; the report does not state it. The basis of the 66 percent is open." },
+    { topic: "Cryptocurrency wallet descriptor", previousPages: [20, 21], currentPages: [], result: "dropped", itemId: "dropped-1", reviewed: true, note: "Dropped (structural): present in the 2023 tables on pp. 20 and 21. All 47 pages of the 2024 report were searched and the phrase does not appear, so it is not found by text match. What was removed is the descriptor row, not wallet-related crime." },
+    { topic: "Positive Impact", previousPages: [10, 15], currentPages: [14, 15], result: "added", itemId: "added-3", reviewed: true, note: "The 2024 contents on p. 2 lists a standalone POSITIVE IMPACT section on pp. 14 and 15, covering Operation Level Up (p. 14), Call Center Fraud enforcement (p. 14) and ransomware and Financial Fraud Kill Chain success stories (p. 15). Absence check: searched all 34 pages of the 2023 report for positive impact. Not found by text match: a Positive Impact section or heading. The 2023 report carries success stories inside other sections, RAT Successes on p. 10 and Investigative Success Stories on p. 15, so this is recorded as a change in how the report is organised. The case examples were not compared item by item. Recorded under added-3, an Added finding tagged structural: what is new is the standalone Positive Impact section in the 2024 report, not the operations or results it describes." },
+    { topic: "Crime types by age groups", previousPages: [3, 17], currentPages: [24, 25], result: "added", itemId: "added-2", reviewed: true, note: "Added (structural): the 2024 contents on p. 2 lists CRIME TYPES BY AGE GROUPS on p. 24, with a counts table on p. 24 and a losses table on p. 25, each by age group from Under 20 to 50-59 and footnoted that 60+ crime type information is in the 2024 IC3 Elder Fraud Report. Absence check: searched all 34 pages of the 2023 report for crime types by age, by age group and age groups. All 34 pages returned text. Not found by text match: a crime-type-by-age-group table. The 2023 report gives complainants by age group on p. 17 and investment complaints by age range on p. 12, and its introduction on p. 3 says different age groups tended to be impacted by different crimes, with no table by crime type. What is new is the 2024 table layout, not the age pattern itself. Recorded under added-2." },
+    { topic: "Appendix E: Educational materials published", previousPages: [34], currentPages: [47], result: "added", itemId: "added-2", reviewed: true, note: "Added (structural): the 2024 contents on p. 2 lists APPENDIX E: EDUCATIONAL MATERIALS PUBLISHED on p. 47, which lists items such as 'Check – Call – Wait' and 'IC3 Fraud Flyer'. Absence check: searched all 34 pages of the 2023 report for educational. All 34 pages returned text. Not found by text match: educational on any page. The 2023 report lists public service announcements in Appendix C on p. 34. What is new is the 2024 appendix, not the educational material itself. Recorded under added-2." },
+    { topic: "IC3's role in combatting cyber crime", previousPages: [5], currentPages: [5], result: "unchanged", reviewed: true, note: "Both contents pages list the section (2023 p. 2, 2024 p. 2), and both editions print it on p. 5 as an image; the only text on each page is the accessibility description of the image, and the two descriptions match by a machine text check apart from one word (the 2023 description says \"the FBI's LEEP website\" and the 2024 description says \"FBI's LEEP website\"). Boilerplate section added for contents accounting." },
+    { topic: "IC3 core functions", previousPages: [6], currentPages: [6], result: "unchanged", reviewed: true, note: "Both contents pages list the section (2023 p. 2, 2024 p. 2), and both editions print it on p. 6 as an image; the accessibility descriptions name the same core functions, Collection, Analysis, Public Awareness and Referrals, by a machine text check. Boilerplate section added for contents accounting." },
+    { topic: "Recovery Asset Team", previousPages: [3, 9, 10], currentPages: [13, 15, 17], result: "changed", reviewed: true, note: "Both editions report Financial Fraud Kill Chain outcomes on different measures: the 2023 edition gives 3,008 incidents, $758.05 million in potential losses, a $538.39 million monetary hold and a 71 percent success rate; the 2024 report gives 3,020 complaints, $848.4 million attempted theft, $469.1 million frozen domestically and $92.5 million internationally, and a 66 percent success rate. The two sets are not the same measure, so no comparison is published." },
+    { topic: "State and international complaint geography", previousPages: [18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29], currentPages: [16, 17, 18, 19, 20, 21, 22, 23, 32, 33, 39, 40], result: "changed", reviewed: true, note: "Both editions publish international complaint country tables and state complaint tables. The 2024 report also gives state loss tables. Rankings and denominators were not compared entry by entry in this pass." },
+    { topic: "Definitions", previousPages: [30, 31, 32], currentPages: [42, 43], result: "changed", reviewed: true, note: "Both editions publish a definitions appendix. The wording was not compared term by term in this pass." },
+    { topic: "Public service announcements and educational material", previousPages: [34], currentPages: [45, 46, 47], result: "changed", reviewed: true, note: "The 2023 edition lists published announcements in Appendix C on p. 34. The 2024 report lists them in Appendix D on pp. 45 and 46 and adds Appendix E: Educational Materials Published on p. 47. Individual entries were not compared. The new appendix is noted under added-2." },
   ],
-  reviewStatus: "draft",
+  reviewStatus: "reviewed",
 };
 
 // The FBI IC3 Internet Crime Report 2024 to 2025 comparison, rebuilt with the comparative
 // analysis protocol in AGENTS.md (roadmap M2-2). Every quote below is checked against the
 // text layer of the official PDFs (2024: 47 pages; 2025: 66 pages) via scripts/verify-quotes/verify_ic3_quotes.py.
-// Review output: docs/reviews/fbi-ic3-2025-review.md. Page stays draft pending Mike's review.
+// Review output: docs/reviews/fbi-ic3-2025-review.md. Page reviewed after Mike's human review (Dec 27, 2026).
 const ic3DraftPage: ChangePage = {
   editionId: "fbi-ic3-2025",
   themes: ["fraud-and-scams", "ransomware", "artificial-intelligence", "critical-infrastructure"],
@@ -3029,7 +3029,7 @@ const ic3DraftPage: ChangePage = {
       numericNote: "Unit: IC3 complaints and nominal USD reported losses; time window: calendar year; self-reported, complaint-based data. Not a census of crime.",
       reviewerNote: "Publication dates: 2024 report released April 23, 2025; 2025 report released April 6, 2026.",
       quoteLayout: "rows",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "changed-2",
@@ -3057,7 +3057,7 @@ const ic3DraftPage: ChangePage = {
       numericNote: "Unit: IC3 complaints and nominal USD adjusted losses; calendar year. Excludes lost business, time, wages, files, equipment, third-party remediation, and direct FBI field-office reporting (2024 p. 10; 2025 p. 62).",
       reviewerNote: "2024 table counts are consistent at 3,156 across 2024 p. 9, 2024 p. 18, and 2025 p. 25 once column alignment is read properly (2,705 is Overpayment). The 2024 p. 3 intro states 'rising 9% from 2023'; the page leads with that figure, which the FBI states in prose. The table ratio 3,156 / 2,825 is +11.7%*, kept as a starred calculation note. * Our calculation from the printed figures; the report does not state it.",
       quoteLayout: "rows",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "changed-3",
@@ -3085,7 +3085,7 @@ const ic3DraftPage: ChangePage = {
       significance: "Investment fraud is the single largest reported loss category in both editions.",
       numericNote: "Unit: IC3 complaints and nominal USD adjusted losses; single crime-type classification. This category is kept distinct from the cryptocurrency investment subset.",
       quoteLayout: "rows",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "changed-4",
@@ -3112,7 +3112,7 @@ const ic3DraftPage: ChangePage = {
       significance: "Business email compromise remains one of the largest reported loss categories affecting businesses and organizations.",
       numericNote: "Unit: IC3 complaints and nominal USD adjusted losses; calendar year; not a per-victim measure. 2025 p. 62 notes counts may include complaints filed by someone aged 60 and older on behalf of a business.",
       quoteLayout: "rows",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "changed-5",
@@ -3140,7 +3140,7 @@ const ic3DraftPage: ChangePage = {
       numericNote: "Unit: IC3 complaints and nominal USD adjusted losses; calendar year.",
       reviewerNote: "2024 p. 14 already writes 'Tech/Customer Support' in the call-center fraud prose.",
       quoteLayout: "rows",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "changed-6",
@@ -3170,7 +3170,7 @@ const ic3DraftPage: ChangePage = {
       numericNote: "2025 figures are rounded and phrased as 'more than' / 'exceeding'; do not replace with derived sums from separate category tables.",
       reviewerNote: "Both editions name the same two categories (2024 p. 14; 2025 p. 21).",
       quoteLayout: "rows",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "changed-7",
@@ -3198,7 +3198,7 @@ const ic3DraftPage: ChangePage = {
       numericNote: "Age-range tables exclude complaints without reported age information (2025 p. 62). Keep distinct from the narrower FFKC elder-fraud subset. The 2025 elder-fraud section's tables on pp. 45–48 differ from each other by 1 complaint and $149,200* for Tech/Customer Support, so this finding uses the headline totals.",
       reviewerNote: "The 2025 elder-fraud section's tables on pp. 45–46 and pp. 47–48 differ by 1 complaint and $149,200* between Tech/Customer Support and Threats of Violence. * Our calculation from the printed figures; the report does not state it. The disputed 2025 elder-fraud sub-table cells are not quoted, and the caveat stays on the headline totals, so this finding quotes only the headline panels for complainants aged 60 and older (2024 p. 27; 2025 p. 44).",
       quoteLayout: "rows",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "changed-8",
@@ -3226,7 +3226,7 @@ const ic3DraftPage: ChangePage = {
       numericNote: "Descriptor, not a mutually exclusive crime type (2025 p. 61). Overlaps the crime-type rows and includes cryptocurrency investment fraud; do not sum together.",
       reviewerNote: "Exact single-year loss table on 2025 p. 8 prints $11,366,669,732.",
       quoteLayout: "rows",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "changed-9",
@@ -3251,7 +3251,7 @@ const ic3DraftPage: ChangePage = {
       significance: "Cryptocurrency investment fraud is a large part of both overall Investment fraud losses and cryptocurrency-related losses, so it accounts for a large share of both totals.",
       numericNote: "A subset of complaints referencing cryptocurrency and of Investment fraud. Do not add to either total.",
       quoteLayout: "rows",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "changed-10",
@@ -3279,7 +3279,7 @@ const ic3DraftPage: ChangePage = {
       numericNote: "Unit: IC3 complaints and nominal USD adjusted losses; calendar year.",
       reviewerNote: "Do not compute or interpret per-victim impact from aggregate totals alone.",
       quoteLayout: "rows",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "changed-11",
@@ -3307,7 +3307,7 @@ const ic3DraftPage: ChangePage = {
       numericNote: "Unit: IC3 complaints and nominal USD adjusted losses; calendar year. Separate from the 'Data Breach' crime type ($435,240,992 in 2025).",
       reviewerNote: "Checked against the 2025 report tables on p. 8 and p. 26: Personal Data Breach is $1,314,923,988; Other is $512,146,819.",
       quoteLayout: "rows",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "changed-12",
@@ -3335,7 +3335,7 @@ const ic3DraftPage: ChangePage = {
       numericNote: "Unit: IC3 complaints and nominal USD adjusted losses; calendar year.",
       reviewerNote: "Do not attribute the loss rise to a specific cause without supporting report evidence.",
       quoteLayout: "rows",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "changed-13",
@@ -3363,7 +3363,7 @@ const ic3DraftPage: ChangePage = {
       numericNote: "Unit: IC3 complaints and nominal USD adjusted losses; calendar year.",
       reviewerNote: "Exact PDF text wraps after the slash as 'Non-Payment/ Non-Delivery' on 2024 p. 9, 2025 p. 7, and 2025 p. 8.",
       quoteLayout: "rows",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "changed-14",
@@ -3391,7 +3391,7 @@ const ic3DraftPage: ChangePage = {
       numericNote: "Unit: notified victims and nominal USD estimated savings; distinguish calendar-year totals from cumulative totals since January 2024.",
       reviewerNote: "Preserve the source's 'estimated' savings qualifier.",
       quoteLayout: "rows",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "changed-15",
@@ -3421,7 +3421,7 @@ const ic3DraftPage: ChangePage = {
       numericNote: "Unit label changes from 'complaints' (2024) to 'incidents' (2025), and domestic scope expands to 'second hop' transactions; denominators are not confirmed identical.",
       reviewerNote: "Classified as a structural change to scope and wording.",
       quoteLayout: "rows",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "changed-18",
@@ -3446,7 +3446,7 @@ const ic3DraftPage: ChangePage = {
       change: "Summary presentation and metric definitions differ between editions.",
       significance: "This is a change in reporting format, and the two editions' aggregate figures do not measure the same thing, so they are not compared directly.",
       numericNote: "2024 aggregate complaints versus the 2025 new-variant count measure different things; do not compare directly.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "changed-19",
@@ -3472,7 +3472,7 @@ const ic3DraftPage: ChangePage = {
       numericNote: "Ranking size changes from 5 to 10 items; not a count of total active variants.",
       reviewerNote: "Kept separate from the ransomware complaint and loss figures because it is a structural presentation change.",
       quoteLayout: "rows",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "added-1",
@@ -3502,7 +3502,7 @@ const ic3DraftPage: ChangePage = {
       numericNote: "Unit: IC3 complaints and nominal USD adjusted losses carrying the 'AI Related' descriptor; overlaps crime-type rows.",
       reviewerNote: "What is new is the report section and descriptor, not AI-related crime itself. Absence check: searched all 47 pages of the 2024 report for artificial intelligence, generative and AI as a whole word. Every page returned text (p. 1 is a cover image whose only text is the running footer). Not found by text match: an AI section or an AI descriptor. The only hits are two public-service announcement titles in Appendix D, on p. 45 and p. 46.",
       quoteLayout: "rows",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "added-2",
@@ -3529,7 +3529,7 @@ const ic3DraftPage: ChangePage = {
       numericNote: "Age cutoffs differ (Under 20 versus 17 or younger); not directly comparable.",
       reviewerNote: "What is new is the standalone 2025 report section for complainants 17 years old or younger (pp. 34–38), not crimes against minors. The 2024 report had only an Under 20 age-group row (p. 8), so the two cohorts use different age cutoffs and are not compared.",
       quoteLayout: "rows",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "added-3",
@@ -3591,7 +3591,7 @@ const ic3DraftPage: ChangePage = {
         "Unit: IC3 complaints and nominal USD adjusted losses. Denominator: none; category totals. Window: 2024 against 2025. Definition: IC3 says a descriptor relates to the medium or tool used to facilitate crime, is used for tracking purposes only and is available only after a crime type has been selected (2024 p. 9; 2025 p. 61). The 2025 three-year tables footnote * as 'Crime Type or Descriptor was not captured in these years' (pp. 25–26), so no year-over-year change is calculated for either topic.",
       reviewerNote:
         "What is new is the Charity crime type in the 2025 report, not charity fraud itself; Crimes Against Children appears in both editions and moves from a crime type in 2024 to a descriptor in 2025. Absence check: searched all 47 pages of the 2024 report, and all 34 pages of the 2023 report, for charity and charit. Every page returned text (each cover on p. 1 is an image whose only text is the running footer). Not found by text match: charity on any page of either report. Charity appears on 17 pages of the 2025 report. The 2025 descriptor rows on pp. 7 and 8 wrap the label 'Crimes Against Children' across two lines around the figure, so the 2025 three-year table row on p. 25 is quoted instead. The report does not say why the classification changed.",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
     {
       id: "added-4",
@@ -3614,9 +3614,9 @@ const ic3DraftPage: ChangePage = {
       currentAssessment: "The 2025 report lists PSAs and adds a distinct Industry Alerts appendix (pp. 63–66).",
       change: "Publication appendix structure expands to include a distinct Industry Alerts section.",
       significance: "This is a change in how the report publishes its materials only; the contents of the individual alerts were not compared.",
-      reviewerNote: "What is new is the distinct 2025 appendix, Appendix E: Industry Alerts Published in 2025 (p. 65), not the alerts themselves. The 2024 report had Appendix E: Educational Materials Published (p. 47) instead. Individual publication items remain open for review.",
+      reviewerNote: "What is new is the distinct 2025 appendix, Appendix E: Industry Alerts Published in 2025 (p. 65), not the alerts themselves. The 2024 report had Appendix E: Educational Materials Published (p. 47) instead. Individual publication items were not compared item by item.",
       quoteLayout: "rows",
-      findingStatus: "draft",
+      findingStatus: "reviewed",
     },
   ],
   stated: [
@@ -3634,57 +3634,57 @@ const ic3DraftPage: ChangePage = {
     },
   ],
   coverage: [
-    { topic: "Overall complaints and reported losses", previousPages: [3, 4, 5, 6, 7], currentPages: [3, 4, 5, 6], result: "changed", itemId: "changed-1", reviewed: false, note: "Pending Mike's verification of quote and limits. Release dates: 2024 report April 23, 2025; 2025 report April 6, 2026 (L-2)." },
-    { topic: "Ransomware", previousPages: [3, 9, 10, 12, 15, 18, 19], currentPages: [7, 8, 13, 14, 15, 16, 22, 25, 26, 65, 66], result: "changed", itemId: "changed-2", reviewed: false, note: "The page leads with the 2024 p. 3 prose figure (9 percent), which the FBI states (Mike, Dec 19, 2026); the aligned table ratio (+11.7%*) is kept as a starred calculation note. * Our calculation from the printed figures; the report does not state it." },
-    { topic: "Investment fraud", previousPages: [9, 10, 36], currentPages: [7, 8, 11, 12, 53], result: "changed", itemId: "changed-3", reviewed: false, note: "Keep distinct from cryptocurrency investment subset (changed-9)." },
-    { topic: "Business email compromise", previousPages: [9, 10, 13, 18, 19], currentPages: [7, 8, 17, 25, 26], result: "changed", itemId: "changed-4", reviewed: false, note: "Verify 60+ filing-on-behalf-of-business caveat (2025 p. 62)." },
-    { topic: "Tech/customer support fraud", previousPages: [9, 10, 11, 14], currentPages: [7, 8, 11, 12, 17, 21, 25, 26], result: "changed", itemId: "changed-5", reviewed: false, note: "Confirm label expansion does not reflect a revised coding rule." },
-    { topic: "Call-center fraud", previousPages: [11, 14], currentPages: [21], result: "changed", itemId: "changed-6", reviewed: false, note: "2025 totals are rounded and phrased as 'more than'." },
-    { topic: "Complainants aged 60 and older", previousPages: [8, 26, 27, 28, 29, 30, 31, 32, 33], currentPages: [6, 18, 44, 45, 46, 47, 48, 49, 50], result: "changed", itemId: "changed-7", reviewed: false, note: "C-02 internal table shift (1 complaint / $149,200*) between 2025 pp. 45–46 and pp. 47–48. * Our calculation from the printed figures; the report does not state it. Mike decided on Dec 19, 2026 to keep the disputed sub-table cells out of quotes and keep the caveat on headline totals." },
-    { topic: "Cryptocurrency descriptor", previousPages: [9, 10, 35], currentPages: [52, 54, 55, 61], result: "changed", itemId: "changed-8", reviewed: false, note: "Descriptor only; do not add to crime-type totals." },
-    { topic: "Cryptocurrency investment fraud", previousPages: [12, 36, 37, 38], currentPages: [11, 12, 20, 53, 54, 55], result: "changed", itemId: "changed-9", reviewed: false, note: "Subset of changed-8 and changed-3." },
-    { topic: "Extortion", previousPages: [9, 10], currentPages: [7, 8], result: "changed", itemId: "changed-10", reviewed: false, note: "Verify count and loss divergence wording." },
-    { topic: "Personal data breach", previousPages: [9, 10], currentPages: [7, 8], result: "changed", itemId: "changed-11", reviewed: false, note: "Corrected to $1,314,923,988 via pypdf; keep distinct from Data Breach." },
-    { topic: "Phishing and spoofing", previousPages: [9, 10], currentPages: [7, 8], result: "changed", itemId: "changed-12", reviewed: false, note: "Verify neutral wording for count/loss divergence." },
-    { topic: "Non-payment / non-delivery", previousPages: [9, 10], currentPages: [7, 8], result: "changed", itemId: "changed-13", reviewed: false, note: "Confirm coding continuity." },
-    { topic: "Operation Level Up", previousPages: [14], currentPages: [3, 20], result: "changed", itemId: "changed-14", reviewed: false, note: "Distinguish annual figures from cumulative since-launch totals." },
-    { topic: "Recovery Asset Team / FFKC", previousPages: [13, 14, 15], currentPages: [17, 18, 23], result: "structural", itemId: "changed-15", reviewed: false, note: "Unit changes from complaints to incidents; domestic scope adds second hop." },
-    { topic: "AI and AI-related fraud", previousPages: [45, 46], currentPages: [39, 40, 41, 42, 61], result: "added", itemId: "added-1", reviewed: false, note: "Added (structural): the 2025 report has a standalone Artificial Intelligence (AI) Used in Cybercrime section (pp. 39–42) and an AI Related descriptor. An AI section or an AI descriptor was not found by text match in the 2024 report; the 2024 report lists two generative AI public-service announcement titles in Appendix D (pp. 45–46). What is new is the report section and descriptor, not AI-related crime itself." },
-    { topic: "Complainants under 20 / 17 or younger", previousPages: [8, 24, 25, 42, 45], currentPages: [6, 34, 35, 36, 37, 38], result: "added", itemId: "added-2", reviewed: false, note: "Added (structural): the 2025 report has a standalone section for complainants 17 years old or younger (pp. 34–38). The 2024 report had only an Under 20 age-group row (p. 8). Age cutoffs differ, so the cohorts are not compared. What is new is the report section, not crimes against minors." },
-    { topic: "Cyber threats / critical infrastructure", previousPages: [12, 15], currentPages: [13, 14, 15, 16, 18, 22, 65, 66], result: "structural", itemId: "changed-18", reviewed: false, note: "Summary metric formats differ." },
-    { topic: "Ransomware variant listing", previousPages: [12], currentPages: [14], result: "structural", itemId: "changed-19", reviewed: false, note: "List expands from Top 5 to Top 10." },
-    { topic: "PSAs, educational materials, and industry alerts", previousPages: [45, 46, 47], currentPages: [63, 64, 65, 66], result: "added", itemId: "added-4", reviewed: false, note: "Added (structural): the 2025 report has a distinct Appendix E: Industry Alerts Published in 2025 (p. 65, continued on p. 66). The 2024 report had Appendix E: Educational Materials Published (p. 47) instead. Individual entries not compared item by item." },
-    { topic: "Call-center investigations and enforcement", previousPages: [14], currentPages: [21], result: "changed", itemId: "changed-6", reviewed: false, note: "Present in both editions, in the Positive Impact(s) Call Center Fraud section. The enforcement outcomes are reported differently: the 2024 report gives over 215 arrests through 11 joint operations and a 700 percent increase in arrests from 2023 (p. 14); the 2025 report gives approximately 175 arrests through 13 joint operations in 2025 and, since 2022, more than 475 arrests across 27 joint operations (p. 21). The outcomes and time windows are not identical measures. Linked to changed-6 (call-center fraud); the enforcement outcomes themselves are not written up as a finding. Not yet checked by a person." },
-    { topic: "Country/state geography", previousPages: [16, 17, 18, 19, 20, 21, 22, 23, 32, 33, 39, 40], currentPages: [24, 27, 28, 29, 30, 31, 37, 38, 49, 50, 56, 57], result: "changed", reviewed: false, note: "Present in both editions. Both publish international complaint country tables, top-10 state charts and state tables. The printed leaders differ: the 2024 top-10 states by complaints chart starts California 96,265, Texas 62,347 (p. 17), and the 2025 chart starts California 116,414, Texas 97,912 (p. 27). Rankings, denominators and the remaining geographic tables were not reconciled entry by entry in this pass. Not written up as a finding." },
-    { topic: "Definitions and data limitations", previousPages: [41, 42, 43, 44], currentPages: [58, 59, 60, 61, 62], result: "unchanged", reviewed: false, note: "Methodology continuity with additions; verify all definition wording." },
-    { topic: "Crime-type taxonomy: Charity and Crimes Against Children", previousPages: [9, 10, 18, 19, 42], currentPages: [7, 8, 25, 26, 59, 61], result: "added", itemId: "added-3", reviewed: false, note: "Added (structural): the 2025 crime-type tables list Charity as a crime type, and list Crimes Against Children under Descriptors rather than as a crime type as in 2024. What is new is the Charity crime type in the 2025 report, not charity fraud itself. Not yet checked by a person." },
-    { topic: "Charity", previousPages: [], currentPages: [7, 8, 25, 26, 32, 33, 59], result: "added", itemId: "added-3", reviewed: false, note: "Listed as a crime type in the 2025 tables: 662 complaints (p. 7) and $7,907,609 in losses (p. 8); defined in Appendix B (p. 59). The 2025 three-year tables print * for 2024 and 2023 (pp. 25–26). Absence check: searched all 47 pages of the 2024 report for charity. Not found by text match. Recorded under added-3, an Added finding tagged structural: what is new is the Charity crime type in the 2025 report, not charity fraud itself." },
-    { topic: "Crimes against children", previousPages: [9, 10, 18, 19, 42], currentPages: [7, 8, 25, 26, 61], result: "structural", itemId: "added-3", reviewed: false, note: "A crime type in the 2024 tables: 4,472 complaints (p. 9) and $519,424 in losses (p. 10). Listed under Descriptors in the 2025 tables: 7,239 complaints (p. 7) and $6,694,350 in losses (p. 8), defined under Descriptors on p. 61. The 2025 three-year tables print * in the 2025 column (pp. 25–26). Because the classification differs, the two editions' figures are not compared. Recorded under added-3." },
-    { topic: "Cyber-enabled fraud aggregate", previousPages: [11], currentPages: [9, 10, 11, 12], result: "changed", reviewed: false, note: "Both editions publish a cyber-enabled fraud section. The 2024 panel gives 333,981 complaints, $13.7 billion in losses, 38 percent of 2024 complaints and 83 percent of 2024 losses (p. 11). The 2025 panel gives 452,868 complaints, $17,697,074,980 in losses, 45 percent of 2025 complaints and 85 percent of 2025 losses (p. 9). The category basket inside the aggregate was not confirmed, and the aggregate is not written up as a finding on this page." },
-    { topic: "Positive impacts", previousPages: [14, 15], currentPages: [19, 20, 21, 22, 23], result: "structural", reviewed: false, note: "Both editions have the section: POSITIVE IMPACT on 2024 pp. 14–15 and Positive Impacts on 2025 pp. 19–23. Operation Level Up and call-center fraud are covered by changed-14 and changed-6. The 2025 section adds a Scam Center Strike Force item (p. 19). The other case examples were not compared item by item." },
-    { topic: "Crime types by age groups", previousPages: [24, 25], currentPages: [32, 33], result: "changed", reviewed: false, note: "Both editions publish complaint-count and loss tables by crime type and age group, for example Investment, Under 20: 399 complaints (2024 p. 24) and 901 complaints (2025 p. 32). The cells were not compared entry by entry. Not written up as a finding." },
-    { topic: "Top 10 states", previousPages: [17], currentPages: [27], result: "changed", reviewed: false, note: "The 2024 contents lists TOP 10 STATES as a standalone entry (p. 17). The 2025 contents lists Complaints by State, and the top-10 state charts by complaints and by loss are on 2025 p. 27, so the charts are present in both editions. See the Country/state geography row." },
-    { topic: "Confidence and romance fraud", previousPages: [9, 10, 18, 19], currentPages: [7, 8, 25, 26], result: "changed", reviewed: false, note: "17,910 to 23,159 complaints and $672,009,052 to $929,287,469 in losses. Not written up as a finding." },
-    { topic: "Credit card and check fraud", previousPages: [9, 10, 18, 19], currentPages: [7, 8, 25, 26], result: "changed", reviewed: false, note: "12,876 to 18,774 complaints and $199,889,841 to $282,670,235 in losses. Not written up as a finding." },
-    { topic: "Employment fraud", previousPages: [9, 10, 18, 19], currentPages: [7, 8, 25, 26], result: "changed", reviewed: false, note: "20,044 to 24,688 complaints and $264,223,271 to $362,934,762 in losses. Not written up as a finding." },
-    { topic: "Government impersonation", previousPages: [9, 10, 18, 19], currentPages: [7, 8, 25, 26], result: "changed", reviewed: false, note: "17,367 to 32,424 complaints and $405,624,084 to $797,943,193 in losses. Not written up as a finding." },
-    { topic: "Identity theft", previousPages: [9, 10, 18, 19], currentPages: [7, 8, 25, 26], result: "changed", reviewed: false, note: "21,403 to 31,675 complaints and $174,354,745 to $185,832,657 in losses. Not written up as a finding." },
-    { topic: "Data breach", previousPages: [9, 10, 18, 19], currentPages: [7, 8, 25, 26], result: "changed", reviewed: false, note: "3,204 to 3,963 complaints and $364,855,818 to $435,240,992 in losses. Published as a separate category from personal data breach. Not written up as a finding." },
-    { topic: "Real estate fraud", previousPages: [9, 10, 18, 19], currentPages: [7, 8, 25, 26], result: "changed", reviewed: false, note: "9,359 to 12,368 complaints and $173,586,820 to $275,110,419 in losses. Not written up as a finding." },
-    { topic: "Advanced fee fraud", previousPages: [9, 10, 18, 19], currentPages: [7, 8, 25, 26], result: "changed", reviewed: false, note: "7,097 to 7,762 complaints and $102,074,512 to $155,910,852 in losses. Not written up as a finding." },
-    { topic: "Lottery, sweepstakes and inheritance", previousPages: [9, 10, 18, 19], currentPages: [7, 8, 25, 26], result: "changed", reviewed: false, note: "3,690 to 5,623 complaints and $102,212,250 to $194,147,851 in losses. Not written up as a finding." },
-    { topic: "Harassment and stalking", previousPages: [9, 10, 18, 19], currentPages: [7, 8, 25, 26], result: "changed", reviewed: false, note: "11,672 to 21,557 complaints and $10,611,223 to $27,707,167 in losses. Not written up as a finding." },
-    { topic: "Overpayment", previousPages: [9, 10, 18, 19], currentPages: [7, 8, 25, 26], result: "changed", reviewed: false, note: "2,705 to 2,194 complaints and $21,452,521 to $22,898,075 in losses. The 2,705 figure belongs to this category and not to ransomware. Not written up as a finding." },
-    { topic: "SIM swap", previousPages: [9, 10, 18, 19], currentPages: [7, 8, 25, 26], result: "changed", reviewed: false, note: "982 to 971 complaints and $25,983,946 to $17,366,758 in losses. Not written up as a finding." },
-    { topic: "Malware", previousPages: [9, 10, 18, 19], currentPages: [7, 8, 25, 26], result: "changed", reviewed: false, note: "441 to 893 complaints and $1,365,945 to $19,370,572 in losses. Not written up as a finding." },
-    { topic: "Botnet", previousPages: [9, 10, 18, 19], currentPages: [7, 8, 25, 26], result: "changed", reviewed: false, note: "587 to 715 complaints and $8,860,202 to $13,859,049 in losses. Not written up as a finding." },
-    { topic: "Threats of violence", previousPages: [9, 10, 18, 19], currentPages: [7, 8, 25, 26], result: "changed", reviewed: false, note: "1,360 to 4,826 complaints and $1,842,186 to $9,509,532 in losses. Not written up as a finding." },
-    { topic: "Intellectual property, copyright and counterfeit", previousPages: [9, 10, 18, 19], currentPages: [7, 8, 25, 26], result: "changed", reviewed: false, note: "1,583 to 2,386 complaints and $8,715,512 to $26,667,006 in losses. Not written up as a finding." },
-    { topic: "Other crime types", previousPages: [9, 10, 18, 19], currentPages: [7, 8, 25, 26], result: "changed", reviewed: false, note: "12,318 to 20,031 complaints and $280,278,325 to $512,146,819 in losses. Not written up as a finding." },
-    { topic: "IC3's role and core functions", previousPages: [5, 6], currentPages: [5], result: "structural", reviewed: false, note: "Boilerplate section added for contents accounting. The 2024 contents lists IC3's ROLE IN COMBATTING CYBER CRIME (p. 5) and IC3 CORE FUNCTIONS (p. 6) as two entries; the 2025 contents lists one entry, OUR ROLE IN COMBATING CYBERCRIME (p. 5). Each page is an image whose only text is its accessibility description. The 2024 descriptions cover partnering and the reporting portal (p. 5) and the core functions Collection, Analysis, Public Awareness and Referrals (p. 6); the 2025 description lists Collection, Analysis, Referral and Enhancement, Coordination, and Public Awareness (p. 5). Checked by eye on the rendered pages; not yet checked by a person." },
-    { topic: "Appendix F: IC3 QR codes", previousPages: [], currentPages: [66], result: "structural", reviewed: false, note: "The 2025 contents lists APPENDIX F: IC3 QR CODES on p. 66, which prints two QR codes below the end of the Industry Alerts list. Absence check: searched all 47 pages of the 2024 report for QR. The only hit is a cryptocurrency chart label on p. 36, not a QR-code appendix, and the 2024 contents ends with Appendix E. Boilerplate appendix added for contents accounting." },
+    { topic: "Overall complaints and reported losses", previousPages: [3, 4, 5, 6, 7], currentPages: [3, 4, 5, 6], result: "changed", itemId: "changed-1", reviewed: true, note: "Release dates: 2024 report April 23, 2025; 2025 report April 6, 2026." },
+    { topic: "Ransomware", previousPages: [3, 9, 10, 12, 15, 18, 19], currentPages: [7, 8, 13, 14, 15, 16, 22, 25, 26, 65, 66], result: "changed", itemId: "changed-2", reviewed: true, note: "The page leads with the 2024 p. 3 prose figure (9 percent), which the FBI states; the aligned table ratio (+11.7%*) is kept as a starred calculation note. * Our calculation from the printed figures; the report does not state it." },
+    { topic: "Investment fraud", previousPages: [9, 10, 36], currentPages: [7, 8, 11, 12, 53], result: "changed", itemId: "changed-3", reviewed: true, note: "Keep distinct from cryptocurrency investment subset (changed-9)." },
+    { topic: "Business email compromise", previousPages: [9, 10, 13, 18, 19], currentPages: [7, 8, 17, 25, 26], result: "changed", itemId: "changed-4", reviewed: true, note: "2025 p. 62 notes counts may include complaints filed by someone aged 60 and older on behalf of a business." },
+    { topic: "Tech/customer support fraud", previousPages: [9, 10, 11, 14], currentPages: [7, 8, 11, 12, 17, 21, 25, 26], result: "changed", itemId: "changed-5", reviewed: true, note: "The label difference is treated as vocabulary; no change to the category's scope is inferred." },
+    { topic: "Call-center fraud", previousPages: [11, 14], currentPages: [21], result: "changed", itemId: "changed-6", reviewed: true, note: "2025 totals are rounded and phrased as 'more than'." },
+    { topic: "Complainants aged 60 and older", previousPages: [8, 26, 27, 28, 29, 30, 31, 32, 33], currentPages: [6, 18, 44, 45, 46, 47, 48, 49, 50], result: "changed", itemId: "changed-7", reviewed: true, note: "C-02 internal table shift (1 complaint / $149,200*) between 2025 pp. 45–46 and pp. 47–48. * Our calculation from the printed figures; the report does not state it. The disputed sub-table cells are not quoted, and the caveat stays on the headline totals." },
+    { topic: "Cryptocurrency descriptor", previousPages: [9, 10, 35], currentPages: [52, 54, 55, 61], result: "changed", itemId: "changed-8", reviewed: true, note: "Descriptor only; do not add to crime-type totals." },
+    { topic: "Cryptocurrency investment fraud", previousPages: [12, 36, 37, 38], currentPages: [11, 12, 20, 53, 54, 55], result: "changed", itemId: "changed-9", reviewed: true, note: "Subset of changed-8 and changed-3." },
+    { topic: "Extortion", previousPages: [9, 10], currentPages: [7, 8], result: "changed", itemId: "changed-10", reviewed: true, note: "Complaint counts and reported losses moved in different directions; no per-victim impact is inferred from the aggregate totals." },
+    { topic: "Personal data breach", previousPages: [9, 10], currentPages: [7, 8], result: "changed", itemId: "changed-11", reviewed: true, note: "Corrected to $1,314,923,988 via pypdf; keep distinct from Data Breach." },
+    { topic: "Phishing and spoofing", previousPages: [9, 10], currentPages: [7, 8], result: "changed", itemId: "changed-12", reviewed: true, note: "Reported losses rose while complaint counts stayed nearly flat; no specific cause is attributed to the loss rise." },
+    { topic: "Non-payment / non-delivery", previousPages: [9, 10], currentPages: [7, 8], result: "changed", itemId: "changed-13", reviewed: true, note: "The two editions label this category the same way; no change in coding is inferred." },
+    { topic: "Operation Level Up", previousPages: [14], currentPages: [3, 20], result: "changed", itemId: "changed-14", reviewed: true, note: "Distinguish annual figures from cumulative since-launch totals." },
+    { topic: "Recovery Asset Team / FFKC", previousPages: [13, 14, 15], currentPages: [17, 18, 23], result: "structural", itemId: "changed-15", reviewed: true, note: "Unit changes from complaints to incidents; domestic scope adds second hop." },
+    { topic: "AI and AI-related fraud", previousPages: [45, 46], currentPages: [39, 40, 41, 42, 61], result: "added", itemId: "added-1", reviewed: true, note: "Added (structural): the 2025 report has a standalone Artificial Intelligence (AI) Used in Cybercrime section (pp. 39–42) and an AI Related descriptor. An AI section or an AI descriptor was not found by text match in the 2024 report; the 2024 report lists two generative AI public-service announcement titles in Appendix D (pp. 45–46). What is new is the report section and descriptor, not AI-related crime itself." },
+    { topic: "Complainants under 20 / 17 or younger", previousPages: [8, 24, 25, 42, 45], currentPages: [6, 34, 35, 36, 37, 38], result: "added", itemId: "added-2", reviewed: true, note: "Added (structural): the 2025 report has a standalone section for complainants 17 years old or younger (pp. 34–38). The 2024 report had only an Under 20 age-group row (p. 8). Age cutoffs differ, so the cohorts are not compared. What is new is the report section, not crimes against minors." },
+    { topic: "Cyber threats / critical infrastructure", previousPages: [12, 15], currentPages: [13, 14, 15, 16, 18, 22, 65, 66], result: "structural", itemId: "changed-18", reviewed: true, note: "Summary metric formats differ." },
+    { topic: "Ransomware variant listing", previousPages: [12], currentPages: [14], result: "structural", itemId: "changed-19", reviewed: true, note: "List expands from Top 5 to Top 10." },
+    { topic: "PSAs, educational materials, and industry alerts", previousPages: [45, 46, 47], currentPages: [63, 64, 65, 66], result: "added", itemId: "added-4", reviewed: true, note: "Added (structural): the 2025 report has a distinct Appendix E: Industry Alerts Published in 2025 (p. 65, continued on p. 66). The 2024 report had Appendix E: Educational Materials Published (p. 47) instead. Individual entries not compared item by item." },
+    { topic: "Call-center investigations and enforcement", previousPages: [14], currentPages: [21], result: "changed", itemId: "changed-6", reviewed: true, note: "Present in both editions, in the Positive Impact(s) Call Center Fraud section. The enforcement outcomes are reported differently: the 2024 report gives over 215 arrests through 11 joint operations and a 700 percent increase in arrests from 2023 (p. 14); the 2025 report gives approximately 175 arrests through 13 joint operations in 2025 and, since 2022, more than 475 arrests across 27 joint operations (p. 21). The outcomes and time windows are not identical measures. Linked to changed-6 (call-center fraud); the enforcement outcomes themselves are not written up as a finding." },
+    { topic: "Country/state geography", previousPages: [16, 17, 18, 19, 20, 21, 22, 23, 32, 33, 39, 40], currentPages: [24, 27, 28, 29, 30, 31, 37, 38, 49, 50, 56, 57], result: "changed", reviewed: true, note: "Present in both editions. Both publish international complaint country tables, top-10 state charts and state tables. The printed leaders differ: the 2024 top-10 states by complaints chart starts California 96,265, Texas 62,347 (p. 17), and the 2025 chart starts California 116,414, Texas 97,912 (p. 27). Rankings, denominators and the remaining geographic tables were not reconciled entry by entry in this pass. Not written up as a finding." },
+    { topic: "Definitions and data limitations", previousPages: [41, 42, 43, 44], currentPages: [58, 59, 60, 61, 62], result: "unchanged", reviewed: true, note: "Methodology continuity with additions; definition wording was not compared term by term in this pass." },
+    { topic: "Crime-type taxonomy: Charity and Crimes Against Children", previousPages: [9, 10, 18, 19, 42], currentPages: [7, 8, 25, 26, 59, 61], result: "added", itemId: "added-3", reviewed: true, note: "Added (structural): the 2025 crime-type tables list Charity as a crime type, and list Crimes Against Children under Descriptors rather than as a crime type as in 2024. What is new is the Charity crime type in the 2025 report, not charity fraud itself." },
+    { topic: "Charity", previousPages: [], currentPages: [7, 8, 25, 26, 32, 33, 59], result: "added", itemId: "added-3", reviewed: true, note: "Listed as a crime type in the 2025 tables: 662 complaints (p. 7) and $7,907,609 in losses (p. 8); defined in Appendix B (p. 59). The 2025 three-year tables print * for 2024 and 2023 (pp. 25–26). Absence check: searched all 47 pages of the 2024 report for charity. Not found by text match. Recorded under added-3, an Added finding tagged structural: what is new is the Charity crime type in the 2025 report, not charity fraud itself." },
+    { topic: "Crimes against children", previousPages: [9, 10, 18, 19, 42], currentPages: [7, 8, 25, 26, 61], result: "structural", itemId: "added-3", reviewed: true, note: "A crime type in the 2024 tables: 4,472 complaints (p. 9) and $519,424 in losses (p. 10). Listed under Descriptors in the 2025 tables: 7,239 complaints (p. 7) and $6,694,350 in losses (p. 8), defined under Descriptors on p. 61. The 2025 three-year tables print * in the 2025 column (pp. 25–26). Because the classification differs, the two editions' figures are not compared. Recorded under added-3." },
+    { topic: "Cyber-enabled fraud aggregate", previousPages: [11], currentPages: [9, 10, 11, 12], result: "changed", reviewed: true, note: "Both editions publish a cyber-enabled fraud section. The 2024 panel gives 333,981 complaints, $13.7 billion in losses, 38 percent of 2024 complaints and 83 percent of 2024 losses (p. 11). The 2025 panel gives 452,868 complaints, $17,697,074,980 in losses, 45 percent of 2025 complaints and 85 percent of 2025 losses (p. 9). The category basket inside the aggregate was not confirmed, and the aggregate is not written up as a finding on this page." },
+    { topic: "Positive impacts", previousPages: [14, 15], currentPages: [19, 20, 21, 22, 23], result: "structural", reviewed: true, note: "Both editions have the section: POSITIVE IMPACT on 2024 pp. 14–15 and Positive Impacts on 2025 pp. 19–23. Operation Level Up and call-center fraud are covered by changed-14 and changed-6. The 2025 section adds a Scam Center Strike Force item (p. 19). The other case examples were not compared item by item." },
+    { topic: "Crime types by age groups", previousPages: [24, 25], currentPages: [32, 33], result: "changed", reviewed: true, note: "Both editions publish complaint-count and loss tables by crime type and age group, for example Investment, Under 20: 399 complaints (2024 p. 24) and 901 complaints (2025 p. 32). The cells were not compared entry by entry. Not written up as a finding." },
+    { topic: "Top 10 states", previousPages: [17], currentPages: [27], result: "changed", reviewed: true, note: "The 2024 contents lists TOP 10 STATES as a standalone entry (p. 17). The 2025 contents lists Complaints by State, and the top-10 state charts by complaints and by loss are on 2025 p. 27, so the charts are present in both editions. See the Country/state geography row." },
+    { topic: "Confidence and romance fraud", previousPages: [9, 10, 18, 19], currentPages: [7, 8, 25, 26], result: "changed", reviewed: true, note: "17,910 to 23,159 complaints and $672,009,052 to $929,287,469 in losses. Not written up as a finding." },
+    { topic: "Credit card and check fraud", previousPages: [9, 10, 18, 19], currentPages: [7, 8, 25, 26], result: "changed", reviewed: true, note: "12,876 to 18,774 complaints and $199,889,841 to $282,670,235 in losses. Not written up as a finding." },
+    { topic: "Employment fraud", previousPages: [9, 10, 18, 19], currentPages: [7, 8, 25, 26], result: "changed", reviewed: true, note: "20,044 to 24,688 complaints and $264,223,271 to $362,934,762 in losses. Not written up as a finding." },
+    { topic: "Government impersonation", previousPages: [9, 10, 18, 19], currentPages: [7, 8, 25, 26], result: "changed", reviewed: true, note: "17,367 to 32,424 complaints and $405,624,084 to $797,943,193 in losses. Not written up as a finding." },
+    { topic: "Identity theft", previousPages: [9, 10, 18, 19], currentPages: [7, 8, 25, 26], result: "changed", reviewed: true, note: "21,403 to 31,675 complaints and $174,354,745 to $185,832,657 in losses. Not written up as a finding." },
+    { topic: "Data breach", previousPages: [9, 10, 18, 19], currentPages: [7, 8, 25, 26], result: "changed", reviewed: true, note: "3,204 to 3,963 complaints and $364,855,818 to $435,240,992 in losses. Published as a separate category from personal data breach. Not written up as a finding." },
+    { topic: "Real estate fraud", previousPages: [9, 10, 18, 19], currentPages: [7, 8, 25, 26], result: "changed", reviewed: true, note: "9,359 to 12,368 complaints and $173,586,820 to $275,110,419 in losses. Not written up as a finding." },
+    { topic: "Advanced fee fraud", previousPages: [9, 10, 18, 19], currentPages: [7, 8, 25, 26], result: "changed", reviewed: true, note: "7,097 to 7,762 complaints and $102,074,512 to $155,910,852 in losses. Not written up as a finding." },
+    { topic: "Lottery, sweepstakes and inheritance", previousPages: [9, 10, 18, 19], currentPages: [7, 8, 25, 26], result: "changed", reviewed: true, note: "3,690 to 5,623 complaints and $102,212,250 to $194,147,851 in losses. Not written up as a finding." },
+    { topic: "Harassment and stalking", previousPages: [9, 10, 18, 19], currentPages: [7, 8, 25, 26], result: "changed", reviewed: true, note: "11,672 to 21,557 complaints and $10,611,223 to $27,707,167 in losses. Not written up as a finding." },
+    { topic: "Overpayment", previousPages: [9, 10, 18, 19], currentPages: [7, 8, 25, 26], result: "changed", reviewed: true, note: "2,705 to 2,194 complaints and $21,452,521 to $22,898,075 in losses. The 2,705 figure belongs to this category and not to ransomware. Not written up as a finding." },
+    { topic: "SIM swap", previousPages: [9, 10, 18, 19], currentPages: [7, 8, 25, 26], result: "changed", reviewed: true, note: "982 to 971 complaints and $25,983,946 to $17,366,758 in losses. Not written up as a finding." },
+    { topic: "Malware", previousPages: [9, 10, 18, 19], currentPages: [7, 8, 25, 26], result: "changed", reviewed: true, note: "441 to 893 complaints and $1,365,945 to $19,370,572 in losses. Not written up as a finding." },
+    { topic: "Botnet", previousPages: [9, 10, 18, 19], currentPages: [7, 8, 25, 26], result: "changed", reviewed: true, note: "587 to 715 complaints and $8,860,202 to $13,859,049 in losses. Not written up as a finding." },
+    { topic: "Threats of violence", previousPages: [9, 10, 18, 19], currentPages: [7, 8, 25, 26], result: "changed", reviewed: true, note: "1,360 to 4,826 complaints and $1,842,186 to $9,509,532 in losses. Not written up as a finding." },
+    { topic: "Intellectual property, copyright and counterfeit", previousPages: [9, 10, 18, 19], currentPages: [7, 8, 25, 26], result: "changed", reviewed: true, note: "1,583 to 2,386 complaints and $8,715,512 to $26,667,006 in losses. Not written up as a finding." },
+    { topic: "Other crime types", previousPages: [9, 10, 18, 19], currentPages: [7, 8, 25, 26], result: "changed", reviewed: true, note: "12,318 to 20,031 complaints and $280,278,325 to $512,146,819 in losses. Not written up as a finding." },
+    { topic: "IC3's role and core functions", previousPages: [5, 6], currentPages: [5], result: "structural", reviewed: true, note: "Boilerplate section added for contents accounting. The 2024 contents lists IC3's ROLE IN COMBATTING CYBER CRIME (p. 5) and IC3 CORE FUNCTIONS (p. 6) as two entries; the 2025 contents lists one entry, OUR ROLE IN COMBATING CYBERCRIME (p. 5). Each page is an image whose only text is its accessibility description. The 2024 descriptions cover partnering and the reporting portal (p. 5) and the core functions Collection, Analysis, Public Awareness and Referrals (p. 6); the 2025 description lists Collection, Analysis, Referral and Enhancement, Coordination, and Public Awareness (p. 5). Checked by eye on the rendered pages." },
+    { topic: "Appendix F: IC3 QR codes", previousPages: [], currentPages: [66], result: "structural", reviewed: true, note: "The 2025 contents lists APPENDIX F: IC3 QR CODES on p. 66, which prints two QR codes below the end of the Industry Alerts list. Absence check: searched all 47 pages of the 2024 report for QR. The only hit is a cryptocurrency chart label on p. 36, not a QR-code appendix, and the 2024 contents ends with Appendix E. Boilerplate appendix added for contents accounting." },
   ],
-  reviewStatus: "draft",
+  reviewStatus: "reviewed",
 };
 
 const cisaDraftPage: ChangePage = {

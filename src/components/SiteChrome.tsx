@@ -1,18 +1,6 @@
 import Link from "next/link";
 import { NavLinks } from "./NavLinks";
 
-/** Site-wide notice. Some pages are drafts or placeholders; each page labels its own review state. */
-export function NoticeStrip() {
-  return (
-    <div className="notice-strip">
-      <div className="wrap">
-        <strong>Review in progress</strong>
-        <span>Draft and example pages are labeled. Example items and unapproved Our Takes are not findings or published Our Takes.</span>
-      </div>
-    </div>
-  );
-}
-
 export function IndependenceStrip() {
   return (
     <div className="indep">
