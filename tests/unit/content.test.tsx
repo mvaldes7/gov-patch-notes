@@ -153,9 +153,9 @@ describe("sample corpus", () => {
     const ncs = getChangePage("national-cyber-strategy-2026")!;
     expect(ata.reviewStatus).toBe("reviewed");
     expect(ata.changes.length).toBeGreaterThan(0);
-    expect(ic3_2024.reviewStatus).toBe("draft");
+    expect(ic3_2024.reviewStatus).toBe("reviewed");
     expect(ic3_2024.changes.length).toBeGreaterThan(0);
-    expect(ic3_2025.reviewStatus).toBe("draft");
+    expect(ic3_2025.reviewStatus).toBe("reviewed");
     expect(ic3_2025.changes.length).toBeGreaterThan(0);
     expect(cisa.reviewStatus).toBe("reviewed");
     expect(cisa.changes.length).toBeGreaterThan(0);
@@ -886,16 +886,16 @@ describe("the IC3 2023 to 2024 comparison (roadmap V6-8)", () => {
     return [c.title, c.summary, c.previousAssessment, c.currentAssessment, c.change, c.significance, c.numericNote, c.question].join(" ");
   };
 
-  it("is built with the comparative analysis protocol and stays a draft", () => {
+  it("is built with the comparative analysis protocol and is reviewed", () => {
     expect(usesProtocol(page)).toBe(true);
-    expect(page.reviewStatus).toBe("draft");
+    expect(page.reviewStatus).toBe("reviewed");
     expect(page.changes).toHaveLength(21);
     expect(page.changes.filter((c) => c.block === "changed")).toHaveLength(17);
     expect(page.changes.filter((c) => c.block === "added")).toHaveLength(3);
     expect(page.changes.filter((c) => c.block === "dropped")).toHaveLength(1);
     expect(page.changes.filter((c) => c.classification === "substantive")).toHaveLength(14);
     expect(page.changes.filter((c) => c.classification === "structural")).toHaveLength(7);
-    for (const row of page.coverage ?? []) expect(row.reviewed).toBe(false);
+    for (const row of page.coverage ?? []) expect(row.reviewed).toBe(true);
     expect(page.stated.every((item) => item.reading === null)).toBe(true);
   });
 
@@ -1207,7 +1207,7 @@ describe("validateCorpus: overlap, reviewed pages and placeholders (Architect RE
   });
 
   it("does not require draft findings on a draft page to be reviewed", () => {
-    for (const id of ["fbi-ic3-2024", "fbi-ic3-2025"]) {
+    for (const id of ["national-cyber-strategy-2026"]) {
       const page = getChangePage(id)!;
       expect(page.reviewStatus).toBe("draft");
       for (const item of page.changes) expect(item.findingStatus).toBe("draft");
@@ -1291,11 +1291,11 @@ describe("IC3 2023-2025 QA cleanup (Dec 19, 2026)", () => {
   const fields = (c: ChangeItem) =>
     [c.title, c.summary, c.previousAssessment, c.currentAssessment, c.change, c.significance, c.numericNote, c.question, c.reviewerNote].join(" ");
 
-  it("keeps both IC3 pages draft, every coverage row unreviewed, and no Our Take", () => {
+  it("keeps both IC3 pages reviewed, every coverage row reviewed, and no Our Take", () => {
     for (const page of [p2324, p2425]) {
-      expect(page.reviewStatus).toBe("draft");
-      for (const c of page.changes) expect(c.findingStatus).toBe("draft");
-      for (const r of page.coverage ?? []) expect(r.reviewed).toBe(false);
+      expect(page.reviewStatus).toBe("reviewed");
+      for (const c of page.changes) expect(c.findingStatus).toBe("reviewed");
+      for (const r of page.coverage ?? []) expect(r.reviewed).toBe(true);
       expect(page.stated.every((s) => s.reading === null)).toBe(true);
     }
     expect(p2324.changes.every((c) => c.quoteLayout === "rows")).toBe(true);
@@ -1430,7 +1430,7 @@ describe("IC3 Added reclassification, reviewer-note cleanup and deploy log (Dec 
       expect(c.topic, id).toBe(topic);
       expect(c.classification, id).toBe("structural");
       expect(c.category, id).toBeTruthy();
-      expect(c.findingStatus, id).toBe("draft");
+      expect(c.findingStatus, id).toBe("reviewed");
       expect(c.quotes.some((q) => q.side === "current"), id).toBe(true);
       expect(c.reviewerNote ?? "", id).toMatch(/^What is new is /);
     }
@@ -1484,10 +1484,10 @@ describe("IC3 Added reclassification, reviewer-note cleanup and deploy log (Dec 
     }
   });
 
-  it("keeps both IC3 pages draft, every IC3 coverage row unreviewed, and no Our Take", () => {
+  it("keeps both IC3 pages reviewed, every IC3 coverage row reviewed, and no Our Take", () => {
     for (const page of [p2324, p2425]) {
-      expect(page.reviewStatus).toBe("draft");
-      for (const r of page.coverage ?? []) expect(r.reviewed).toBe(false);
+      expect(page.reviewStatus).toBe("reviewed");
+      for (const r of page.coverage ?? []) expect(r.reviewed).toBe(true);
       expect(page.stated.every((s) => s.reading === null)).toBe(true);
     }
     expect(p2324.changes.every((c) => c.quoteLayout === "rows")).toBe(true);
@@ -1518,7 +1518,7 @@ describe("IC3 2023-2024 Added and Dropped reclassification, reviewer-note audit 
       expect(c.topic, id).toBe(topic);
       expect(c.classification, id).toBe("structural");
       expect(c.category, id).toBeTruthy();
-      expect(c.findingStatus, id).toBe("draft");
+      expect(c.findingStatus, id).toBe("reviewed");
       expect(c.quoteLayout, id).toBe("rows");
     }
     for (const id of ["added-1", "added-2", "added-3"]) {
@@ -1553,7 +1553,7 @@ describe("IC3 2023-2024 Added and Dropped reclassification, reviewer-note audit 
     }
     expect(row("Cryptocurrency wallet descriptor").note).toMatch(/not found by text match/);
     expect(page.coverage).toHaveLength(46);
-    for (const r of page.coverage ?? []) expect(r.reviewed, r.topic).toBe(false);
+    for (const r of page.coverage ?? []) expect(r.reviewed, r.topic).toBe(true);
   });
 
   it("keeps the recorded 2023 absence checks and the reader-facing caveats", () => {
@@ -1596,8 +1596,8 @@ describe("IC3 2023-2024 Added and Dropped reclassification, reviewer-note audit 
     for (const r of page.coverage ?? []) expect(r.note ?? "", r.topic).not.toMatch(leak);
   });
 
-  it("keeps the IC3 2023-2024 page draft, in rows, with no Our Take", () => {
-    expect(page.reviewStatus).toBe("draft");
+  it("keeps the IC3 2023-2024 page reviewed, in rows, with no Our Take", () => {
+    expect(page.reviewStatus).toBe("reviewed");
     expect(page.changes.every((c) => c.quoteLayout === "rows")).toBe(true);
     expect(page.stated.every((s) => s.reading === null)).toBe(true);
   });
@@ -1742,10 +1742,10 @@ describe("IC3 layout and copy cleanup (Dec 20, 2026)", () => {
     expect(visibleText(out)).toContain("pp. ");
   });
 
-  it("keeps both IC3 pages draft, every IC3 coverage row unreviewed, and no Our Take", () => {
+  it("keeps both IC3 pages reviewed, every IC3 coverage row reviewed, and no Our Take", () => {
     for (const page of [p2324, p2425]) {
-      expect(page.reviewStatus).toBe("draft");
-      for (const r of page.coverage ?? []) expect(r.reviewed).toBe(false);
+      expect(page.reviewStatus).toBe("reviewed");
+      for (const r of page.coverage ?? []) expect(r.reviewed).toBe(true);
       expect(page.stated.every((s) => s.reading === null)).toBe(true);
     }
   });
@@ -1852,11 +1852,11 @@ describe("CISA Year in Review 2024 to 2025 reviewed (Mike's Dec 20, 2026 human r
     for (const r of page.coverage ?? []) expect(r.note ?? "", r.topic).not.toMatch(stale);
   });
 
-  it("leaves both IC3 pages draft, unreviewed and without an Our Take", () => {
+  it("leaves both IC3 pages reviewed and without an Our Take", () => {
     for (const id of ["fbi-ic3-2024", "fbi-ic3-2025"]) {
       const p = getChangePage(id)!;
-      expect(p.reviewStatus, id).toBe("draft");
-      for (const r of p.coverage ?? []) expect(r.reviewed, id + " " + r.topic).toBe(false);
+      expect(p.reviewStatus, id).toBe("reviewed");
+      for (const r of p.coverage ?? []) expect(r.reviewed, id + " " + r.topic).toBe(true);
       expect(p.stated.every((s) => s.reading === null), id).toBe(true);
     }
   });
@@ -1944,5 +1944,33 @@ describe("National Cyber Strategy 2023 to March 2026 draft (V1-4 / M2-4)", () =>
     const starred = texts.filter((t) => /\d(\.\d)?%\*|words\*/.test(t));
     expect(starred.length).toBeGreaterThan(0);
     for (const t of starred) expect(t).toContain("* Our calculation from the printed figures; the report does not state it.");
+  });
+});
+
+describe("FBI IC3 2023-2025 reviewed (Mike's Dec 27, 2026 human review)", () => {
+  it("marks both pages, all 42 findings and all 95 coverage rows reviewed, without adding an Our Take", () => {
+    for (const [id, rows] of [["fbi-ic3-2024", 46], ["fbi-ic3-2025", 49]] as const) {
+      const p = getChangePage(id)!;
+      expect(p.reviewStatus, id).toBe("reviewed");
+      expect(p.changes, id).toHaveLength(21);
+      for (const c of p.changes) expect(c.findingStatus, id + " " + c.id).toBe("reviewed");
+      expect(p.coverage, id).toHaveLength(rows);
+      for (const r of p.coverage ?? []) expect(r.reviewed, id + " " + r.topic).toBe(true);
+      expect(p.stated.every((item) => item.reading === null), id).toBe(true);
+    }
+    expect(getChangePage("national-cyber-strategy-2026")!.reviewStatus).toBe("draft");
+  });
+
+  it("keeps stale human-review prompts and internal attributions out of public IC3 fields", () => {
+    const stale = /Human review|human review|A person should|a person should|not yet checked by a person|Not yet checked by a person|Pending Mike|Mike decided|\(Mike,|Confirm the|Confirm coding|Confirm label|Verify |open for review|left open for a person/;
+    for (const id of ["fbi-ic3-2024", "fbi-ic3-2025"]) {
+      const p = getChangePage(id)!;
+      for (const c of p.changes) {
+        for (const t of [c.title, c.summary, c.previousAssessment, c.currentAssessment, c.change, c.significance, c.numericNote, c.reviewerNote, c.question]) {
+          expect(t ?? "", id + " " + c.id).not.toMatch(stale);
+        }
+      }
+      for (const r of p.coverage ?? []) expect(r.note ?? "", id + " " + r.topic).not.toMatch(stale);
+    }
   });
 });

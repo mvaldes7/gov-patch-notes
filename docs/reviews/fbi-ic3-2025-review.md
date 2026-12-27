@@ -3,11 +3,7 @@
 Internal review output for the IC3 2025 change page at `/series/fbi-ic3/2025/` (roadmap V1-2, M2-2).
 The published page carries the findings; this file carries the work behind them.
 
-**Status: Draft.** Both official PDFs (2024: 47 PDF pages; 2025: 66 PDF pages) have full text layers with
-zero empty pages. Findings, quotes, and numbers below were verified against the extracted PDF text
-for this review pass, including corrections to the `pdftotext` table-row alignment trap described in
-C-01. Findings remain provisional until Mike completes card-by-card review against the PDFs. No
-tracker reading is drafted or approved, and no topic is classified as dropped.
+**Status: Reviewed** (Mike's human review, Dec 27, 2026; see "Mike's human review (Dec 27, 2026)" at the end of this file). Every finding is `findingStatus: "reviewed"` and all 49 coverage rows are `reviewed: true`. Both official PDFs (2024: 47 PDF pages; 2025: 66 PDF pages) have full text layers with zero empty pages. In the draft review pass, findings, quotes, and numbers were verified against the extracted PDF text, including corrections to the `pdftotext` table-row alignment trap described in C-01. No Our Take is drafted or approved, and no topic is classified as dropped. The sections below record the draft history before that review. Marking the page reviewed does not authorize a deployment; every deploy needs Mike's own OK.
 
 ## Sources and review limits
 
@@ -501,3 +497,19 @@ On `/series/fbi-ic3/2025/`:
 - The page executive summary is a headline about the 2025 edition and is unchanged apart from "60 and older".
 
 The page stays `reviewStatus: "draft"`, every coverage row stays `reviewed: false`, and there is no Our Take.
+
+## Mike's human review (Dec 27, 2026)
+
+Mike confirmed that he checked the PDFs and that both FBI IC3 comparison pages can be marked reviewed. His words, verbatim, Dec 27, 2026, relayed by Product Lead:
+
+- "I did check the pdfs for builder can mark those reviewed. He can also remove the banner up top that states the site is under review"
+
+This answered Product Lead's message: "If you consider your earlier review complete, you don't need to start over. I can have Builder prepare a PR that marks both pages reviewed, once you confirm you've checked the quotes against the PDFs."
+
+Reviewed status: the FBI IC3 2024-2025 page is `reviewStatus: "reviewed"`, all 21 findings are `findingStatus: "reviewed"`, and all 49 coverage rows are `reviewed: true`, following the CISA 2024-2025 human review (PR #32). No finding, quote, page number or classification changed. No Our Take is added or approved.
+
+The existing caveat on headline totals remains, and the disputed 2025 elder-fraud sub-table cells are still not quoted.
+
+Stale review prompts: reviewer notes and coverage notes that still asked for human review were removed or rewritten as reader-facing notes that preserve the source limitations. Internal attributions to Mike's earlier decisions were removed from the public coverage notes; those decisions remain recorded in the earlier sections of the IC3 review files.
+
+The other FBI IC3 page was marked reviewed in the same change; see [`ic3-2023-2024-review.md`](ic3-2023-2024-review.md). The National Cybersecurity Strategy page is not part of this review and stays `reviewStatus: "draft"`.

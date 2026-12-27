@@ -53,8 +53,8 @@ test("home lists the four series, the legend and the independence strip", async 
   await expect(page.getByRole("complementary", { name: "How to read a change page" })).toBeVisible();
   await expect(page.getByText("Independent project. Not affiliated with, or endorsed by, any U.S. government agency.")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Cyber threat picture" })).toBeVisible();
-  await expect(page.locator(".row").getByText("Draft", { exact: true })).toHaveCount(2);
-  await expect(page.locator(".row").getByText("Reviewed", { exact: true })).toHaveCount(2);
+  await expect(page.locator(".row").getByText("Draft", { exact: true })).toHaveCount(1);
+  await expect(page.locator(".row").getByText("Reviewed", { exact: true })).toHaveCount(3);
   await expect(page.locator(".row").getByText("Example", { exact: true })).toHaveCount(0);
 });
 
@@ -150,7 +150,11 @@ test("the quote-check line says Done only on reviewed pages", async ({ page }) =
   await expect(line).toContainText("Done");
   await page.goto("/series/cisa-yir/2025/");
   await expect(line).toContainText("Done");
-  for (const path of ["/series/fbi-ic3/2024/", "/series/fbi-ic3/2025/", "/series/national-cyber-strategy/2026/"]) {
+  for (const path of ["/series/fbi-ic3/2024/", "/series/fbi-ic3/2025/"]) {
+    await page.goto(path);
+    await expect(line).toContainText("Done");
+  }
+  for (const path of ["/series/national-cyber-strategy/2026/"]) {
     await page.goto(path);
     await expect(line).toContainText("Not yet done: this page is a draft");
     await expect(line.getByText("Done", { exact: true })).toHaveCount(0);
@@ -343,8 +347,8 @@ test.describe("change page layout", () => {
     await expect(table.locator(".open-flag")).toHaveCount(0);
   });
 
-  test("an open coverage row is an outlined flag on the IC3 page", async ({ page }) => {
-    await page.goto("/series/fbi-ic3/2024/");
+  test("an open coverage row is an outlined flag on the National Cyber Strategy draft page", async ({ page }) => {
+    await page.goto("/series/national-cyber-strategy/2026/");
     const flag = page.locator("#coverage .open-flag").first();
     await expect(flag).toHaveText("Open");
     await expect(flag).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
@@ -367,7 +371,7 @@ test.describe("change page layout", () => {
     expect(text).toContain("China almost certainly has a multifaceted, national-level strategy");
   });
 
-  test("the IC3 2023 to 2024 draft quotes both halves of each pair and words absences as not found by text match", async ({ page }) => {
+  test("the reviewed IC3 2023 to 2024 page quotes both halves of each pair and words absences as not found by text match", async ({ page }) => {
     await page.goto("/series/fbi-ic3/2024/");
     await expect(page.locator("#changed .item")).toHaveCount(17);
     await expect(page.locator("#added .item")).toHaveCount(3);
@@ -606,4 +610,27 @@ test("the planned-gap note shows on the National cyber strategy series and compa
     await expect(page.locator("p.series-note"), path).toHaveCount(0);
     await expect(page.getByText("No new national cyber strategy was released"), path).toHaveCount(0);
   }
+});
+
+test("the site-wide review banner is gone, while the independence notice and per-page draft labels remain", async ({ page }) => {
+  for (const path of ["/", "/series/fbi-ic3/", ...CHANGE_PAGES, "/methodology/", "/contact/"]) {
+    await page.goto(path);
+    await expect(page.getByText("Review in progress"), path).toHaveCount(0);
+    await expect(page.getByText("Draft and example pages are labeled."), path).toHaveCount(0);
+    await expect(page.locator(".notice-strip"), path).toHaveCount(0);
+    await expect(
+      page.getByRole("region", { name: "Site notices" }).getByText("Independent project. Not affiliated with, or endorsed by, any U.S. government agency."),
+      path,
+    ).toBeVisible();
+  }
+  await page.goto("/series/");
+  await expect(page.locator('a.series-card[href="/series/fbi-ic3/"]').getByText("Reviewed", { exact: true })).toBeVisible();
+  await expect(page.locator('a.series-card[href="/series/national-cyber-strategy/"]').getByText("Draft", { exact: true })).toBeVisible();
+  for (const path of ["/series/fbi-ic3/2024/", "/series/fbi-ic3/2025/"]) {
+    await page.goto(path);
+    await expect(page.locator("#coverage .open-flag"), path).toHaveCount(0);
+    await expect(page.getByText("Approved by"), path).toHaveCount(0);
+  }
+  await page.goto("/series/national-cyber-strategy/2026/");
+  await expect(page.locator("#coverage .open-flag")).toHaveCount(29);
 });

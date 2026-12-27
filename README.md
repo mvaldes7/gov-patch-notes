@@ -2,7 +2,7 @@
 
 A tracker of recurring federal tech reports. Each report series links to its year-over-year editions, and each new edition gets a plain summary of what changed, what was added, and the impacts and risks.
 
-Status: scaffold and design port with placeholder content (every title, summary and quote is labeled example text). Nothing is deployed. See `ROADMAP.md` for the v1 plan and `DEPLOY.md` for hosting.
+Status: live at https://gov-patch-notes.pages.dev, production deployment `d0e35aa9-2ed2-4720-89d2-4ac6b4508703` (Dec 23, 2026, 2:32 PM PT, commit `e1ba64e`). Each comparison page labels its own review state. See `ROADMAP.md` for the v1 plan and `DEPLOY.md` for hosting.
 
 ## Structure
 
@@ -14,7 +14,7 @@ Routes: `/` (series list), `/series/[series]/`, `/series/[series]/[edition]/`, `
 
 ## What is here
 
-- `src/content/`: typed content (`types.ts`, `themes.ts`, `sample.ts`). The sample content is placeholders, not findings.
+- `src/content/`: typed content (`types.ts`, `themes.ts`, `sample.ts`). The content holds the published comparisons, each with its review state.
 - `src/lib/content.ts`: lookups, the reading approval gate and `validateCorpus`.
 - `src/app/` and `src/components/`: Next.js app (static export) and its components. Styles are hand-written CSS in `src/app/globals.css`.
 - `public/fonts/`: self-hosted Public Sans and Source Serif (SIL OFL 1.1) with their licenses.

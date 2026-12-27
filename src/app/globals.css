@@ -44,10 +44,7 @@ ul,ol{margin:0;padding:0}
 .skip:focus{top:12px;color:#fff}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
 
-/* Notice and independence strips */
-.notice-strip{background:var(--ochre-tint);color:#3e2806;border-bottom:1px solid #c9b07a;font-size:.8125rem;line-height:1.4}
-.notice-strip .wrap{display:flex;gap:12px;align-items:center;padding-top:7px;padding-bottom:7px}
-.notice-strip strong{white-space:nowrap;text-transform:uppercase;letter-spacing:.06em;font-size:.75rem}
+/* Independence strip */
 .indep{background:var(--teal-dark);color:#fff;font-size:.8125rem}
 .indep .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;min-height:44px}
 .indep a{color:#fff;display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
@@ -341,7 +338,6 @@ table.cmp{width:100%;border-collapse:collapse;font-size:.9375rem;background:var(
   h1,.hero h1{font-size:2rem}
   h2{font-size:1.5rem}
   .lede{font-size:1.125rem}
-  .notice-strip .wrap{flex-direction:column;align-items:flex-start;gap:2px}
   .site-header .wrap{flex-wrap:wrap;gap:0;padding-top:8px;padding-bottom:0}
   .brand small{display:none}
   .nav{width:100%;overflow-x:auto;margin:0 -8px;padding:0 20px 0 12px;scrollbar-width:none}

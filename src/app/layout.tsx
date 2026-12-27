@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { preload } from "react-dom";
-import { IndependenceStrip, NoticeStrip, SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { IndependenceStrip, SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -27,7 +27,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to main content
         </a>
         <div role="region" aria-label="Site notices">
-          <NoticeStrip />
           <IndependenceStrip />
         </div>
         <SiteHeader />
