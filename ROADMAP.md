@@ -90,6 +90,7 @@ Source: the approved mockup (Mike: "I like this. And I agree, there should be an
 | D-10 | **Doc review of the real reports** (read the PDFs, replace example text with checked quotes, pages and numbers, then Mike approves each reading). Not part of PR 2 | M2 content | In progress (Dec 4, 2026): ATA 2025-2026 draft is live on production deploy `4a5d5d00` (`reviewStatus: draft`). Further source review remains. No tracker reading is published. Other series stay placeholders. |
 | D-11 | Mockup items left out because they point nowhere yet: Corrections, Atom feed, Report a correction, All editions (links were dead `#`) | Follow-up | Planned. Add when those pages exist |
 | D-12 | Small labels use CSS uppercase on sentence-case source text (kept from the mockup; source text stays sentence case) | House-rule exception | Done (decided Dec 4, 2026). Mike: "Keep the small labels in all caps as an exception". Source text stays sentence case; CSS may uppercase small labels (tags, eyebrows, table headers). Live on production deploy `7c739cfb-fa3d-4417-b301-d2939cd686dd`. |
+| D-13 | Document the current visual system in a root `DESIGN.md`, move the design house rules there from `AGENTS.md`, and link the existing mockup screenshots | `DESIGN.md`, `AGENTS.md`, `CLAUDE.md` | Done (this PR, docs only) |
 
 ---
 
