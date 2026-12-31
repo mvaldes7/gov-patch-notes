@@ -204,3 +204,12 @@ These are observations of the current code, not decisions to change it.
 - Use [Refero Styles](https://styles.refero.design/) to pick a visual reference.
 - Chosen reference: **Not chosen yet (Mike's decision)**.
 - Existing reference: the Gov Patch Notes approved design mockup, shown beside the app in [`docs/design-shots/`](docs/design-shots/README.md). Each image has the mockup on the left and the app on the right, at 1280px and 390px widths, for [Home](docs/design-shots/home-1280.png), [Series](docs/design-shots/series-1280.png), [Change page](docs/design-shots/change-1280.png) and [Themes](docs/design-shots/themes-1280.png). That README lists the expected differences from the mockup. The original mockup file lives outside this repository.
+
+## External references
+
+Refero Styles suggestions from Researcher, relayed by Product Lead, Dec 30, 2026. These are candidates waiting for Mike's pick. Use them only as visual references; don't copy tokens, values or other details from them.
+
+- User Interviews: https://styles.refero.design/style/376baf20-9ace-405d-bf4a-086016f2b1e3 (moderate fit)
+- Anthropic: https://styles.refero.design/style/d469cba4-c448-4a43-a033-883f8bfcdc42 (runner-up)
+
+The pill-shaped buttons of User Interviews don't match ours, so we keep 4px corners.
